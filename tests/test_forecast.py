@@ -21,6 +21,7 @@ from fxlib.utils import (  # noqa: E402
 from fxlib.ledger import (  # noqa: E402
     empty_ledger, apply_viewpoints, validate_viewpoint_payload,
 )
+import yaml  # noqa: E402
 from fxlib.validate import validate_repo  # noqa: E402
 
 RAW = """---
@@ -178,7 +179,11 @@ class EndToEndTests(unittest.TestCase):
         (self.tmp / "analysis" / "viewpoints").mkdir(parents=True)
         (self.tmp / "inbox" / "bandzhimen").mkdir(parents=True)
         shutil.copy(REPO / "accounts.md", self.tmp / "accounts.md")
-        shutil.copy(REPO / "analysis" / "forecasts.yaml", self.tmp / "analysis" / "forecasts.yaml")
+        # 端到端夹具必须从空账本起：不能复制正式库账本，否则编号与状态依赖真实数据。
+        (self.tmp / "analysis" / "forecasts.yaml").write_text(
+            yaml.safe_dump(empty_ledger("bandzhimen"), allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
         (self.tmp / "inbox" / "bandzhimen" / "x.md").write_text(RAW, encoding="utf-8")
         (self.tmp / "inbox" / "bandzhimen" / "x.viewpoint.md").write_text(VIEW, encoding="utf-8")
 
