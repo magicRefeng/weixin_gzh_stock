@@ -20,12 +20,40 @@ forecasts:
   confidence: high
   note: 原文「10月19日，创业板1184匆忙落地」给出见底日；「11月的阳线」给出月份，故 window 取 2018-10-19 至 2018-11-30，未额外扩展。1184
     为原文点位，照录。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:22+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2018-10-18 ~ 2018-12-03；收盘序列 2018-10-18=1205.03 2018-10-19=1249.89
+      2018-10-22=1314.94 2018-10-23=1292.06 2018-10-24=1284.10 2018-10-25=1273.60
+      2018-10-26=1263.19 2018-10-29=1250.48 2018-10-30=1259.95 2018-10-31=1275.57
+      2018-11-01=1286.33 2018-11-02=1348.28 2018-11-05=1348.88 2018-11-06=1349.11
+      2018-11-07=1345.77 2018-11-08=1329.59 2018-11-09=1322.83 2018-11-12=1368.79
+      2018-11-13=1392.05 2018-11-14=1385.73 2018-11-15=1405.25 2018-11-16=1403.28
+      2018-11-19=1394.40 2018-11-20=1355.33 2018-11-21=1363.03 2018-11-22=1353.92
+      2018-11-23=1308.74 2018-11-26=1304.56 2018-11-27=1315.43 2018-11-28=1341.08
+      2018-11-29=1312.72 2018-11-30=1329.39 2018-12-03=1372.79；窗口内收盘极值 1249.89 ~ 1405.25
+    deviation: 方向 r=+10.3201%（基准 2018-10-18 收 1205.03 → 2018-11-30 收 1329.39）；死区 ±0.5%；振幅
+      12.4299%；点位 1184 最小相对偏差 0.0769%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日
+      2018-10-19；达成日 2018-10-19，时间项 ✓
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''✓'', ''window'':
+      ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:50:58+08:00'
     event: created
     analysis: analysis/viewpoints/2018-12/2018-12-10-我为什么如此看重1184-2705a12e.md
+  - at: '2026-12-19T21:11:22+08:00'
+    event: hit
+    analysis: data/quotes/sz399006.json
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''✓'', ''window'':
+      ''✓''}；无额外说明'
 - id: F-002
   article_uid: bandzhimen:2018-12-10:2705a12e
   article: accounts/bandzhimen/articles/2018-12/2018-12-10-我为什么如此看重1184-2705a12e.md
@@ -82,12 +110,30 @@ forecasts:
   hedge: 调整预计在9个小时左右；非常抱歉，1个小时，无法跌去70点；下次，我也不再提及空间，因为每次都基本打脸
   confidence: medium
   note: 原文「今天早晨10点半」对应发文日 2019-02-22，故 window 取当日，未做区间扩展；计时单位为 30 分钟 K 线，非日历日。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:23+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2019-02-21 ~ 2019-02-25；收盘序列 2019-02-21=2751.80 2019-02-22=2804.23
+      2019-02-25=2961.28；窗口内收盘极值 2804.23 ~ 2804.23
+    deviation: 方向 r=+1.9053%（基准 2019-02-21 收 2751.80 → 2019-02-22 收 2804.23）；死区 ±0.5%；振幅
+      0.0000%；达成日 2019-02-22，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:50:59+08:00'
     event: created
     analysis: analysis/viewpoints/2019-02/2019-02-22-今天的10点30分-我给国家队打了电话-ecc5502b.md
+  - at: '2026-12-19T21:11:23+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-005
   article_uid: bandzhimen:2019-04-04:2855b042
   article: accounts/bandzhimen/articles/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
@@ -104,12 +150,30 @@ forecasts:
   hedge: 很可能；也许，到4月17，它又翻过来，我只能先防范一步了；由于此图绘于元旦，可能会有一两天的误差，高低点不代表绝对的高低，只是表明方向
   confidence: low
   note: 原文明确给出「4月17日」，window 取当日；「可能会有一两天的误差」为模糊性标记，按口径保留在 hedge 而不自行扩展 window。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:25+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2019-04-16 ~ 2019-04-18；收盘序列 2019-04-16=3253.60 2019-04-17=3263.12
+      2019-04-18=3250.20；窗口内收盘极值 3263.12 ~ 3263.12
+    deviation: 方向 r=+0.2926%（基准 2019-04-16 收 3253.60 → 2019-04-17 收 3263.12）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:51:00+08:00'
     event: created
     analysis: analysis/viewpoints/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
+  - at: '2026-12-19T21:11:25+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-006
   article_uid: bandzhimen:2019-04-04:2855b042
   article: accounts/bandzhimen/articles/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
@@ -146,12 +210,31 @@ forecasts:
   hedge: 我有点怀疑
   confidence: low
   note: 发文日 2019-04-04 为周四，「下周一」归一化到 2019-04-08，转换依据为发文日与星期；3263 为原文点位，照录。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:26+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2019-04-04 ~ 2019-04-09；收盘序列 2019-04-04=3246.57 2019-04-08=3244.81
+      2019-04-09=3239.66；窗口内收盘极值 3244.81 ~ 3244.81
+    deviation: 方向 r=-0.0542%（基准 2019-04-04 收 3246.57 → 2019-04-08 收 3244.81）；死区 ±0.5%；振幅
+      0.0000%；点位 3263 最小相对偏差 0.7800%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2019-04-08；达成日
+      2019-04-08，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:51:00+08:00'
     event: created
     analysis: analysis/viewpoints/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
+  - at: '2026-12-19T21:11:26+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-008
   article_uid: bandzhimen:2019-04-18:1c4cd5f3
   article: accounts/bandzhimen/articles/2019-04/2019-04-18-68天-春季行情结束-1c4cd5f3.md
@@ -168,12 +251,31 @@ forecasts:
   hedge: null
   confidence: high
   note: 原文「我认定」「一定会」语气强；此文完成于 2019-04-17 18:50、定时 4-18 01:11 发布，判断针对 4-17 收盘，属已实现判断，照录不产命中率。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:27+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2019-04-16 ~ 2019-04-18；收盘序列 2019-04-16=3253.60 2019-04-17=3263.12
+      2019-04-18=3250.20；窗口内收盘极值 3263.12 ~ 3263.12
+    deviation: 方向 r=+0.2926%（基准 2019-04-16 收 3253.60 → 2019-04-17 收 3263.12）；死区 ±0.5%；振幅
+      0.0000%；点位 3263 最小相对偏差 0.3779%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2019-04-17；达成日
+      2019-04-17，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:51:00+08:00'
     event: created
     analysis: analysis/viewpoints/2019-04/2019-04-18-68天-春季行情结束-1c4cd5f3.md
+  - at: '2026-12-19T21:11:27+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-009
   article_uid: bandzhimen:2019-04-18:1c4cd5f3
   article: accounts/bandzhimen/articles/2019-04/2019-04-18-68天-春季行情结束-1c4cd5f3.md
@@ -254,12 +356,32 @@ forecasts:
   confidence: medium
   note: 原文明确写「10月10日那一天附近」，window 取当日 2019-10-10，不自行扩展 ±1 天；3050 是原文所述「上面的缺口」位置而非目标位，故
     target 为 null 不照录为 target。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:28+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2019-10-09 ~ 2019-10-11；收盘序列 2019-10-09=2924.86 2019-10-10=2947.71
+      2019-10-11=2973.66；窗口内收盘极值 2947.71 ~ 2947.71
+    deviation: 方向 r=+0.7812%（基准 2019-10-09 收 2924.86 → 2019-10-10 收 2947.71）；死区 ±0.5%；振幅
+      0.0000%；达成日 2019-10-10，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:51:01+08:00'
     event: created
     analysis: analysis/viewpoints/2019-09/2019-09-20-10月10日以前-稳妥的策略是观望-24ba8227.md
+  - at: '2026-12-19T21:11:28+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
 - id: F-013
   article_uid: bandzhimen:2019-09-20:24ba8227
   article: accounts/bandzhimen/articles/2019-09/2019-09-20-10月10日以前-稳妥的策略是观望-24ba8227.md
@@ -365,12 +487,31 @@ forecasts:
   hedge: 这是我的猜想；我的意见仅供参考，也许你卖的股票还会大涨，也你卖了真的跌了
   confidence: low
   note: 2268 为原文点位，照录；条件分支（收阳/收阴）按原文并列写入 statement，未择一。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:29+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2020-02-21 ~ 2020-02-25；收盘序列 2020-02-21=2226.64 2020-02-24=2263.97
+      2020-02-25=2287.31；窗口内收盘极值 2263.97 ~ 2263.97
+    deviation: 方向 r=+1.6765%（基准 2020-02-21 收 2226.64 → 2020-02-24 收 2263.97）；死区 ±0.5%；振幅
+      0.0000%；点位 2268 最小相对偏差 0.1631%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2020-02-24；达成日
+      2020-02-24，时间项 ✓
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:51:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-02/2020-02-24-少见的午评-7c652375.md
+  - at: '2026-12-19T21:11:29+08:00'
+    event: miss
+    analysis: data/quotes/sz399006.json
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-018
   article_uid: bandzhimen:2020-02-24:7c652375
   article: accounts/bandzhimen/articles/2020-02/2020-02-24-少见的午评-7c652375.md
@@ -407,12 +548,31 @@ forecasts:
   hedge: 注意这是我的计划，每个人的持股不一样，你学我小心卖飞；我对创业板的担心源于我对它过去走势的记忆，这次不一定正确；万一明天它在2951附近不跌，我可是罪莫大焉
   confidence: low
   note: 发文日 2020-07-13，「我明天」归一化到 2020-07-14；2951 为原文点位，照录。
-  status: pending
-  verification: null
+  status: partial
+  verification:
+    checked_at: '2026-12-19T21:11:31+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: partial
+    actual: 取数窗口 2020-07-13 ~ 2020-07-15；收盘序列 2020-07-13=2889.43 2020-07-14=2858.67
+      2020-07-15=2813.06；窗口内收盘极值 2858.67 ~ 2858.67
+    deviation: 方向 r=-1.0646%（基准 2020-07-13 收 2889.43 → 2020-07-14 收 2858.67）；死区 ±0.5%；振幅
+      0.0000%；点位 2951 最小相对偏差 1.9692%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2020-07-14；达成日
+      2020-07-14，时间项 ✓
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''△'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-07/2020-07-13-明天-创业板-49c7d0ed.md
+  - at: '2026-12-19T21:11:31+08:00'
+    event: partial
+    analysis: data/quotes/sz399006.json
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''△'', ''window'': ''✓''}；无额外说明'
 - id: F-020
   article_uid: bandzhimen:2020-07-13:49c7d0ed
   article: accounts/bandzhimen/articles/2020-07/2020-07-13-明天-创业板-49c7d0ed.md
@@ -489,12 +649,30 @@ forecasts:
   hedge: 稍微大点
   confidence: medium
   note: 发文日 2020-09-17，「明天」归一化到 2020-09-18。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:32+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2020-09-17 ~ 2020-09-21；收盘序列 2020-09-17=3270.44 2020-09-18=3338.09
+      2020-09-21=3316.94；窗口内收盘极值 3338.09 ~ 3338.09
+    deviation: 方向 r=+2.0685%（基准 2020-09-17 收 3270.44 → 2020-09-18 收 3338.09）；死区 ±0.5%；振幅
+      0.0000%；达成日 2020-09-18，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:04+08:00'
     event: created
     analysis: analysis/viewpoints/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
+  - at: '2026-12-19T21:11:32+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-024
   article_uid: bandzhimen:2020-09-17:d2d7b9a8
   article: accounts/bandzhimen/articles/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
@@ -512,12 +690,33 @@ forecasts:
   confidence: low
   note: 发文日 2020-09-17 为周四，「下周」为 9-21 至 9-25、「下下周」为 9-28 至 10-02，按日历周归一化，未按交易日换算（含国庆假期）。3196
     为原文点位，照录。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:33+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2020-09-18 ~ 2020-10-12；收盘序列 2020-09-18=3338.09 2020-09-21=3316.94
+      2020-09-22=3274.30 2020-09-23=3279.71 2020-09-24=3223.18 2020-09-25=3219.42
+      2020-09-28=3217.53 2020-09-29=3224.36 2020-09-30=3218.05 2020-10-09=3272.08
+      2020-10-12=3358.47；窗口内收盘极值 3217.53 ~ 3316.94
+    deviation: 方向 r=-1.9775%（基准 2020-09-18 收 3338.09 → 2020-10-09 收 3272.08）；死区 ±0.5%；振幅
+      3.0896%；点位 3196 最小相对偏差 0.1984%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2020-09-30；window.to
+      为非交易日，顺延至 2020-10-09；达成日 2020-09-30，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:04+08:00'
     event: created
     analysis: analysis/viewpoints/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
+  - at: '2026-12-19T21:11:33+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-025
   article_uid: bandzhimen:2020-09-17:d2d7b9a8
   article: accounts/bandzhimen/articles/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
@@ -600,12 +799,32 @@ forecasts:
   hedge: 我仍然认为；勉强站上
   confidence: medium
   note: 「震荡到10月底」按日历归一化到 2020-10-31，起点取发文日；「11月初」为消息落地时点，未并入 window。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:34+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2020-10-19 ~ 2020-11-03；收盘序列 2020-10-19=3312.67 2020-10-20=3328.10
+      2020-10-21=3325.02 2020-10-22=3312.50 2020-10-23=3278.00 2020-10-26=3251.12
+      2020-10-27=3254.32 2020-10-28=3269.24 2020-10-29=3272.73 2020-10-30=3224.53
+      2020-11-02=3225.12 2020-11-03=3271.07；窗口内收盘极值 3224.53 ~ 3328.10
+    deviation: 方向 r=-2.6429%（基准 2020-10-19 收 3312.67 → 2020-11-02 收 3225.12）；死区 ±0.5%；振幅
+      3.2119%；window.to 为非交易日，顺延至 2020-11-02
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:05+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
+  - at: '2026-12-19T21:11:34+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-029
   article_uid: bandzhimen:2020-10-20:d97f0427
   article: accounts/bandzhimen/articles/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
@@ -622,12 +841,30 @@ forecasts:
   hedge: 今日不好判断；概率大；但不如昨天那么肯定
   confidence: low
   note: 发文日 2020-10-20，「明天」归一化到 2020-10-21。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:36+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2020-10-20 ~ 2020-10-22；收盘序列 2020-10-20=3328.10 2020-10-21=3325.02
+      2020-10-22=3312.50；窗口内收盘极值 3325.02 ~ 3325.02
+    deviation: 方向 r=-0.0925%（基准 2020-10-20 收 3328.10 → 2020-10-21 收 3325.02）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:05+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
+  - at: '2026-12-19T21:11:36+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-030
   article_uid: bandzhimen:2020-10-20:d97f0427
   article: accounts/bandzhimen/articles/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
@@ -664,12 +901,35 @@ forecasts:
   hedge: null
   confidence: high
   note: 「11月」按日历归一化到 2020-11-01 至 2020-11-30；原文未给点位目标。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:37+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2020-10-30 ~ 2020-12-01；收盘序列 2020-10-30=3224.53 2020-11-02=3225.12
+      2020-11-03=3271.07 2020-11-04=3277.44 2020-11-05=3320.13 2020-11-06=3312.16
+      2020-11-09=3373.73 2020-11-10=3360.15 2020-11-11=3342.20 2020-11-12=3338.68
+      2020-11-13=3310.10 2020-11-16=3346.97 2020-11-17=3339.90 2020-11-18=3347.30
+      2020-11-19=3363.09 2020-11-20=3377.73 2020-11-23=3414.49 2020-11-24=3402.82
+      2020-11-25=3362.33 2020-11-26=3369.73 2020-11-27=3408.31 2020-11-30=3391.76
+      2020-12-01=3451.94；窗口内收盘极值 3225.12 ~ 3414.49
+    deviation: 方向 r=+5.1862%（基准 2020-10-30 收 3224.53 → 2020-11-30 收 3391.76）；死区 ±0.5%；振幅
+      5.8717%；达成日 2020-11-03，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:06+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
+  - at: '2026-12-19T21:11:37+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-032
   article_uid: bandzhimen:2020-10-30:d40c87c1
   article: accounts/bandzhimen/articles/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
@@ -686,12 +946,31 @@ forecasts:
   hedge: 这是最理想的走势了；可能背离的机会就没有了
   confidence: medium
   note: 发文日 2020-10-30 为周五，「下周一」为 2020-11-02、「下周三」为 2020-11-04；3202 为原文点位，照录。条件分支按原文并列保留。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:38+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2020-10-30 ~ 2020-11-05；收盘序列 2020-10-30=3224.53 2020-11-02=3225.12
+      2020-11-03=3271.07 2020-11-04=3277.44 2020-11-05=3320.13；窗口内收盘极值 3225.12 ~ 3277.44
+    deviation: 方向 r=+1.6409%（基准 2020-10-30 收 3224.53 → 2020-11-04 收 3277.44）；死区 ±0.5%；振幅
+      1.6223%；点位 3202 最小相对偏差 0.2470%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2020-11-02；达成日
+      2020-11-03，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:06+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
+  - at: '2026-12-19T21:11:38+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-033
   article_uid: bandzhimen:2020-10-30:d40c87c1
   article: accounts/bandzhimen/articles/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
@@ -708,12 +987,35 @@ forecasts:
   hedge: 稍微；似乎；如果能走出我描述的走势
   confidence: medium
   note: 89 线为均线描述，非目标位，未写入 target。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:39+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2020-10-30 ~ 2020-12-01；收盘序列 2020-10-30=3224.53 2020-11-02=3225.12
+      2020-11-03=3271.07 2020-11-04=3277.44 2020-11-05=3320.13 2020-11-06=3312.16
+      2020-11-09=3373.73 2020-11-10=3360.15 2020-11-11=3342.20 2020-11-12=3338.68
+      2020-11-13=3310.10 2020-11-16=3346.97 2020-11-17=3339.90 2020-11-18=3347.30
+      2020-11-19=3363.09 2020-11-20=3377.73 2020-11-23=3414.49 2020-11-24=3402.82
+      2020-11-25=3362.33 2020-11-26=3369.73 2020-11-27=3408.31 2020-11-30=3391.76
+      2020-12-01=3451.94；窗口内收盘极值 3225.12 ~ 3414.49
+    deviation: 方向 r=+5.1862%（基准 2020-10-30 收 3224.53 → 2020-11-30 收 3391.76）；死区 ±0.5%；振幅
+      5.8717%；达成日 2020-11-03，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:06+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
+  - at: '2026-12-19T21:11:39+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-034
   article_uid: bandzhimen:2020-10-30:d40c87c1
   article: accounts/bandzhimen/articles/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
@@ -730,12 +1032,32 @@ forecasts:
   hedge: 如果不幸；总比这样半死不活的震荡强多了
   confidence: medium
   note: 「11月10日之前」按日历归一化到 2020-11-01 至 2020-11-10；3174 为原文点位，照录。
-  status: pending
-  verification: null
+  status: partial
+  verification:
+    checked_at: '2026-12-19T21:11:41+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: partial
+    actual: 取数窗口 2020-10-30 ~ 2020-11-11；收盘序列 2020-10-30=3224.53 2020-11-02=3225.12
+      2020-11-03=3271.07 2020-11-04=3277.44 2020-11-05=3320.13 2020-11-06=3312.16
+      2020-11-09=3373.73 2020-11-10=3360.15 2020-11-11=3342.20；窗口内收盘极值 3225.12 ~ 3373.73
+    deviation: 方向 r=+4.2059%（基准 2020-10-30 收 3224.53 → 2020-11-10 收 3360.15）；死区 ±0.5%；振幅
+      4.6079%；点位 3174 最小相对偏差 1.1314%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2020-11-02；达成日
+      2020-11-03，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''△'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:06+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
+  - at: '2026-12-19T21:11:41+08:00'
+    event: partial
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''△'', ''window'': ''✓''}；无额外说明'
 - id: F-035
   article_uid: bandzhimen:2020-11-19:52526fbf
   article: accounts/bandzhimen/articles/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
@@ -772,12 +1094,35 @@ forecasts:
   hedge: null
   confidence: high
   note: 「11月」按日历归一化；与《11月大盘向何处走》F-0xx 为同一判断的复述，按原文全量归档不做合并。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:42+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2020-10-30 ~ 2020-12-01；收盘序列 2020-10-30=3224.53 2020-11-02=3225.12
+      2020-11-03=3271.07 2020-11-04=3277.44 2020-11-05=3320.13 2020-11-06=3312.16
+      2020-11-09=3373.73 2020-11-10=3360.15 2020-11-11=3342.20 2020-11-12=3338.68
+      2020-11-13=3310.10 2020-11-16=3346.97 2020-11-17=3339.90 2020-11-18=3347.30
+      2020-11-19=3363.09 2020-11-20=3377.73 2020-11-23=3414.49 2020-11-24=3402.82
+      2020-11-25=3362.33 2020-11-26=3369.73 2020-11-27=3408.31 2020-11-30=3391.76
+      2020-12-01=3451.94；窗口内收盘极值 3225.12 ~ 3414.49
+    deviation: 方向 r=+5.1862%（基准 2020-10-30 收 3224.53 → 2020-11-30 收 3391.76）；死区 ±0.5%；振幅
+      5.8717%；达成日 2020-11-03，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:07+08:00'
     event: created
     analysis: analysis/viewpoints/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
+  - at: '2026-12-19T21:11:42+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-037
   article_uid: bandzhimen:2020-11-19:52526fbf
   article: accounts/bandzhimen/articles/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
@@ -814,12 +1159,30 @@ forecasts:
   hedge: 3日是不是转折点，以后的走势会证明
   confidence: medium
   note: 「12月3日左右」取 2020-12-03，未扩展 ±1 天；原文未给点位目标。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:43+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2020-12-02 ~ 2020-12-04；收盘序列 2020-12-02=3449.38 2020-12-03=3442.14
+      2020-12-04=3444.58；窗口内收盘极值 3442.14 ~ 3442.14
+    deviation: 方向 r=-0.2099%（基准 2020-12-02 收 3449.38 → 2020-12-03 收 3442.14）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:07+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
+  - at: '2026-12-19T21:11:43+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-039
   article_uid: bandzhimen:2020-12-04:e8d77277
   article: accounts/bandzhimen/articles/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
@@ -877,12 +1240,31 @@ forecasts:
   hedge: 我以为判断错了；22个小时左右；空间先看；这里站稳以后，才能看得更高
   confidence: medium
   note: 3415 为原文点位，照录；「22个小时」为小时级计时，未按交易日或日历日换算，window 只取发文日。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:44+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2020-12-24 ~ 2020-12-28；收盘序列 2020-12-24=3363.11 2020-12-25=3396.56
+      2020-12-28=3397.29；窗口内收盘极值 3396.56 ~ 3396.56
+    deviation: 方向 r=+0.9946%（基准 2020-12-24 收 3363.11 → 2020-12-25 收 3396.56）；死区 ±0.5%；振幅
+      0.0000%；点位 3415 最小相对偏差 0.5268%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2020-12-25；达成日
+      2020-12-25，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:08+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+  - at: '2026-12-19T21:11:44+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-042
   article_uid: bandzhimen:2020-12-25:790122c8
   article: accounts/bandzhimen/articles/2020-12/2020-12-25-下周如何变化-790122c8.md
@@ -964,12 +1346,30 @@ forecasts:
   hedge: 7天左右；20日左右；大约也是4天；机械地推论
   confidence: medium
   note: 原文明确「20日左右」，window 取 2021-01-20，未扩展；「4天」反弹未给日历日期，不单独归一化。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:45+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2021-01-19 ~ 2021-01-21；收盘序列 2021-01-19=3566.38 2021-01-20=3583.09
+      2021-01-21=3621.26；窗口内收盘极值 3583.09 ~ 3583.09
+    deviation: 方向 r=+0.4685%（基准 2021-01-19 收 3566.38 → 2021-01-20 收 3583.09）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:53:09+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
+  - at: '2026-12-19T21:11:45+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-046
   article_uid: bandzhimen:2021-01-17:bd0ee791
   article: accounts/bandzhimen/articles/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
@@ -1028,12 +1428,32 @@ forecasts:
   hedge: null
   confidence: high
   note: 形态类比片段「2021、1/25」「2020、7/13」「2019/4、19」原文以图片展示，未读图反推；「它大概率决定了后面的下跌方式」未给具体方式，不单列。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:47+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2021-01-22 ~ 2021-01-27；收盘序列 2021-01-22=3606.75 2021-01-25=3624.24
+      2021-01-26=3569.43 2021-01-27=3573.34；窗口内收盘极值 3569.43 ~ 3624.24
+    deviation: 方向 r=-1.0347%（基准 2021-01-22 收 3606.75 → 2021-01-26 收 3569.43）；死区 ±0.5%；振幅
+      1.5355%；达成日 2021-01-26，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:42+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
+  - at: '2026-12-19T21:11:47+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
 - id: F-049
   article_uid: bandzhimen:2021-01-27:175794b8
   article: accounts/bandzhimen/articles/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
@@ -1050,12 +1470,30 @@ forecasts:
   hedge: 如果…那么；还好还好
   confidence: medium
   note: 「跌80个点」为跌幅而非目标点位，target 写 null；3188 为成交量条件，亦不写入 target。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:48+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2021-01-25 ~ 2021-01-27；收盘序列 2021-01-25=3624.24 2021-01-26=3569.43
+      2021-01-27=3573.34；窗口内收盘极值 3569.43 ~ 3569.43
+    deviation: 方向 r=-1.5123%（基准 2021-01-25 收 3624.24 → 2021-01-26 收 3569.43）；死区 ±0.5%；振幅
+      0.0000%；达成日 2021-01-26，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:42+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
+  - at: '2026-12-19T21:11:48+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-050
   article_uid: bandzhimen:2021-01-27:175794b8
   article: accounts/bandzhimen/articles/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
@@ -1112,12 +1550,32 @@ forecasts:
   hedge: 如果后面真的还有反弹；让时间来作证；你的操作不关我的事情，我只发表我的观点
   confidence: medium
   note: 「2863」为反弹起点描述，非目标位；window 取发文日。
-  status: pending
-  verification: null
+  status: partial
+  verification:
+    checked_at: '2026-12-19T21:11:49+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: partial
+    actual: 取数窗口 2022-06-28 ~ 2022-06-30；收盘序列 2022-06-28=3409.21 2022-06-29=3361.52
+      2022-06-30=3398.62；窗口内收盘极值 3361.52 ~ 3361.52
+    deviation: 方向 r=-1.3989%（基准 2022-06-28 收 3409.21 → 2022-06-29 收 3361.52）；死区 ±0.5%；振幅
+      0.0000%；达成日 2022-06-29，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✗'', ''target'': ''N/A'', ''window'':
+      ''✓''}；见顶/见底未满足极值后反向 ≥0.5% 且连续 2 日收盘确认，按 §5.2 降为 partial'
   history:
   - at: '2026-12-19T18:54:43+08:00'
     event: created
     analysis: analysis/viewpoints/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
+  - at: '2026-12-19T21:11:49+08:00'
+    event: partial
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✗'', ''target'': ''N/A'', ''window'':
+      ''✓''}；见顶/见底未满足极值后反向 ≥0.5% 且连续 2 日收盘确认，按 §5.2 降为 partial'
 - id: F-053
   article_uid: bandzhimen:2022-06-29:c645f94a
   article: accounts/bandzhimen/articles/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
@@ -1176,12 +1634,30 @@ forecasts:
   hedge: 天知道能不能到三级底部；你千万别随便下手，你没有花时间去研究，你如果买了，说不定会赔钱；你在这里买，都是左侧
   confidence: medium
   note: 「263X」为原文模糊点位写法，不推算具体数值，target 写 null；2650 为操作触发点位，非目标位，亦不写入 target。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:51+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2024-02-02 ~ 2024-02-06；收盘序列 2024-02-02=2730.15 2024-02-05=2702.18
+      2024-02-06=2789.49；窗口内收盘极值 2702.18 ~ 2702.18
+    deviation: 方向 r=-1.0245%（基准 2024-02-02 收 2730.15 → 2024-02-05 收 2702.18）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:43+08:00'
     event: created
     analysis: analysis/viewpoints/2024-02/2024-02-05-上午-我下手了-a4f06b68.md
+  - at: '2026-12-19T21:11:51+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-056
   article_uid: bandzhimen:2024-02-05:a4f06b68
   article: accounts/bandzhimen/articles/2024-02/2024-02-05-上午-我下手了-a4f06b68.md
@@ -1218,12 +1694,35 @@ forecasts:
   hedge: null
   confidence: high
   note: 「实体小于25个点」为 K 线实体幅度，非目标点位，target 写 null；「8月」按日历归一化。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:52+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2024-07-31 ~ 2024-09-03；收盘序列 2024-07-31=2938.75 2024-08-01=2932.39
+      2024-08-02=2905.34 2024-08-05=2860.70 2024-08-06=2867.28 2024-08-07=2869.83
+      2024-08-08=2869.90 2024-08-09=2862.19 2024-08-12=2858.20 2024-08-13=2867.95
+      2024-08-14=2850.65 2024-08-15=2877.36 2024-08-16=2879.43 2024-08-19=2893.67
+      2024-08-20=2866.66 2024-08-21=2856.58 2024-08-22=2848.77 2024-08-23=2854.37
+      2024-08-26=2855.52 2024-08-27=2848.73 2024-08-28=2837.43 2024-08-29=2823.11
+      2024-08-30=2842.21 2024-09-02=2811.03 2024-09-03=2802.98；窗口内收盘极值 2811.03 ~ 2932.39
+    deviation: 方向 r=-4.3461%（基准 2024-07-31 收 2938.75 → 2024-09-02 收 2811.03）；死区 ±0.5%；振幅
+      4.3173%；window.to 为非交易日，顺延至 2024-09-02
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:44+08:00'
     event: created
     analysis: analysis/viewpoints/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
+  - at: '2026-12-19T21:11:52+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-058
   article_uid: bandzhimen:2024-07-31:0a8e461c
   article: accounts/bandzhimen/articles/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
@@ -1240,12 +1739,31 @@ forecasts:
   hedge: 可以；你是不是也有一丝丝的高兴
   confidence: medium
   note: 「年末」归一化到 2024-12-31；2974 为原文点位，照录。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:11:53+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2024-12-30 ~ 2025-01-02；收盘序列 2024-12-30=3407.33 2024-12-31=3351.76
+      2025-01-02=3262.56；窗口内收盘极值 3351.76 ~ 3351.76
+    deviation: 方向 r=-1.6309%（基准 2024-12-30 收 3407.33 → 2024-12-31 收 3351.76）；死区 ±0.5%；振幅
+      0.0000%；点位 2974 最小相对偏差 12.7021%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日
+      2024-12-31；达成日 2024-12-31，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✗'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:44+08:00'
     event: created
     analysis: analysis/viewpoints/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
+  - at: '2026-12-19T21:11:53+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✗'', ''window'': ''✓''}；无额外说明'
 - id: F-059
   article_uid: bandzhimen:2024-07-31:0a8e461c
   article: accounts/bandzhimen/articles/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
@@ -1263,12 +1781,31 @@ forecasts:
   hedge: 就不一定了；结果提前了；比我们计算的时间晚了一天
   confidence: medium
   note: 该组判断写于 7-31，所述 26/29/30 日均已过去，属回顾性陈述，照录并标注，不回填 verification。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:54+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-07-25 ~ 2024-08-01；收盘序列 2024-07-25=2886.74 2024-07-26=2890.90
+      2024-07-29=2891.84 2024-07-30=2879.30 2024-07-31=2938.75 2024-08-01=2932.39；窗口内收盘极值
+      2879.30 ~ 2938.75
+    deviation: 方向 r=+1.8017%（基准 2024-07-25 收 2886.74 → 2024-07-31 收 2938.75）；死区 ±0.5%；振幅
+      2.0647%；达成日 2024-07-31，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:44+08:00'
     event: created
     analysis: analysis/viewpoints/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
+  - at: '2026-12-19T21:11:54+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-060
   article_uid: bandzhimen:2024-07-31:0a8e461c
   article: accounts/bandzhimen/articles/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
@@ -1285,12 +1822,30 @@ forecasts:
   hedge: 左右；稍大
   confidence: medium
   note: 发文日 2024-07-31，「下个月11日」归一化到 2024-08-11；原文未给变盘方向，direction 记「震荡」。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:56+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-08-09 ~ 2024-08-13；收盘序列 2024-08-09=2862.19 2024-08-12=2858.20
+      2024-08-13=2867.95；窗口内收盘极值 2858.20 ~ 2858.20
+    deviation: 方向 r=-0.1394%（基准 2024-08-09 收 2862.19 → 2024-08-12 收 2858.20）；死区 ±0.5%；振幅
+      0.0000%；window.to 为非交易日，顺延至 2024-08-12；达成日 2024-08-12，时间项 ✓（顺延 1 交易日）
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓（顺延 1 交易日）''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:44+08:00'
     event: created
     analysis: analysis/viewpoints/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
+  - at: '2026-12-19T21:11:56+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓（顺延 1 交易日）''}；无额外说明'
 - id: F-061
   article_uid: bandzhimen:2024-07-31:0a8e461c
   article: accounts/bandzhimen/articles/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
@@ -1327,12 +1882,32 @@ forecasts:
   hedge: 我虽然对创业板的周期研究的比较少；我认为这里大概就是底了；这次，如果创业板在今天就是那个大底，也有蒙的成分
   confidence: medium
   note: 「理论底部点位」原文未给数值，target 写 null；2635 为保险指数起点描述，非创业板目标位。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:57+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-08-28 ~ 2024-08-30；收盘序列 2024-08-28=1531.45 2024-08-29=1541.40
+      2024-08-30=1580.46；窗口内收盘极值 1541.40 ~ 1541.40
+    deviation: 方向 r=+0.6497%（基准 2024-08-28 收 1531.45 → 2024-08-29 收 1541.40）；死区 ±0.5%；振幅
+      0.0000%；达成日 2024-08-29，时间项 ✓
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:45+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
+  - at: '2026-12-19T21:11:57+08:00'
+    event: hit
+    analysis: data/quotes/sz399006.json
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
 - id: F-063
   article_uid: bandzhimen:2024-08-29:fdedea02
   article: accounts/bandzhimen/articles/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
@@ -1370,12 +1945,30 @@ forecasts:
   hedge: 你即使要买入，也要逐步的买入；我也正在观察；请不要问我买什么
   confidence: medium
   note: 1515 为破位买点触发值，非目标位，target 写 null；「明天和下周」未给日历日期，window 只取发文日。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:11:58+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz399006&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-08-28 ~ 2024-08-30；收盘序列 2024-08-28=1531.45 2024-08-29=1541.40
+      2024-08-30=1580.46；窗口内收盘极值 1541.40 ~ 1541.40
+    deviation: 方向 r=+0.6497%（基准 2024-08-28 收 1531.45 → 2024-08-29 收 1541.40）；死区 ±0.5%；振幅
+      0.0000%；达成日 2024-08-29，时间项 ✓
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:45+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
+  - at: '2026-12-19T21:11:58+08:00'
+    event: hit
+    analysis: data/quotes/sz399006.json
+    note: '按 §5.3：白名单 创业板→sz399006；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-065
   article_uid: bandzhimen:2024-08-31:f897c81f
   article: accounts/bandzhimen/articles/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
@@ -1393,12 +1986,36 @@ forecasts:
   hedge: 大概率；极可能；这是一种最佳的预期走势
   confidence: medium
   note: 2815 为原文「仍不是大底」的已发生点位，非目标位，target 写 null；「9月」「九月」按日历归一化。
-  status: pending
-  verification: null
+  status: partial
+  verification:
+    checked_at: '2026-12-19T21:12:00+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: partial
+    actual: 取数窗口 2024-08-30 ~ 2024-10-08；收盘序列 2024-08-30=2842.21 2024-09-02=2811.03
+      2024-09-03=2802.98 2024-09-04=2784.28 2024-09-05=2788.31 2024-09-06=2765.81
+      2024-09-09=2736.49 2024-09-10=2744.19 2024-09-11=2721.80 2024-09-12=2717.12
+      2024-09-13=2704.09 2024-09-18=2717.28 2024-09-19=2736.02 2024-09-20=2736.81
+      2024-09-23=2748.92 2024-09-24=2863.13 2024-09-25=2896.31 2024-09-26=3000.95
+      2024-09-27=3087.53 2024-09-30=3336.50 2024-10-08=3489.78；窗口内收盘极值 2704.09 ~ 3336.50
+    deviation: 方向 r=+17.3910%（基准 2024-08-30 收 2842.21 → 2024-09-30 收 3336.50）；死区 ±0.5%；振幅
+      23.3872%；达成日 2024-09-24，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✗'', ''target'': ''N/A'', ''window'':
+      ''✓''}；见顶/见底未满足极值后反向 ≥0.5% 且连续 2 日收盘确认，按 §5.2 降为 partial'
   history:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+  - at: '2026-12-19T21:12:00+08:00'
+    event: partial
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✗'', ''target'': ''N/A'', ''window'':
+      ''✓''}；见顶/见底未满足极值后反向 ≥0.5% 且连续 2 日收盘确认，按 §5.2 降为 partial'
 - id: F-066
   article_uid: bandzhimen:2024-08-31:f897c81f
   article: accounts/bandzhimen/articles/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
@@ -1498,12 +2115,35 @@ forecasts:
   hedge: 比我的预期差多了；我当初没想到
   confidence: low
   note: 属对《八月展望（7/28）》判断的自我修正与已实现结果记录，按防偏差规则全量归档，不回填 verification。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:01+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-07-31 ~ 2024-09-03；收盘序列 2024-07-31=2938.75 2024-08-01=2932.39
+      2024-08-02=2905.34 2024-08-05=2860.70 2024-08-06=2867.28 2024-08-07=2869.83
+      2024-08-08=2869.90 2024-08-09=2862.19 2024-08-12=2858.20 2024-08-13=2867.95
+      2024-08-14=2850.65 2024-08-15=2877.36 2024-08-16=2879.43 2024-08-19=2893.67
+      2024-08-20=2866.66 2024-08-21=2856.58 2024-08-22=2848.77 2024-08-23=2854.37
+      2024-08-26=2855.52 2024-08-27=2848.73 2024-08-28=2837.43 2024-08-29=2823.11
+      2024-08-30=2842.21 2024-09-02=2811.03 2024-09-03=2802.98；窗口内收盘极值 2811.03 ~ 2932.39
+    deviation: 方向 r=-4.3461%（基准 2024-07-31 收 2938.75 → 2024-09-02 收 2811.03）；死区 ±0.5%；振幅
+      4.3173%；window.to 为非交易日，顺延至 2024-09-02；达成日 2024-08-02，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+  - at: '2026-12-19T21:12:01+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-071
   article_uid: bandzhimen:2023-07-31:595edd44
   article: accounts/bandzhimen/articles/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
@@ -1542,12 +2182,31 @@ forecasts:
   hedge: null
   confidence: medium
   note: 压力位 3323 与实际遇阻 3322.13 并存，照录并在 statement 中并列，未择一改写。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:02+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2023-07-28 ~ 2023-08-01；收盘序列 2023-07-28=3275.93 2023-07-31=3291.04
+      2023-08-01=3290.95；窗口内收盘极值 3291.04 ~ 3291.04
+    deviation: 方向 r=+0.4612%（基准 2023-07-28 收 3275.93 → 2023-07-31 收 3291.04）；死区 ±0.5%；振幅
+      0.0000%；点位 3323 最小相对偏差 0.0262%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2023-07-31；达成日
+      2023-07-31，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:09:44+08:00'
     event: created
     analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  - at: '2026-12-19T21:12:02+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-073
   article_uid: bandzhimen:2023-07-31:595edd44
   article: accounts/bandzhimen/articles/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
@@ -1585,12 +2244,35 @@ forecasts:
   confidence: medium
   note: 原文明确「这个九月」，window 归一化为 2023-09-01 至 2023-09-30 并在 note 说明；「小红或者小绿线」为方向不定的模糊表述，direction
     记「震荡」。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:03+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2023-08-31 ~ 2023-10-10；收盘序列 2023-08-31=3119.88 2023-09-01=3133.25
+      2023-09-04=3177.06 2023-09-05=3154.37 2023-09-06=3158.08 2023-09-07=3122.35
+      2023-09-08=3116.72 2023-09-11=3142.78 2023-09-12=3137.06 2023-09-13=3123.07
+      2023-09-14=3126.55 2023-09-15=3117.74 2023-09-18=3125.93 2023-09-19=3124.96
+      2023-09-20=3108.57 2023-09-21=3084.70 2023-09-22=3132.43 2023-09-25=3115.61
+      2023-09-26=3102.27 2023-09-27=3107.32 2023-09-28=3110.47 2023-10-09=3096.92
+      2023-10-10=3075.24；窗口内收盘极值 3084.70 ~ 3177.06
+    deviation: 方向 r=-0.7359%（基准 2023-08-31 收 3119.88 → 2023-10-09 收 3096.92）；死区 ±0.5%；振幅
+      2.9941%；window.to 为非交易日，顺延至 2023-10-09
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T20:09:45+08:00'
     event: created
     analysis: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  - at: '2026-12-19T21:12:03+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-075
   article_uid: bandzhimen:2023-09-13:aff26feb
   article: accounts/bandzhimen/articles/2023-09/2023-09-13-可以参考这一段-aff26feb.md
@@ -1608,12 +2290,30 @@ forecasts:
   confidence: medium
   note: 发文日 2023-09-13，「明天」归一化为 2023-09-14；同文又写「今天，你用kd是无法判断明天会发生什么的」与「明天可以反弹」并存，按全量归档口径两条矛盾表述都在本条
     evidence/hedge 中保留，未择一改写。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:05+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2023-09-13 ~ 2023-09-15；收盘序列 2023-09-13=3123.07 2023-09-14=3126.55
+      2023-09-15=3117.74；窗口内收盘极值 3126.55 ~ 3126.55
+    deviation: 方向 r=+0.1114%（基准 2023-09-13 收 3123.07 → 2023-09-14 收 3126.55）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T20:09:45+08:00'
     event: created
     analysis: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  - at: '2026-12-19T21:12:05+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-076
   article_uid: bandzhimen:2024-09-13:bee64589
   article: accounts/bandzhimen/articles/2024-09/2024-09-13-已经是底部区域-bee64589.md
@@ -1631,12 +2331,31 @@ forecasts:
   confidence: medium
   note: 2700/2710 为原文照录点位，取明确表述「破了2700点，就是底部」的 2700 为 target；发文日 2024-09-13，判断明确限定当日，window
     取当日。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:06+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2024-09-12 ~ 2024-09-18；收盘序列 2024-09-12=2717.12 2024-09-13=2704.09
+      2024-09-18=2717.28；窗口内收盘极值 2704.09 ~ 2704.09
+    deviation: 方向 r=-0.4796%（基准 2024-09-12 收 2717.12 → 2024-09-13 收 2704.09）；死区 ±0.5%；振幅
+      0.0000%；点位 2700 最小相对偏差 0.1248%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2024-09-13；达成日
+      2024-09-13，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:09:47+08:00'
     event: created
     analysis: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  - at: '2026-12-19T21:12:06+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-077
   article_uid: bandzhimen:2024-09-13:bee64589
   article: accounts/bandzhimen/articles/2024-09/2024-09-13-已经是底部区域-bee64589.md
@@ -1734,12 +2453,33 @@ forecasts:
   hedge: 附近
   confidence: medium
   note: 「9月底附近」归一化为 2023-09-30（窗口自发文日起），转换依据为原文「9月底」这一明确月内时点，note 保留「附近」模糊性。3053 为原文点位照录。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:07+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2023-09-15 ~ 2023-10-10；收盘序列 2023-09-15=3117.74 2023-09-18=3125.93
+      2023-09-19=3124.96 2023-09-20=3108.57 2023-09-21=3084.70 2023-09-22=3132.43
+      2023-09-25=3115.61 2023-09-26=3102.27 2023-09-27=3107.32 2023-09-28=3110.47
+      2023-10-09=3096.92 2023-10-10=3075.24；窗口内收盘极值 3084.70 ~ 3132.43
+    deviation: 方向 r=-0.6678%（基准 2023-09-15 收 3117.74 → 2023-10-09 收 3096.92）；死区 ±0.5%；振幅
+      1.5473%；点位 3053 最小相对偏差 0.6433%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2023-10-09；window.to
+      为非交易日，顺延至 2023-10-09；达成日 2023-10-09，时间项 ✓（顺延 1 交易日）
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓（顺延 1 交易日）''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:11+08:00'
     event: created
     analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  - at: '2026-12-19T21:12:07+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✓'', ''window'': ''✓（顺延 1 交易日）''}；无额外说明'
 - id: F-082
   article_uid: bandzhimen:2023-09-16:fa1357aa
   article: accounts/bandzhimen/articles/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
@@ -1757,12 +2497,31 @@ forecasts:
   confidence: high
   note: 发文日 2023-09-16 为周六，「下周」归一化为下一个交易周 2023-09-18 至 2023-09-22；原文未给具体日期，此为按自然周归一化并在
     note 说明。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:09+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2023-09-15 ~ 2023-09-25；收盘序列 2023-09-15=3117.74 2023-09-18=3125.93
+      2023-09-19=3124.96 2023-09-20=3108.57 2023-09-21=3084.70 2023-09-22=3132.43
+      2023-09-25=3115.61；窗口内收盘极值 3084.70 ~ 3132.43
+    deviation: 方向 r=+0.4712%（基准 2023-09-15 收 3117.74 → 2023-09-22 收 3132.43）；死区 ±0.5%；振幅
+      1.5473%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:11+08:00'
     event: created
     analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  - at: '2026-12-19T21:12:09+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-083
   article_uid: bandzhimen:2023-09-16:fa1357aa
   article: accounts/bandzhimen/articles/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
@@ -1779,12 +2538,37 @@ forecasts:
   hedge: 可以收红，也可以收黑
   confidence: medium
   note: 50 为 KD 关口数值而非指数点位，照录为 target 并在此标明口径；「下一根（9月）」为月 K 线，window 取 2023-09 整月。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:10+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2023-08-31 ~ 2023-10-10；收盘序列 2023-08-31=3119.88 2023-09-01=3133.25
+      2023-09-04=3177.06 2023-09-05=3154.37 2023-09-06=3158.08 2023-09-07=3122.35
+      2023-09-08=3116.72 2023-09-11=3142.78 2023-09-12=3137.06 2023-09-13=3123.07
+      2023-09-14=3126.55 2023-09-15=3117.74 2023-09-18=3125.93 2023-09-19=3124.96
+      2023-09-20=3108.57 2023-09-21=3084.70 2023-09-22=3132.43 2023-09-25=3115.61
+      2023-09-26=3102.27 2023-09-27=3107.32 2023-09-28=3110.47 2023-10-09=3096.92
+      2023-10-10=3075.24；窗口内收盘极值 3084.70 ~ 3177.06
+    deviation: 方向 r=-0.7359%（基准 2023-08-31 收 3119.88 → 2023-10-09 收 3096.92）；死区 ±0.5%；振幅
+      2.9941%；window.to 为非交易日，顺延至 2023-10-09；达成日 2023-09-21，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；target 为指标值/幅度或区间型，按
+      §5.2 点位项记 N/A，不套用 ±1%'
   history:
   - at: '2026-12-19T20:10:11+08:00'
     event: created
     analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  - at: '2026-12-19T21:12:10+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；target 为指标值/幅度或区间型，按
+      §5.2 点位项记 N/A，不套用 ±1%'
 - id: F-084
   article_uid: bandzhimen:2024-06-08:126369ac
   article: accounts/bandzhimen/articles/2024-06/2024-06-08-下周展望-6-8-126369ac.md
@@ -1802,12 +2586,32 @@ forecasts:
   confidence: medium
   note: 发文日 2024-06-08 为周六，「下周初」归一化为 2024-06-11 至 2024-06-14；3031.04 为原文所述周五新低点位，照录为
     target 并标明其为已有低点而非目标位。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:11+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-06-07 ~ 2024-06-17；收盘序列 2024-06-07=3051.28 2024-06-11=3028.05
+      2024-06-12=3037.47 2024-06-13=3028.92 2024-06-14=3032.63 2024-06-17=3015.89；窗口内收盘极值
+      3028.05 ~ 3037.47
+    deviation: 方向 r=-0.6112%（基准 2024-06-07 收 3051.28 → 2024-06-14 收 3032.63）；死区 ±0.5%；振幅
+      0.3111%；点位 3031.04 最小相对偏差 0.2267%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日
+      2024-06-14；达成日 2024-06-14，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:13+08:00'
     event: created
     analysis: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  - at: '2026-12-19T21:12:11+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''✓'', ''window'': ''✓''}；无额外说明'
 - id: F-085
   article_uid: bandzhimen:2024-06-08:126369ac
   article: accounts/bandzhimen/articles/2024-06/2024-06-08-下周展望-6-8-126369ac.md
@@ -1824,12 +2628,30 @@ forecasts:
   hedge: 他们是否能立即行动，我就不知道了；这只是对走势的预判，不具有任何参考意义
   confidence: low
   note: 发文日 2024-06-08，「下周三」归一化为 2024-06-12；原文为戏谑表述且自带免责，confidence 记 low，hedge 原文照录。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:13+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2024-06-11 ~ 2024-06-13；收盘序列 2024-06-11=3028.05 2024-06-12=3037.47
+      2024-06-13=3028.92；窗口内收盘极值 3037.47 ~ 3037.47
+    deviation: 方向 r=+0.3111%（基准 2024-06-11 收 3028.05 → 2024-06-12 收 3037.47）；死区 ±0.5%；振幅
+      0.0000%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:13+08:00'
     event: created
     analysis: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  - at: '2026-12-19T21:12:13+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-086
   article_uid: bandzhimen:2025-01-11:004480c0
   article: accounts/bandzhimen/articles/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
@@ -1847,12 +2669,34 @@ forecasts:
   confidence: medium
   note: 发文日 2025-01-11 为周六；「1月13开始的那周」与「下下周」归一化为 2025-01-13 至 2025-01-24 两个交易周，转换依据为原文明确给出的周起始日，保留作者自述「经常出错」的
     hedge。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:14+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2025-01-10 ~ 2025-01-27；收盘序列 2025-01-10=3168.52 2025-01-13=3160.76
+      2025-01-14=3240.94 2025-01-15=3227.12 2025-01-16=3236.03 2025-01-17=3241.82
+      2025-01-20=3244.38 2025-01-21=3242.62 2025-01-22=3213.62 2025-01-23=3230.16
+      2025-01-24=3252.63 2025-01-27=3250.60；窗口内收盘极值 3160.76 ~ 3252.63
+    deviation: 方向 r=+2.6546%（基准 2025-01-10 收 3168.52 → 2025-01-24 收 3252.63）；死区 ±0.5%；振幅
+      2.9066%；达成日 2025-01-14，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:14+08:00'
     event: created
     analysis: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  - at: '2026-12-19T21:12:14+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
 - id: F-087
   article_uid: bandzhimen:2025-01-11:004480c0
   article: accounts/bandzhimen/articles/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
@@ -1869,12 +2713,32 @@ forecasts:
   hedge: 最可能；不成熟的结论，不敢保证正确
   confidence: medium
   note: 3106 为原文点位照录并保留「附近」；「1月20日开始的那周」归一化为 2025-01-20 至 2025-01-24。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:15+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2025-01-17 ~ 2025-01-27；收盘序列 2025-01-17=3241.82 2025-01-20=3244.38
+      2025-01-21=3242.62 2025-01-22=3213.62 2025-01-23=3230.16 2025-01-24=3252.63
+      2025-01-27=3250.60；窗口内收盘极值 3213.62 ~ 3252.63
+    deviation: 方向 r=+0.3335%（基准 2025-01-17 收 3241.82 → 2025-01-24 收 3252.63）；死区 ±0.5%；振幅
+      1.2139%；点位 3106 最小相对偏差 3.1352%，容忍 1.0000%（2× 2.0000%，点位 ±1%（照录误差声明缺失）），达成日 2025-01-22；达成日
+      2025-01-22，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✗'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:14+08:00'
     event: created
     analysis: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  - at: '2026-12-19T21:12:15+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''✗'', ''window'': ''✓''}；无额外说明'
 - id: F-088
   article_uid: bandzhimen:2025-06-04:1cdae185
   article: accounts/bandzhimen/articles/2025-06/2025-06-04-什么是节点-1cdae185.md
@@ -1891,12 +2755,30 @@ forecasts:
   hedge: 谁也不知道它到了那天是不是低点；因为节点可以反序；尤其是提前N天的判断
   confidence: low
   note: 发文日 2025-06-04，节点日期 6 月 6 日为原文明确日期，window 取当日；原文自带强烈不确定性，confidence 记 low。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:17+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2025-06-05 ~ 2025-06-09；收盘序列 2025-06-05=3384.10 2025-06-06=3385.36
+      2025-06-09=3399.77；窗口内收盘极值 3385.36 ~ 3385.36
+    deviation: 方向 r=+0.0372%（基准 2025-06-05 收 3384.10 → 2025-06-06 收 3385.36）；死区 ±0.5%；振幅
+      0.0000%；达成日 2025-06-06，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:10:16+08:00'
     event: created
     analysis: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+  - at: '2026-12-19T21:12:17+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；无额外说明'
 - id: F-089
   article_uid: bandzhimen:2025-06-04:1cdae185
   article: accounts/bandzhimen/articles/2025-06/2025-06-04-什么是节点-1cdae185.md
@@ -2056,12 +2938,34 @@ forecasts:
   hedge: 大约；也只是看个大概；牛市周期和空间一般是有误差的；根据下半年那个低点的时间，似乎调整时间长了一些
   confidence: medium
   note: 发文日 2026-05-12，「6月初的样子」及作者列举的「5月底、6月初、5月30日左右、6月3日左右」归一化为 2026-06-01 至 2026-06-10，转换依据为原文列举的具体日期，保留「大约」模糊性。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:18+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2026-05-29 ~ 2026-06-11；收盘序列 2026-05-29=4068.57 2026-06-01=4057.74
+      2026-06-02=4075.10 2026-06-03=4083.97 2026-06-04=4057.78 2026-06-05=4027.74
+      2026-06-08=3959.34 2026-06-09=4010.03 2026-06-10=3993.23 2026-06-11=3987.01；窗口内收盘极值
+      3959.34 ~ 4083.97
+    deviation: 方向 r=-1.8518%（基准 2026-05-29 收 4068.57 → 2026-06-10 收 3993.23）；死区 ±0.5%；振幅
+      3.1477%；达成日 2026-06-05，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
   history:
   - at: '2026-12-19T20:11:48+08:00'
     event: created
     analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  - at: '2026-12-19T21:12:18+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''confirmation'': ''✓'', ''target'': ''N/A'', ''window'':
+      ''✓''}；无额外说明'
 - id: F-097
   article_uid: bandzhimen:2026-05-14:6dd508b2
   article: accounts/bandzhimen/articles/2026-05/2026-05-14-我并不大气-6dd508b2.md
@@ -2181,12 +3085,37 @@ forecasts:
   hedge: 我曾预判…但是结果还是阴线；不要完全相信我们的判断，尤其是远期判断
   confidence: medium
   note: 25 点为月 K 线实体/涨跌点数的阈值而非指数点位，照录为 target 并在此标明口径；「8月」归一化为 2024-08 整月。该预判发文时已被作者自述为错判，按全量归档照录。
-  status: pending
-  verification: null
+  status: hit
+  verification:
+    checked_at: '2026-12-19T21:12:19+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: hit
+    actual: 取数窗口 2024-07-31 ~ 2024-09-03；收盘序列 2024-07-31=2938.75 2024-08-01=2932.39
+      2024-08-02=2905.34 2024-08-05=2860.70 2024-08-06=2867.28 2024-08-07=2869.83
+      2024-08-08=2869.90 2024-08-09=2862.19 2024-08-12=2858.20 2024-08-13=2867.95
+      2024-08-14=2850.65 2024-08-15=2877.36 2024-08-16=2879.43 2024-08-19=2893.67
+      2024-08-20=2866.66 2024-08-21=2856.58 2024-08-22=2848.77 2024-08-23=2854.37
+      2024-08-26=2855.52 2024-08-27=2848.73 2024-08-28=2837.43 2024-08-29=2823.11
+      2024-08-30=2842.21 2024-09-02=2811.03 2024-09-03=2802.98；窗口内收盘极值 2811.03 ~ 2932.39
+    deviation: 方向 r=-4.3461%（基准 2024-07-31 收 2938.75 → 2024-09-02 收 2811.03）；死区 ±0.5%；振幅
+      4.3173%；window.to 为非交易日，顺延至 2024-09-02；达成日 2024-08-02，时间项 ✓
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；target 为指标值/幅度或区间型，按
+      §5.2 点位项记 N/A，不套用 ±1%'
   history:
   - at: '2026-12-19T20:11:52+08:00'
     event: created
     analysis: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  - at: '2026-12-19T21:12:19+08:00'
+    event: hit
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✓'', ''target'': ''N/A'', ''window'': ''✓''}；target 为指标值/幅度或区间型，按
+      §5.2 点位项记 N/A，不套用 ±1%'
 - id: F-103
   article_uid: bandzhimen:2024-09-15:8a9083f8
   article: accounts/bandzhimen/articles/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
@@ -2205,12 +3134,39 @@ forecasts:
   confidence: medium
   note: 「月线变盘理论值是在10月…早了也得是9月」归一化为 2024-09-01 至 2024-10-31，转换依据为原文明确月份及一个月误差声明，保留误差
     hedge。
-  status: pending
-  verification: null
+  status: miss
+  verification:
+    checked_at: '2026-12-19T21:12:21+08:00'
+    source: '新浪 https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=1023
+      + 腾讯 https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,2000,qfq（day
+      字段不复权）；数据截止 2026-12-18；不复权；收盘价 round(x,2) 归一、容差 0.01 点；缓存 20261219T210245p0800；第二源状态
+      fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote
+      end closed connection without response））'
+    outcome: miss
+    actual: 取数窗口 2024-08-30 ~ 2024-11-01；收盘序列 2024-08-30=2842.21 2024-09-02=2811.03
+      2024-09-03=2802.98 2024-09-04=2784.28 2024-09-05=2788.31 2024-09-06=2765.81
+      2024-09-09=2736.49 2024-09-10=2744.19 2024-09-11=2721.80 2024-09-12=2717.12
+      2024-09-13=2704.09 2024-09-18=2717.28 2024-09-19=2736.02 2024-09-20=2736.81
+      2024-09-23=2748.92 2024-09-24=2863.13 2024-09-25=2896.31 2024-09-26=3000.95
+      2024-09-27=3087.53 2024-09-30=3336.50 2024-10-08=3489.78 2024-10-09=3258.86
+      2024-10-10=3301.93 2024-10-11=3217.74 2024-10-14=3284.32 2024-10-15=3201.29
+      2024-10-16=3202.95 2024-10-17=3169.38 2024-10-18=3261.56 2024-10-21=3268.11
+      2024-10-22=3285.87 2024-10-23=3302.80 2024-10-24=3280.26 2024-10-25=3299.70
+      2024-10-28=3322.20 2024-10-29=3286.41 2024-10-30=3266.24 2024-10-31=3279.82
+      2024-11-01=3272.01；窗口内收盘极值 2704.09 ~ 3489.78
+    deviation: 方向 r=+15.3968%（基准 2024-08-30 收 2842.21 → 2024-10-31 收 3279.82）；死区 ±0.5%；振幅
+      29.0556%
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
   history:
   - at: '2026-12-19T20:11:52+08:00'
     event: created
     analysis: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  - at: '2026-12-19T21:12:21+08:00'
+    event: miss
+    analysis: data/quotes/sh000001.json
+    note: '按 §5.3：白名单 上证指数→sh000001；两源交叉验证重叠 1023 日、不一致 0 日（容差 0.01 点，归一 round(x,2)）；检查项
+      {''direction'': ''✗'', ''target'': ''N/A'', ''window'': ''N/A''}；无额外说明'
 - id: F-104
   article_uid: bandzhimen:2025-08-09:4b7b406e
   article: accounts/bandzhimen/articles/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md

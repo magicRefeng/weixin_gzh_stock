@@ -17,7 +17,7 @@
 
 ## 当前边界（v0，已确认口径）
 
-1. **只归档观点，判定须显式执行**：`verification` 字段与状态机已预留；2026-12-19 已接入行情数据层（新浪主源 + 东财首选/腾讯备用第二源，见 `docs/ledger-spec.md` §5.6），但 `verify` 默认只出候选、不落账本，状态迁移须人工审过首条样例后经 `verify --apply --id <F-xxx>` 逐条执行。**当前 105 条仍全 `pending`，不产出命中率或校准度**；自动任务禁止自行判定或回填 `verification`。
+1. **归档观点，判定须显式执行**：2026-12-19 已接入行情数据层（新浪主源 + 东财首选/腾讯备用第二源，见 `docs/ledger-spec.md` §5.6）；人工审过首条样例（`F-001`）后，47 条非 void 观点已用 `verify --apply --id` 逐条迁移，`verification` 与 `history` 齐全，其余 58 条 void 候选按契约保持 `pending`。**命中率、按维度 X/Y、样本量与统计区间**由 `python3 scripts/forecast.py report` 与 `analysis/VERIFICATION.md` 确定性产出（§6.3）；`verify` 默认仍为 dry-run、不落账本，自动任务禁止自行判定或回填 `verification`。
 2. **全量归档**：每篇的每条可证伪判断都必须记录，包括错判。禁止只记录命中观点（事后偏差会让统计失去意义）。
 3. **仓库可见性**：远端 `https://github.com/magicRefeng/weixin_gzh_stock.git` 当前为 **public**，由用户于 2026-12-19 明确确认保持公开。公开归档带投资建议性质全文的版权与合规敏感度高于技术文章，此风险已告知并由用户接受；后续若改变可见性，需同步复核 `docs/automation.md` 的链接口径。
 4. **不构成投资建议**：本库仅用于个人研究与口径检验，不是投资依据。原文统一带「投资有风险，入市须谨慎」免责声明。
@@ -34,6 +34,7 @@
 │   └── articles/YYYY-MM/*.md   # 归档原文（不可变档案）
 ├── analysis/
 │   ├── README.md                # 生成：观点总览（ima 同步源）
+│   ├── VERIFICATION.md          # 生成：判定汇总（命中率 / 按维度 X/Y / 样本量 / 统计区间）
 │   ├── forecasts.yaml           # 账本（由 ingest 维护，勿手改）
 │   ├── viewpoints/YYYY-MM/*.md  # 观点分析文件
 │   └── teachings/               # 教学内容体系（图文走势/技法/公式/适用条件）
@@ -44,9 +45,10 @@
 │   └── assets/                  # 79 张联系表 + 50 张纯图 PDF 页面图
 ├── data/quotes/                 # 双源行情缓存快照（含 manifest.json 与 5 个指数序列）
 ├── scripts/forecast.py         # CLI 入口
-├── scripts/fxlib/               # 路径、账本、渲染、校验、行情取数、判定候选
+├── scripts/fxlib/               # 路径、账本、渲染、校验、行情取数、判定候选、统计
 │   ├── market.py                # 双源取数 / 精度归一 / 交叉验证 / 缓存
-│   └── verify.py                # §5 判定候选生成与单条显式迁移
+│   ├── verify.py                # §5 判定候选生成与单条显式迁移
+│   └── stats.py                 # §5.3/§6.3 判定汇总（report 与 VERIFICATION.md）
 ├── scripts/weread_collect.py    # 微信读书补充采集（已核实收录，见 docs/automation.md）
 ├── scripts/cloud_sync.sh        # 云端/任务启动同步门禁
 ├── docs/ledger-spec.md           # 观点—验证口径定义
@@ -65,6 +67,7 @@ python3 scripts/forecast.py validate
 python3 scripts/forecast.py fetch-quotes          # 双源取数 + 交叉验证，只写 data/quotes/
 python3 scripts/forecast.py verify               # dry-run：输出候选判定与逐条理由，不改账本
 python3 scripts/forecast.py verify --apply --id F-001   # 审样例后逐条显式迁移
+python3 scripts/forecast.py report                     # 判定汇总（命中率/维度 X/Y/统计区间）
 python3 -m unittest discover -s tests -v
 
 python3 scripts/weread_collect.py --self-test
@@ -80,4 +83,4 @@ bash scripts/cloud_sync.sh
 
 用户 2026-12-19 确认按方案 B 接入参考仓库登记的数据源：**主源新浪财经行情 API**（`datalen=1023`，实测最早 2022-09-28）+ **首选第二源东方财富历史 K 线**（可指定区间，实测可回溯 2018-01-02）；东财限流时由用户确认的**备用第二源腾讯 `fqkline`** 自动接管（实测 5 个代码可用，主要指数回溯至 2018-09-18）。均为不复权日频 OHLCV，收盘价按 `round(x,2)` 归一、容差 ≤0.01 点交叉验证；五个指数代码 `sh000001` / `sz399001` / `sz399006` / `sh000688` / `sh000680` 已在本环境逐一实测通过，腾讯备用生效时重叠 1023 日 / 不一致 0 日。完整契约、三级降级链与覆盖范围测算见 `docs/ledger-spec.md` §5.6。
 
-`fetch-quotes` 只写 `data/quotes/` 缓存，`verify` 默认 dry-run 只出候选；**接入数据源 ≠ 开始判定**。`void` 规则（白名单外 subject、风格类方向、`window=null`、数据缺失、两源不一致）与 N/A 不进分母等约束全部按 §5 执行，不对账本字段做事后推算。
+`fetch-quotes` 只写 `data/quotes/` 缓存，`verify` 默认 dry-run 只出候选；**接入数据源 ≠ 开始判定**，状态迁移必须人工审样例后逐条显式执行（2026-12-19 已完成首轮 47 条）。`void` 规则（白名单外 subject、风格类方向、`window=null`、数据缺失、两源不一致）、`void` 候选不自动迁移、N/A 不进分母等约束全部按 §5 执行，不对账本字段做事后推算。命中率与按维度 X/Y 见 `analysis/VERIFICATION.md`。

@@ -5,6 +5,7 @@
     python3 scripts/forecast.py status
     python3 scripts/forecast.py validate
     python3 scripts/forecast.py rebuild
+    python3 scripts/forecast.py report
     python3 scripts/forecast.py ingest <原文> [--viewpoint <分析>] [--cleanup]
     python3 scripts/forecast.py fetch-quotes
     python3 scripts/forecast.py verify [--id F-xxx] [--apply]
@@ -33,7 +34,7 @@ from fxlib.ledger import (  # noqa: E402
 )
 from fxlib.render import rebuild, scan_articles, scan_viewpoints, _accounts  # noqa: E402
 from fxlib.validate import validate_repo, content_hash_of_body  # noqa: E402
-from fxlib import market, verify as verify_lib  # noqa: E402
+from fxlib import market, stats, verify as verify_lib  # noqa: E402
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 
@@ -227,8 +228,15 @@ def cmd_status(args: argparse.Namespace) -> int:
     checked = sum(1 for f in ledger["forecasts"] if f["status"] != "pending")
     print(
         "验证口径：行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，§5.6）；状态迁移须人工审样例后经 "
-        f"verify --apply --id 显式执行。当前已检验 {checked} 条，不产出命中率。"
+        f"verify --apply --id 显式执行。当前已检验 {checked} 条，判定汇总见 analysis/VERIFICATION.md"
+        "（或 report 命令）。"
     )
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    stats.print_summary(ROOT, load_ledger(ROOT))
+    print("明细已生成：analysis/VERIFICATION.md")
     return 0
 
 
@@ -281,6 +289,7 @@ def main() -> int:
     sub.add_parser("status")
     sub.add_parser("validate")
     sub.add_parser("rebuild")
+    sub.add_parser("report")
     p = sub.add_parser("ingest")
     p.add_argument("raw")
     p.add_argument("--viewpoint")
@@ -293,7 +302,7 @@ def main() -> int:
     try:
         return {
             "status": cmd_status, "validate": cmd_validate,
-            "rebuild": cmd_rebuild, "ingest": cmd_ingest,
+            "rebuild": cmd_rebuild, "report": cmd_report, "ingest": cmd_ingest,
             "fetch-quotes": cmd_fetch_quotes, "verify": cmd_verify,
         }[args.command](args)
     except ForecastError as exc:

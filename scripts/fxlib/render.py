@@ -70,7 +70,9 @@ def render_overview(root: Path, ledger: dict) -> str:
         f"文章 {len(articles)} 篇（已分析 {len(viewpoints)}）· 观点 {len(forecasts)} 条"
         f"（待检验 {len(pending)} · 已检验 {len(checked)}）。",
         "",
-        "> 行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，`docs/ledger-spec.md` §5.6）；状态迁移须人工审样例后经 `verify --apply --id` 显式执行，当前不产出命中率或校准度。",
+        f"> 行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，`docs/ledger-spec.md` §5.6）；"
+        f"已检验 {len(checked)} 条，判定汇总（命中率、按维度 X/Y、样本量与统计区间）见 "
+        f"[VERIFICATION.md](VERIFICATION.md)；其余 {len(pending)} 条按契约保持 `pending`，不自动迁移。",
         "",
         "## 1. 待检验观点",
         "",
@@ -98,7 +100,7 @@ def render_overview(root: Path, ledger: dict) -> str:
                 f"| {v['status']} | {_source_link(rel, v)} |"
             )
     else:
-        lines.append("（暂无；状态迁移须人工审样例后逐条显式执行）")
+        lines.append("（暂无；状态迁移须人工审样例后经 `verify --apply --id` 逐条显式执行）")
     lines += ["", "## 3. 观点分析清单", ""]
     if viewpoints:
         lines += ["| 发布日期 | 公众号 | 原文 | 分析 | 新增编号 |", "| --- | --- | --- | --- | --- |"]
@@ -165,6 +167,8 @@ def rebuild(root: Path, ledger: dict | None = None) -> None:
         from .ledger import load_ledger
         ledger = load_ledger(root)
     write_text(root / "analysis/README.md", render_overview(root, ledger))
+    from . import stats  # 避免与 stats 的导入顺序耦合
+    write_text(root / "analysis/VERIFICATION.md", stats.render_markdown(root, ledger))
     for slug, name in _accounts(root):
         write_text(root / f"accounts/{slug}/INDEX.md", render_index(root, ledger, slug, name))
 

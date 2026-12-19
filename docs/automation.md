@@ -8,7 +8,7 @@
 | --- | --- |
 | 任务 ID | `ed429631-63d2-41c5-9a8d-3a60f4de6f34` |
 | 频率 | 每日 09:00（`FREQ=DAILY;BYHOUR=9;BYMINUTE=0`，与 06:30 错峰） |
-| 初始状态 | `PAUSED`，待人工审过首篇入库样例后再切 `ACTIVE` |
+| 当前状态 | `ACTIVE`（初建为 `PAUSED`；2026-12-19 首条判定样例 `F-001` 人工审过后启用，每日 09:00 自动运行） |
 | 工作目录 | `/Users/glodon/WorkBuddy/bandzhimen-forecasts` |
 | 远端 origin | `https://github.com/magicRefeng/weixin_gzh_stock.git`（`main`）；**当前为 public**，由用户 2026-12-19 确认保持公开 |
 | 目标账号 | `bandzhimen`（唯一，`active`） |
@@ -137,7 +137,7 @@ ima 目标库、推送文件清单、更新/新增/跳过数量、失败项与�
 
 ## 明确禁止
 
-- 不在自动任务中执行 `fetch-quotes` / `verify`、不做状态迁移、不产出命中率或校准度（见 `ledger-spec.md` §5.6）。行情取数与判定由维护者在人工审样例后显式执行。
+- 不在自动任务中执行 `fetch-quotes` / `verify` / `verify --apply`、不做状态迁移、不自行产出命中率或校准度（见 `ledger-spec.md` §5.6）。行情取数、判定与显式迁移由维护者侧完成；2026-12-19 已完成首轮 47 条迁移与 `analysis/VERIFICATION.md` 汇总。
 - 不把 `gh_af03b68c227a` 当作 `__biz`；`__biz` 已核实，但仍以实际收录状态为准，风控即降级。
 - 不读写技术库 `/Users/glodon/WorkBuddy/2026-12-15-17-58-54/`，不修改其 `accounts.md`、`taxonomy/topics.yaml`、`claims.yaml` 或自动任务提示词。
 - 不把 Cookie / Token / 上传签名写入仓库、日志、报告、提交信息或 remote URL。
