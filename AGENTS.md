@@ -15,7 +15,7 @@
 2. **不要修改或重命名已归档的原文与分析文件**：`accounts/**/articles/**`、`analysis/viewpoints/**` 是档案。需要修正走 `docs/ledger-spec.md` 的修订流程。
 3. **原文只能通过 `ingest` 归档**；脚本会拒绝覆盖、重复分析与失效引用。
 4. **不编造数据**：`statement`、`evidence`、标的、方向、目标位、时间窗必须来自原文；不得编造点位、指数、引文或来源。原文没有的信息写入「局限与待验证」，而不是 viewpoints。
-5. **不输出命中率**：`verification` 未接入可核验行情数据源前，任何状态判定、命中率、校准度都不得产出。宁可留 `pending`，也不要凭印象回填。
+5. **不输出命中率**：双源行情虽已接入（§5.6），但状态判定、命中率、校准度仍不得自动产出。`verify` 默认 dry-run，只有人工审过首条样例后 `verify --apply --id <F-xxx>` 可逐条迁移；宁可留 `pending`，也不要凭印象回填。
 6. **全量归档**：不得因为观点看起来会错就跳过；事后偏差会破坏整个库的价值。
 7. **广告/软文过滤**：明确标注推广、课程/商品/服务售卖、优惠码、扫码引流、购买链接的文章跳过并报告。文末的投资风险免责声明 ≠ 广告，不据此跳过。
 8. **完成后运行** `python3 scripts/forecast.py validate` 与 `python3 -m unittest discover -s tests -v`。校验失败时修复根因，不要改校验器或生成文件来「通过」。
@@ -23,6 +23,7 @@
 10. **凭据**：`GITHUB_TOKEN` / `WEREAD_COOKIE` 只在 WorkBuddy 自动任务提示词与运行时环境变量/系统凭据存储，不写入仓库、remote URL、日志、提交信息或报告，不得回显。`.env.example` 仅列键名；`.gitignore` 已忽略 `.env` 与 `output/`。
 11. **ima 副本**：ima 专用副本在仓库外临时目录生成，不改源文件；不上传原文全文、`forecasts.yaml`、脚本、测试或任何凭据。
 12. **离线档案通道**：`archive/` 与 `analysis/teachings/` 是 2026-12-19 用户确认的第二通道。`archive/manifest.json` 的 `date_basis` / `url_verified` 必须逐篇如实标注，收藏时间、文件名日期都是近似或推定，**不可当作发布时间**；只有 `url_verified: self` 且 nickname 为「波段之门」的档案可走 `ingest` 进正式账本。`archive/external/` 的别号文章只作对照，不并入本号方法论；`analysis/teachings/` 的摘录必须逐字引用、不改写。
+13. **行情数据**：只用 `scripts/fxlib/market.py` 登记的双源（新浪主源 + 东财第二源）与 `docs/ledger-spec.md` §5.6 的 `secid` 映射；不得改用相近指数、其他平台汇总文本或 AI 记忆中的点位。东财限流降级时按契约保留缓存并标 `degraded`，不得静默用单源外推。收盘价交叉验证必须先 `round(x,2)` 归一、容差 ≤0.01 点；`void` 与 N/A 不进分母。`data/quotes/` 是取数快照，不是可手工改写的真值源。
 
 ## 采集通道状态（2026-12-19 已核实启用）
 

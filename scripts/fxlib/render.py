@@ -70,7 +70,7 @@ def render_overview(root: Path, ledger: dict) -> str:
         f"文章 {len(articles)} 篇（已分析 {len(viewpoints)}）· 观点 {len(forecasts)} 条"
         f"（待检验 {len(pending)} · 已检验 {len(checked)}）。",
         "",
-        "> 当前未接入行情数据源，所有观点状态均为 `pending`；不产出命中率或校准度。",
+        "> 双源行情已接入（`docs/ledger-spec.md` §5.6）；状态迁移须人工审样例后经 `verify --apply --id` 显式执行，当前不产出命中率或校准度。",
         "",
         "## 1. 待检验观点",
         "",
@@ -98,7 +98,7 @@ def render_overview(root: Path, ledger: dict) -> str:
                 f"| {v['status']} | {_source_link(rel, v)} |"
             )
     else:
-        lines.append("（暂无；状态迁移须在口径参数与数据源确定后执行）")
+        lines.append("（暂无；状态迁移须人工审样例后逐条显式执行）")
     lines += ["", "## 3. 观点分析清单", ""]
     if viewpoints:
         lines += ["| 发布日期 | 公众号 | 原文 | 分析 | 新增编号 |", "| --- | --- | --- | --- | --- |"]

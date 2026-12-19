@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "fetched_at": "2026-12-19T20:51:02+08:00",
+ "snapshot": "20261219T205102p0800",
+ "spec": "docs/ledger-spec.md §5.6",
+ "primary_source": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData",
+ "secondary_source": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+ "adjust": "不复权",
+ "timezone": "Asia/Shanghai",
+ "normalization": "round(x, 2)",
+ "tolerance": 0.01,
+ "codes": [
+  "sh000001",
+  "sz399001",
+  "sz399006",
+  "sh000688",
+  "sh000680"
+ ],
+ "series": [
+  {
+   "code": "sh000001",
+   "subject": "上证指数",
+   "count": 1023,
+   "range": [
+    "2022-09-28",
+    "2026-12-18"
+   ],
+   "overlap_days": 0,
+   "mismatch_count": 0,
+   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+  },
+  {
+   "code": "sz399001",
+   "subject": "深证成指",
+   "count": 1023,
+   "range": [
+    "2022-09-28",
+    "2026-12-18"
+   ],
+   "overlap_days": 0,
+   "mismatch_count": 0,
+   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+  },
+  {
+   "code": "sz399006",
+   "subject": "创业板",
+   "count": 1023,
+   "range": [
+    "2022-09-28",
+    "2026-12-18"
+   ],
+   "overlap_days": 0,
+   "mismatch_count": 0,
+   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+  },
+  {
+   "code": "sh000688",
+   "subject": "科创50",
+   "count": 1023,
+   "range": [
+    "2022-09-28",
+    "2026-12-18"
+   ],
+   "overlap_days": 0,
+   "mismatch_count": 0,
+   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+  },
+  {
+   "code": "sh000680",
+   "subject": "科创综指",
+   "count": 1023,
+   "range": [
+    "2022-09-28",
+    "2026-12-18"
+   ],
+   "overlap_days": 0,
+   "mismatch_count": 0,
+   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+  }
+ ]
+}

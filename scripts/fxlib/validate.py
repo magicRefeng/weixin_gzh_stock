@@ -89,10 +89,28 @@ def validate_repo(root: Path) -> list[str]:
         where = f"{LEDGER_REL}: {f.get('id')}"
         if not FORECAST_ID_RE.fullmatch(str(f.get("id"))) or f["id"] != f"F-{i:03d}":
             errors.append(f"{where}: 编号应为 F-{i:03d}")
-        if f.get("status") != "pending":
-            errors.append(f"{where}: v0 只允许 pending，当前 {f.get('status')}")
-        if f.get("verification") is not None:
-            errors.append(f"{where}: v0 未接数据源，verification 必须为 null")
+        status = f.get("status")
+        if status not in ("pending", "hit", "partial", "miss", "void"):
+            errors.append(f"{where}: 状态不合法：{status}")
+        v = f.get("verification")
+        if status in ("hit", "partial", "miss"):
+            if not isinstance(v, dict):
+                errors.append(f"{where}: 已检验观点缺少 §4 verification")
+            else:
+                required = {"checked_at", "source", "outcome", "actual", "deviation", "note"}
+                if set(v) != required:
+                    errors.append(f"{where}: verification 字段须为 {sorted(required)}")
+                if v.get("outcome") != status:
+                    errors.append(f"{where}: verification.outcome 与 status 不一致")
+                if not str(v.get("checked_at", "")).endswith("+08:00"):
+                    errors.append(f"{where}: verification.checked_at 须带 +08:00")
+                for k in ("source", "actual", "deviation", "note"):
+                    if not isinstance(v.get(k), str) or not v[k].strip():
+                        errors.append(f"{where}: verification.{k} 须为非空字符串")
+            if not isinstance(f.get("history"), list) or f["history"][-1].get("event") != status:
+                errors.append(f"{where}: 已检验观点 history 末条须为 {status} 迁移事件")
+        elif v is not None:
+            errors.append(f"{where}: pending/void 观点的 verification 必须为 null")
         if f.get("article_uid") not in uids:
             errors.append(f"{where}: article_uid 不在原文档案中")
         if not (root / str(f.get("article", ""))).is_file():

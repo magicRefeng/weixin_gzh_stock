@@ -6,6 +6,8 @@
     python3 scripts/forecast.py validate
     python3 scripts/forecast.py rebuild
     python3 scripts/forecast.py ingest <原文> [--viewpoint <分析>] [--cleanup]
+    python3 scripts/forecast.py fetch-quotes
+    python3 scripts/forecast.py verify [--id F-xxx] [--apply]
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ from fxlib.ledger import (  # noqa: E402
 )
 from fxlib.render import rebuild, scan_articles, scan_viewpoints, _accounts  # noqa: E402
 from fxlib.validate import validate_repo, content_hash_of_body  # noqa: E402
+from fxlib import market, verify as verify_lib  # noqa: E402
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 
@@ -221,7 +224,53 @@ def cmd_status(args: argparse.Namespace) -> int:
     print(f"账号：{', '.join(f'{s}({n})' for s, n in _accounts(ROOT))}")
     print(f"原文 {len(scan_articles(ROOT))} 篇 · 分析 {len(scan_viewpoints(ROOT))} 篇")
     print(f"观点 {len(ledger['forecasts'])} 条 · 下一编号 F-{ledger['next_forecast_number']:03d}")
-    print("验证口径：未接入行情数据源，全部为 pending，不产出命中率。")
+    checked = sum(1 for f in ledger["forecasts"] if f["status"] != "pending")
+    print(
+        "验证口径：双源行情已接入（§5.6）；状态迁移须人工审样例后经 "
+        f"verify --apply --id 显式执行。当前已检验 {checked} 条，不产出命中率。"
+    )
+    return 0
+
+
+def cmd_fetch_quotes(args: argparse.Namespace) -> int:
+    manifest = market.fetch_quotes(ROOT)
+    print(f"行情缓存：data/quotes/（快照 {manifest['snapshot']}，{manifest['fetched_at']}）")
+    for s in manifest["series"]:
+        print(
+            f"  {s['code']} {s['subject']}：{s['count']} 条（{s['range'][0]} ~ {s['range'][1]}）"
+            f"，重叠 {s['overlap_days']} 日 / 不一致 {s['mismatch_count']} 日，东财 {s['eastmoney_status']}"
+        )
+    print("仅写缓存，未改账本与状态。")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    ledger = load_ledger(ROOT)
+    candidates = verify_lib.build_candidates(ROOT, ledger, only_id=args.id)
+    if not candidates:
+        raise ForecastError(f"未找到观点：{args.id}")
+    counts: dict[str, int] = {}
+    for c in candidates:
+        counts[c["outcome"]] = counts.get(c["outcome"], 0) + 1
+        checks = " ".join(f"{k}={v}" for k, v in c["checks"].items())
+        print(
+            f"{c['id']} [{c['subject']}/{c['direction']}] → {c['outcome']}"
+            f"  {checks}  {'; '.join(c['reasons']) if c['reasons'] else ''}"
+        )
+        if c["outcome"] != "void" and c["verification"]:
+            print(f"    actual: {c['verification']['actual']}")
+            print(f"    deviation: {c['verification']['deviation']}")
+    print("候选汇总：" + " / ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+    if not args.apply:
+        print("dry-run：未修改账本；审过样例后用 verify --apply --id <F-xxx> 逐条迁移。")
+        return 0
+    if not args.id:
+        raise ForecastError("--apply 必须指定 --id，一次只迁移一条")
+    c = candidates[0]
+    new_ledger = verify_lib.apply_one(ROOT, ledger, c)
+    save_ledger(ROOT, new_ledger)
+    rebuild(ROOT, new_ledger)
+    print(f"已迁移 {c['id']} → {c['outcome']}，写 verification 与 history，并重建汇总。")
     return 0
 
 
@@ -235,11 +284,16 @@ def main() -> int:
     p.add_argument("raw")
     p.add_argument("--viewpoint")
     p.add_argument("--cleanup", action="store_true")
+    sub.add_parser("fetch-quotes")
+    v = sub.add_parser("verify")
+    v.add_argument("--id", help="只处理指定 F-xxx")
+    v.add_argument("--apply", action="store_true", help="显式迁移（必须与 --id 同时给出）")
     args = parser.parse_args()
     try:
         return {
             "status": cmd_status, "validate": cmd_validate,
             "rebuild": cmd_rebuild, "ingest": cmd_ingest,
+            "fetch-quotes": cmd_fetch_quotes, "verify": cmd_verify,
         }[args.command](args)
     except ForecastError as exc:
         print(f"错误：{exc}")
