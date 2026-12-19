@@ -49,6 +49,7 @@
 │   ├── market.py                # 双源取数 / 精度归一 / 交叉验证 / 缓存
 │   ├── verify.py                # §5 判定候选生成与单条显式迁移
 │   └── stats.py                 # §5.3/§6.3 判定汇总（report 与 VERIFICATION.md）
+├── scripts/ima_sync.py          # ima 专用副本与同步清单生成（§9，输出目录必须在仓库外）
 ├── scripts/weread_collect.py    # 微信读书补充采集（已核实收录，见 docs/automation.md）
 ├── scripts/cloud_sync.sh        # 云端/任务启动同步门禁
 ├── docs/ledger-spec.md           # 观点—验证口径定义
@@ -70,6 +71,7 @@ python3 scripts/forecast.py verify --apply --id F-001   # 审样例后逐条显�
 python3 scripts/forecast.py report                     # 判定汇总（命中率/维度 X/Y/统计区间）
 python3 -m unittest discover -s tests -v
 
+python3 scripts/ima_sync.py --out /tmp/ima-bandzhimen   # 生成 11 份 ima 专用副本与 manifest.json
 python3 scripts/weread_collect.py --self-test
 WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug bandzhimen --max 2 --dry-run
 bash scripts/cloud_sync.sh
@@ -77,7 +79,7 @@ bash scripts/cloud_sync.sh
 
 ## 凭据与同步机制
 
-`GITHUB_TOKEN` 与 `WEREAD_COOKIE` 只保存在 WorkBuddy 自动任务提示词与运行时环境变量中，步骤 0 注入；git 凭据助手从 `$HOME/.config/wechat-watch/github_token`（600）读取，绝不写入仓库、remote URL、日志、提交信息或报告。ima 推送参考技术库 `docs/workbuddy-automation.md` §9，但目标固定为「关注的股票公众号」。完整契约见 `docs/automation.md`。
+`GITHUB_TOKEN` 与 `WEREAD_COOKIE` 只保存在 WorkBuddy 自动任务提示词与运行时环境变量中，步骤 0 注入；git 凭据助手从 `$HOME/.config/wechat-watch/github_token`（600）读取，绝不写入仓库、remote URL、日志、提交信息或报告。ima 推送参考技术库 `docs/workbuddy-automation.md` §9，但目标固定为「关注的股票公众号」；2026-12-19 起同步范围放开为**总览 + 判定汇总 + 9 篇教学体系共 11 份内容文档**（稳定文件名清单见 `scripts/ima_sync.py`），仍不上传账本、单篇观点分析、脚本或凭据。完整契约见 `docs/automation.md`。
 
 ## 行情数据与判定口径
 

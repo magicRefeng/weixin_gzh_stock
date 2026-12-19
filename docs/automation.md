@@ -110,30 +110,46 @@ WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug bandzhimen --max 2
 
 目标知识库为当前已连接 ima 连接器下的「**关注的股票公众号**」（`ima_kb_XvAItMtG`）。技术库用的是「关注的技术公众号」（`ima_kb_q1Q13Cag`，其旧名为「微信用户的知识库」），**不得混投**。
 
-### 同步范围
+### 同步范围（2026-12-19 用户确认放开：只放索引不好查看）
 
-- 本次至少有一篇非广告文章完成有效分析时，推送更新后的 `analysis/README.md`（观点总览）。
-- 没有新增有效分析、只采集到广告、只重复归档或分析失败时，不推送。
-- 不上传原文全文、`analysis/forecasts.yaml`、观点分析文件、脚本、测试、Cookie、令牌或上传签名 URL。
+固定清单由 `scripts/ima_sync.py` 的 `SYNC_FILES` 定义，**稳定文件名一旦启用不得改名**（改名会在 ima 产生重复资料）：
+
+| 源路径 | 稳定文件名 |
+| --- | --- |
+| `analysis/README.md` | `00-波段之门观点总览.md` |
+| `analysis/VERIFICATION.md` | `01-判定汇总.md` |
+| `analysis/teachings/01-周期与节点.md` | `10-教学-周期与节点.md` |
+| `analysis/teachings/02-指标与关口.md` | `11-教学-指标与关口.md` |
+| `analysis/teachings/03-结构与浪型.md` | `12-教学-结构与浪型.md` |
+| `analysis/teachings/04-空间测算与点位.md` | `13-教学-空间测算与点位.md` |
+| `analysis/teachings/05-顶底形态与确认.md` | `14-教学-顶底形态与确认.md` |
+| `analysis/teachings/06-交易纪律与仓位.md` | `15-教学-交易纪律与仓位.md` |
+| `analysis/teachings/07-选股公式与板块强度.md` | `16-教学-选股公式与板块强度.md` |
+| `analysis/teachings/08-图文案例索引.md` | `17-教学-图文案例索引.md` |
+| `analysis/teachings/README.md` | `18-教学-总览.md` |
+
+- 定位为**内容型资料**：总览 / 判定汇总 / 教学体系，对齐技术库「总览 + 专题汇总」的做法，便于 ima 阅读与问答；不再是单一大表格索引。
+- 增量触发：本次提交触及 `analysis/` 上述源文件、或目标库缺某个稳定文件名时，才上传对应条目；无内容变化不推送。
+- **仍不上传**原文全文、`analysis/forecasts.yaml`（224.7K 账本）、`analysis/viewpoints/*`（40 篇单篇观点分析）、脚本、测试、Cookie、令牌或上传签名 URL。放开范围不等于把 `analysis/` 整目录搬进 ima。
 
 ### 专用副本与链接
 
-上传前在仓库外临时目录生成 ima 专用 Markdown，不改仓库源文件：
-1. 使用稳定名称，如 `00-波段之门观点总览.md`，便于后续更新同一份。
-2. 将相对链接转换为 `https://github.com/magicRefeng/weixin_gzh_stock/blob/main/<路径>` 绝对地址并正确 URL 编码。
-3. 顶部注明源文件路径与同步日期；不得包含任何凭据。
+上传前在仓库外临时目录运行 `python3 scripts/ima_sync.py --out <仓库外目录>`，生成 11 份 ima 专用 Markdown 与 `manifest.json`（含文件名、源路径、字节数、sha256、content_type、重名策略），不改仓库源文件：
+1. 使用上表稳定名称，便于后续更新同一份；脚本对清单含禁止项或正文含凭据标记会直接报错。
+2. 将相对链接按源文件位置解析为 `https://github.com/magicRefeng/weixin_gzh_stock/blob/main/<路径>` 绝对地址，路径与锚点按 UTF-8 URL 编码（保留 `/`），上级目录归一化。
+3. 每份副本顶部注明源文件路径、稳定文件名与同步日期；不得包含任何凭据。
 
 ### 上传与更新
 
 1. 使用已连接的 `ima-mcp` 连接器，先确认目标知识库可写；不存在或不可写时跳过并报告，不擅自新建或改投其他库。
-2. 先列出现有资料，按稳定文件名查重；同名旧版用 REPLACE 更新，新文件正常入库。
-3. 按 `create_media → COS 上传 → add_knowledge` 完整执行，三步缺一不可。
+2. 按 `manifest.json` 逐项比对目标库现有资料：同名旧版用 `REPLACE` 更新，目标库不存在该稳定文件名时正常入库（`SAVE`）；未变化的条目跳过。
+3. 按 `create_media → COS 上传 → add_knowledge` 完整执行，三步缺一不可；`file_size` 与实际上传字节数必须一致。
 4. 入库是异步解析；只确认「已提交入库」，不把尚未解析成功说成「已可检索」。
 5. 部分失败只重试失败项一次；仍失败则报告文件名与原因，不整批重提，不阻塞 GitHub 提交。
 
 ### 报告字段
 
-ima 目标库、推送文件清单、更新/新增/跳过数量、失败项与原因、是否已提交入库（不含 Cookie、令牌或上传签名 URL）。
+ima 目标库、推送文件清单（稳定文件名 + 源路径）、更新/新增/跳过数量、失败项与原因、是否已提交入库与异步解析状态（不含 Cookie、令牌或上传签名 URL）。
 
 ## 明确禁止
 
