@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 71
+next_forecast_number: 106
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -1504,6 +1504,754 @@ forecasts:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+- id: F-071
+  article_uid: bandzhimen:2023-07-31:595edd44
+  article: accounts/bandzhimen/articles/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  viewpoint: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  published_at: '2023-07-31T15:07:06+08:00'
+  subject: 券商板块
+  direction: 见顶
+  statement: 券商连续两天放出 900 亿量级的成交后行情基本结束，冲过 1490 时应分批减仓，压力位 1496.15。
+  evidence: 原文「连续两天放这么大的量，我认为它的行情基本结束了」「我们看看它在哪里遇阻？1496.15点。所以，今天持有证券的，你应该在它冲过1490时，分批减仓。波段提供的压力位，误差一般不会超过5个点」
+  target: 1496.15
+  window:
+    from: '2023-07-31'
+    to: '2023-07-31'
+  hedge: 误差一般不会超过5个点
+  confidence: medium
+  note: 1496.15 与 1490 均为原文照录；发文日 2023-07-31，判断对象为当日走势，window 取当日。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:44+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+- id: F-072
+  article_uid: bandzhimen:2023-07-31:595edd44
+  article: accounts/bandzhimen/articles/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  viewpoint: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  published_at: '2023-07-31T15:07:06+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 当日上证压力位在 3323 附近，大盘在 3322.13 遇阻，说明大盘并不强势。
+  evidence: 原文「今天上证的压力位在3323附近，同样，大盘在3322.13遇阻，说明大盘今天并不强势」
+  target: 3323
+  window:
+    from: '2023-07-31'
+    to: '2023-07-31'
+  hedge: null
+  confidence: medium
+  note: 压力位 3323 与实际遇阻 3322.13 并存，照录并在 statement 中并列，未择一改写。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:44+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+- id: F-073
+  article_uid: bandzhimen:2023-07-31:595edd44
+  article: accounts/bandzhimen/articles/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  viewpoint: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  published_at: '2023-07-31T15:07:06+08:00'
+  subject: 医药医疗
+  direction: 看多
+  statement: 大消费医药和医疗器械当日突发利空、短期走势承压，但中期还可关注。
+  evidence: 原文「今天的大消费医药和医疗器械突发利空，短期走势承压，但我认为中期还可关注」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 「中期」原文未给具体区间，window 写 null，不推算。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:44+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+- id: F-074
+  article_uid: bandzhimen:2023-09-13:aff26feb
+  article: accounts/bandzhimen/articles/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  viewpoint: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  published_at: '2023-09-13T13:47:49+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 9 月出现单边行情概率很小，这个九月是底部震荡月，月末收小红或者小绿线，且不会跌破 8 月低点。
+  evidence: 原文「所以，你指望9月出现单边行情，这种概率很小」「这个九月就是一个底部震荡月，这个月的最后结果是收根小红或者小绿线」「这一年的九月，股指从九月1日开始，就从来没有超过8月底的那个高点…然而，并没有跌破8月的低点」
+  target: null
+  window:
+    from: '2023-09-01'
+    to: '2023-09-30'
+  hedge: 这种概率很小
+  confidence: medium
+  note: 原文明确「这个九月」，window 归一化为 2023-09-01 至 2023-09-30 并在 note 说明；「小红或者小绿线」为方向不定的模糊表述，direction
+    记「震荡」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:45+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+- id: F-075
+  article_uid: bandzhimen:2023-09-13:aff26feb
+  article: accounts/bandzhimen/articles/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  viewpoint: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  published_at: '2023-09-13T13:47:49+08:00'
+  subject: 上证指数
+  direction: 反弹
+  statement: 按周线 CCI 与日线 KD 的节奏判断，明天（9 月 14 日）可以反弹。
+  evidence: 原文「现在，我们可以得出一个结论，明天可以反弹」「9月4日k值破50，第二天一般是下跌，注意，9月7日破掉50，第二天应该反弹，实际是晚了一天」「连续三周，-97，-99，-94，都是似过非过」
+  target: null
+  window:
+    from: '2023-09-14'
+    to: '2023-09-14'
+  hedge: 周线的cci上过-100后，一般都会引来一次下跌…最难判断的是什么？；今天，你用kd是无法判断明天会发生什么的
+  confidence: medium
+  note: 发文日 2023-09-13，「明天」归一化为 2023-09-14；同文又写「今天，你用kd是无法判断明天会发生什么的」与「明天可以反弹」并存，按全量归档口径两条矛盾表述都在本条
+    evidence/hedge 中保留，未择一改写。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:45+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+- id: F-076
+  article_uid: bandzhimen:2024-09-13:bee64589
+  article: accounts/bandzhimen/articles/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  viewpoint: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  published_at: '2024-09-13T11:32:02+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 周线已到「最后的空间阶段」，从三个角度测算都已进入底部区域；当日若跌破 2700 点就是底部。
+  evidence: 原文「从周线的形态看，这是最后的空间阶段了，就像百米冲刺，已经到了95米了」「这是空间指标，我从三个角度测算，周线都已经进入底部区域。缺少的是日线的引发」「破了是天大利好，今天如果破了2700点，就是底部」
+  target: 2700
+  window:
+    from: '2024-09-13'
+    to: '2024-09-13'
+  hedge: 是直接一杆子到底直达底部，还是先来个反弹再达底部，我们只能猜测；最糟糕的走势是，下午反弹收阳
+  confidence: medium
+  note: 2700/2710 为原文照录点位，取明确表述「破了2700点，就是底部」的 2700 为 target；发文日 2024-09-13，判断明确限定当日，window
+    取当日。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:47+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+- id: F-077
+  article_uid: bandzhimen:2024-09-13:bee64589
+  article: accounts/bandzhimen/articles/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  viewpoint: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  published_at: '2024-09-13T11:32:02+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 熊市后期见到反弹不要高兴，这往往预示着底部还远；如果反弹很少而股票大幅缩水，说明底部快到了。
+  evidence: 原文「熊市后期，见到反弹不要高兴，这往往预示着底部还远，如果反弹很少，你的股票在大幅的缩水，说明底部快到了」「不要相信网上的一些东西，比如背驰，底背驰不一定上涨…只有最后一次底背驰，才会发生上涨」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 为条件性规律表述，原文未给时间窗与标的，window 写 null，不推算。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:09:47+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+- id: F-078
+  article_uid: bandzhimen:2023-07-30:07c02c82
+  article: accounts/bandzhimen/articles/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  viewpoint: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  published_at: '2023-07-30T00:07:00+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 只要上证成交金额接近 2600 亿甚至低于该成交量，都会产生阶段性的底部。
+  evidence: 原文「今年，始终没有增量资金进来，只要上证的成交金额接近2600亿，甚至低于这个成交量，都会产生阶段性的底部，请大家记住这一点」
+  target: 2600
+  window: null
+  hedge: 由于在26周没有出现预期的情况，我们也就无法摔杯为号
+  confidence: medium
+  note: 2600 亿为成交额阈值而非指数点位，照录为 target 并在此标明口径。「周一后的反弹是可以预见的，一是时间周期，第二个原因…就是成交量」为发文时（2023-07-30，周日）对次周的前瞻，原文未给具体日期，window
+    不推算写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:10+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+- id: F-079
+  article_uid: bandzhimen:2023-07-30:07c02c82
+  article: accounts/bandzhimen/articles/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  viewpoint: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  published_at: '2023-07-30T00:07:00+08:00'
+  subject: 行业ETF
+  direction: 看多
+  statement: 医药（880400）阻力在 2440 左右、现 2115 点，空间较大；白酒（880380）阻力 8160 左右、现 7781 点，距离阻力偏近不宜追。
+  evidence: 原文「ETF里面，我相对看好医药，其它的行业，比如白酒880380有点高了，它的重阻力8160左右，距离现在的点位7781有点近。而医药880400，他的阻力在2440左右，现在的点位是2115点，空间比较大」
+  target: null
+  window: null
+  hedge: 大金融我不希望大家去追
+  confidence: medium
+  note: 相对强弱判断与点位照录，原文未给到达阻力的时间，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:10+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+- id: F-080
+  article_uid: bandzhimen:2023-07-30:07c02c82
+  article: accounts/bandzhimen/articles/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  viewpoint: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  published_at: '2023-07-30T00:07:00+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 后面的调整不会是单边的，最多也就是震荡下跌，减仓的机会很多。
+  evidence: 原文「后面的调整，不会是单边的了，最多也就是震荡下跌，减仓的机会很多，不要过于担心」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 形态判断，原文未给时间窗，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:10+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+- id: F-081
+  article_uid: bandzhimen:2023-09-16:fa1357aa
+  article: accounts/bandzhimen/articles/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  viewpoint: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  published_at: '2023-09-16T19:58:40+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证自 8 月 25 日见 3053 点后一直在狭小区间整理，这个整理在 9 月底附近才会结束。
+  evidence: 原文「上证自8月25日见3053点后，其实一直在一个狭小的区间整理。我判断，这个整理在9月底附近才会结束」
+  target: 3053
+  window:
+    from: '2023-09-16'
+    to: '2023-09-30'
+  hedge: 附近
+  confidence: medium
+  note: 「9月底附近」归一化为 2023-09-30（窗口自发文日起），转换依据为原文「9月底」这一明确月内时点，note 保留「附近」模糊性。3053 为原文点位照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:11+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+- id: F-082
+  article_uid: bandzhimen:2023-09-16:fa1357aa
+  article: accounts/bandzhimen/articles/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  viewpoint: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  published_at: '2023-09-16T19:58:40+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 下周前半周涨但不会涨三天，后半周跌，总体还是在这里盘整。
+  evidence: 原文「我对下周的判断是：前半周涨（但不会涨三天），后半周跌，总体还是在这里盘整」
+  target: null
+  window:
+    from: '2023-09-18'
+    to: '2023-09-22'
+  hedge: null
+  confidence: high
+  note: 发文日 2023-09-16 为周六，「下周」归一化为下一个交易周 2023-09-18 至 2023-09-22；原文未给具体日期，此为按自然周归一化并在
+    note 说明。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:11+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+- id: F-083
+  article_uid: bandzhimen:2023-09-16:fa1357aa
+  article: accounts/bandzhimen/articles/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  viewpoint: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  published_at: '2023-09-16T19:58:40+08:00'
+  subject: 上证指数
+  direction: 看空
+  statement: 按 KD 50 关口理论，8 月 KD 都在 50 上方未破 50，因此 9 月不会大概率收红，可以收红也可以收黑。
+  evidence: 原文「波段的指标理论认为：50是kd的一个关口，上关口和下关口对走势有非常大的警示作用」「你看看8月份的KD,都在50上方，没有破掉50，也就是说，它的下一根（9月）不会大概率的收红，也就是说，它可以收红，也可以收黑」
+  target: 50
+  window:
+    from: '2023-09-01'
+    to: '2023-09-30'
+  hedge: 可以收红，也可以收黑
+  confidence: medium
+  note: 50 为 KD 关口数值而非指数点位，照录为 target 并在此标明口径；「下一根（9月）」为月 K 线，window 取 2023-09 整月。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:11+08:00'
+    event: created
+    analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+- id: F-084
+  article_uid: bandzhimen:2024-06-08:126369ac
+  article: accounts/bandzhimen/articles/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  viewpoint: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  published_at: '2024-06-08T11:45:42+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 周线级别下跌中只有两次大点的反弹，赌周末利好的人在两点后抢筹，大概率会被下周初的下跌埋葬。
+  evidence: 原文「周线级别的下跌中，只有两次大点的反弹，高手可以做这样的反弹，大部分人都应该看戏」「两点以后，有人在赌周末的利好，但这本部分赌消息的人，大概率会被下周初的下跌埋葬」「周五的抢筹，似乎早了点」
+  target: 3031.04
+  window:
+    from: '2024-06-11'
+    to: '2024-06-14'
+  hedge: 大概率
+  confidence: medium
+  note: 发文日 2024-06-08 为周六，「下周初」归一化为 2024-06-11 至 2024-06-14；3031.04 为原文所述周五新低点位，照录为
+    target 并标明其为已有低点而非目标位。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:13+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+- id: F-085
+  article_uid: bandzhimen:2024-06-08:126369ac
+  article: accounts/bandzhimen/articles/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  viewpoint: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  published_at: '2024-06-08T11:45:42+08:00'
+  subject: 上证指数
+  direction: 反弹
+  statement: 下周三 14:45 分左右是作者给出的一个行动时点（以「给国家队打电话」的戏谑表述给出）。
+  evidence: 原文「下周三的14：45分左右，我计划给国家队打一个电话，他们是否能立即行动，我就不知道了」「从30f图来看，这是彻彻底底的熊市」
+  target: null
+  window:
+    from: '2024-06-12'
+    to: '2024-06-12'
+  hedge: 他们是否能立即行动，我就不知道了；这只是对走势的预判，不具有任何参考意义
+  confidence: low
+  note: 发文日 2024-06-08，「下周三」归一化为 2024-06-12；原文为戏谑表述且自带免责，confidence 记 low，hedge 原文照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:13+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+- id: F-086
+  article_uid: bandzhimen:2025-01-11:004480c0
+  article: accounts/bandzhimen/articles/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  viewpoint: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  published_at: '2025-01-11T10:24:37+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 下周（1 月 13 日开始的那周）或者下下周就要见底，而且是周线的底部。
+  evidence: 原文「它在哪里死叉的？我仔细一看，88左右，太不像话了，你这不是明明白白地告诉我，下周左右，也就是1月13开始的那周就要开始见底了」「请注意，我要表达的是：下周，或者下下周就要见底，而且是周线的底部」
+  target: null
+  window:
+    from: '2025-01-13'
+    to: '2025-01-24'
+  hedge: 这就是我的不成熟的结论，不敢保证正确，你们知道的，判断大底大顶，我经常出错的；至于超短线上，下周反弹随时可以发生，但那不是大部分人都能把握的行情
+  confidence: medium
+  note: 发文日 2025-01-11 为周六；「1月13开始的那周」与「下下周」归一化为 2025-01-13 至 2025-01-24 两个交易周，转换依据为原文明确给出的周起始日，保留作者自述「经常出错」的
+    hedge。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:14+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+- id: F-087
+  article_uid: bandzhimen:2025-01-11:004480c0
+  article: accounts/bandzhimen/articles/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  viewpoint: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  published_at: '2025-01-11T10:24:37+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 从日线看，底部在 3106 附近；一个最可能产生中期底部的时间是 1 月 20 日开始的那周。
+  evidence: 原文「从日线看，底部在3106附近」「我认为，一个最可能产生中期底部的时间，是1月20日开始的那周」
+  target: 3106
+  window:
+    from: '2025-01-20'
+    to: '2025-01-24'
+  hedge: 最可能；不成熟的结论，不敢保证正确
+  confidence: medium
+  note: 3106 为原文点位照录并保留「附近」；「1月20日开始的那周」归一化为 2025-01-20 至 2025-01-24。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:14+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+- id: F-088
+  article_uid: bandzhimen:2025-06-04:1cdae185
+  article: accounts/bandzhimen/articles/2025-06/2025-06-04-什么是节点-1cdae185.md
+  viewpoint: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+  published_at: '2025-06-04T16:35:13+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 6 月 6 日是一个节点，作者预期它是低点，但明确谁也不知道到了那天是不是低点。
+  evidence: 原文「比如，6月6日是一个节点，我们的预期是低点，但谁也不知道它到了那天是不是低点」「当然有用了，大的节点，如果是低点，你就可以大干一场了」
+  target: null
+  window:
+    from: '2025-06-06'
+    to: '2025-06-06'
+  hedge: 谁也不知道它到了那天是不是低点；因为节点可以反序；尤其是提前N天的判断
+  confidence: low
+  note: 发文日 2025-06-04，节点日期 6 月 6 日为原文明确日期，window 取当日；原文自带强烈不确定性，confidence 记 low。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:16+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+- id: F-089
+  article_uid: bandzhimen:2025-06-04:1cdae185
+  article: accounts/bandzhimen/articles/2025-06/2025-06-04-什么是节点-1cdae185.md
+  viewpoint: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+  published_at: '2025-06-04T16:35:13+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 大的节点若是低点就可大干一场；但节点可反序，顶部往往在应往下的节点反序、底部在应往上的节点反序，顶底判断较难且越接近顶底越容易。
+  evidence: 原文「注意，节点不带有高低的属性，它可以是顶部，也可以是底部」「因为节点可以反序，在顶部往往是一个应该往下的节点出现反序。在底部，往往是一个应该往上的节点出现反序」「但是，越接近顶底，判断越容易。所以，顶底出来的当天，是最容易判断的」
+  target: null
+  window: null
+  hedge: 现在，动不动就反序；小的节点，太容易被消息干扰了
+  confidence: medium
+  note: 为方法性规律而非具体时点预测，window 写 null；本条按「会被后续节点检验」的口径归档，不推算任何日期。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:10:16+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+- id: F-090
+  article_uid: bandzhimen:2025-06-25:f7fe20b6
+  article: accounts/bandzhimen/articles/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
+  viewpoint: analysis/viewpoints/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
+  published_at: '2025-06-25T14:45:29+08:00'
+  subject: 上证指数
+  direction: 看多
+  statement: 冲破 3439 点再进行交易属于右侧交易；若是左侧交易，应该在 6 月 23 日的 3347 点。
+  evidence: 原文「3439点是一个重要阻力，冲破它就可以买吗？」「冲破3439点，再进行交易，肯定是右侧交易，若果是左侧交易，应该在6月23日的3347点，这个点很难把握，起码，这样的一个小底部，我是把握不住的」
+  target: 3439
+  window: null
+  hedge: 这个点很难把握，起码，这样的一个小底部，我是把握不住的；我们没有指导你挣钱的义务，也没有指导你不亏钱的义务
+  confidence: medium
+  note: 3439/3347 为原文点位照录，取标题对应的 3439 为 target；该文为对已有走势的归类而非前瞻，原文未给未来时间窗，window 写
+    null，不推算。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:45+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
+- id: F-091
+  article_uid: bandzhimen:2025-09-06:9255b0ac
+  article: accounts/bandzhimen/articles/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  viewpoint: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  published_at: '2025-09-06T14:33:14+08:00'
+  subject: 半导体板块
+  direction: 见顶
+  statement: 8 月 28 日作者判定半导体铁定做头，可能次日连冲高机会都没有；并给出「半导体顶部，这天确认」。
+  evidence: 原文「在8月28日那天，我跟助理说，半导体铁定做头了，可能明天连个冲高机会都没有了」「你现在再看看半导体，我那天说它见顶了，你信了吗？」「半导体顶部，这天确认」
+  target: null
+  window:
+    from: '2025-08-28'
+    to: '2025-08-29'
+  hedge: 8月29日盘后，它怎么能是顶部呢？（作者复述当时读者/自己的疑问）
+  confidence: medium
+  note: 发文日 2025-09-06，判断为对 8 月 28 日至 29 日走势的复盘确认，window 取原文明确给出的两个日期，不向后延伸。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:46+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+- id: F-092
+  article_uid: bandzhimen:2025-09-06:9255b0ac
+  article: accounts/bandzhimen/articles/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  viewpoint: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  published_at: '2025-09-06T14:33:14+08:00'
+  subject: 上证指数
+  direction: 见顶
+  statement: 大盘 3883 点是 8 月 20 日给出的点位，一周后到达并成为迄今本次行情最高收盘点位；它是不是中期顶部需要后面的走势检验。
+  evidence: 原文「自大盘3883点出现以来，大盘已经在这里盘桓多日，它是不是一个中期顶部，需要后面的走势检验」「这个点位是我们在8月20日给出的」「一周以后，大盘到达了这里，也成为迄今为止这次行情最高的收盘点位」
+  target: 3883
+  window: null
+  hedge: 需要后面的走势检验
+  confidence: medium
+  note: 3883 为原文点位照录；原文未给「后面的走势检验」的时间范围，window 写 null，不推算。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:46+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+- id: F-093
+  article_uid: bandzhimen:2025-09-06:9255b0ac
+  article: accounts/bandzhimen/articles/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  viewpoint: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  published_at: '2025-09-06T14:33:14+08:00'
+  subject: 固态电池
+  direction: 看多
+  statement: 8 月 29 日固态电池反弹以来连个 5% 的阳线都没有，作者认为它不具备做顶条件。
+  evidence: 原文「8月29日，固态电池反弹以来，连个5%的阳线都没有，它拿什么做顶？」「牛市当中，各个板块的做顶，都是疯狂和贪婪做成的顶部」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 为「未做头」的结构判断，原文未给时间窗，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:46+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+- id: F-094
+  article_uid: bandzhimen:2026-05-12:2ee22ecb
+  article: accounts/bandzhimen/articles/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  viewpoint: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  published_at: '2026-05-12T05:59:11+08:00'
+  subject: 半导体板块
+  direction: 见顶
+  statement: 4750 是作者预判的半导体（通达信软件）顶部；大盘 1 月 13 日见顶，半导体 1 月 17 日过了 4750 点后震荡筑顶。
+  evidence: 原文「这个4750是我们预判的半导体（通达信软件）顶部」「大盘实际上是在13日见顶的，而半导体是在1月17日过了4750点，然后震荡筑顶」「我们当时是看不出上证的顶部的（没有碰到黄线，只是接近），我们只能用领头羊半导体指数来看顶部」
+  target: 4750
+  window: null
+  hedge: 只是判断点位有些危险了
+  confidence: medium
+  note: 4750 为原文点位照录；该段为对 1 月顶部的复盘，原文未给未来时间窗，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:48+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+- id: F-095
+  article_uid: bandzhimen:2026-05-12:2ee22ecb
+  article: accounts/bandzhimen/articles/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  viewpoint: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  published_at: '2026-05-12T05:59:11+08:00'
+  subject: 平均股价
+  direction: 见顶
+  statement: 平均股价指标（880003）计算的目标是 34.8 左右，可作为顶部参考。
+  evidence: 原文「还有一个指标可以作为参考，就是平均股价这个指标（880003），我们计算的目标是34.8左右」
+  target: 34.8
+  window: null
+  hedge: 只是看个大概；现在不是震荡市，是牛市，周期和空间一般是有误差的
+  confidence: medium
+  note: 34.8 为指标目标值而非指数点位，照录为 target 并在此标明口径；原文未给到达时间，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:48+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+- id: F-096
+  article_uid: bandzhimen:2026-05-12:2ee22ecb
+  article: accounts/bandzhimen/articles/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  viewpoint: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  published_at: '2026-05-12T05:59:11+08:00'
+  subject: 上证指数
+  direction: 见顶
+  statement: 由于五一大约歇了一周，此轮上涨结束的时间大约就在 6 月初的样子。
+  evidence: 原文「由于五一大约歇了一周，此轮上涨结束的时间，大约就在6月初的样子」「而现在，需要我们准确判断的时刻，又将要来了」「此篇文章发表以后，你会在全网发现类似的时间，5月底，6月初，五月30日左右，6月3日左右」
+  target: null
+  window:
+    from: '2026-06-01'
+    to: '2026-06-10'
+  hedge: 大约；也只是看个大概；牛市周期和空间一般是有误差的；根据下半年那个低点的时间，似乎调整时间长了一些
+  confidence: medium
+  note: 发文日 2026-05-12，「6月初的样子」及作者列举的「5月底、6月初、5月30日左右、6月3日左右」归一化为 2026-06-01 至 2026-06-10，转换依据为原文列举的具体日期，保留「大约」模糊性。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:48+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+- id: F-097
+  article_uid: bandzhimen:2026-05-14:6dd508b2
+  article: accounts/bandzhimen/articles/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  viewpoint: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  published_at: '2026-05-14T00:01:00+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 作者原预判指数调整怎么也得走个 30 分的 abc，结果实际只走了一个 5 分钟的 abc 就完事，据此认为指数超预期强。
+  evidence: 原文「现在的机会很多，连指数都是超预期，我的预判，指数调整怎么也得走个30分的abc，结果呢，人家走了一个5分钟的abc就完事了，你说强不强？」
+  target: null
+  window: null
+  hedge: 我没记错的话，上一次川回国述职，也是该调整没调整
+  confidence: medium
+  note: 该条为作者自述的「预判 vs 实际」复盘，预判已被证伪；按全量归档口径仍照录，但 window 写 null（原文未给时间窗），不做命中判定。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:49+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+- id: F-098
+  article_uid: bandzhimen:2026-05-14:6dd508b2
+  article: accounts/bandzhimen/articles/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  viewpoint: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  published_at: '2026-05-14T00:01:00+08:00'
+  subject: 半导体板块
+  direction: 看空
+  statement: 作者类比上一次川回国述职「该调整没调整，直到回去工作后面连跌了几乎一周」，暗示本次可能重演。
+  evidence: 原文「逻辑是：黄来了，可能会为英伟达带回好的消息，英伟达晚上必涨，英伟达涨，光门就涨，就会带动14日的半导体涨，这叫做提前反应」「我没记错的话，上一次川回国述职，也是该调整没调整，直到川子回去工作，后面才连跌了几乎一周。这次难道要重演一次」
+  target: null
+  window: null
+  hedge: 这次难道要重演一次；我没记错的话
+  confidence: low
+  note: 为疑问式类比而非明确前瞻，原文未给时间窗与点位，window 写 null，confidence 记 low，hedge 原文照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:49+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+- id: F-099
+  article_uid: bandzhimen:2024-06-16:c8e34005
+  article: accounts/bandzhimen/articles/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  viewpoint: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  published_at: '2024-06-16T08:00:00+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 按缠论周线中枢下轨 2703，作者预判 3 卖后的走势先看 2700 左右的抵抗；1 月 23 日新低 2723 已接近该下轨且其后高点突破
+    3 卖，表明之前下跌结束。
+  evidence: 原文「所以在11月底我就判断出大盘是要出大问题了，22年4月2863极大概率是要破了，关于新低我的预判是先看2700左右」「周线中枢的下轨时2703，所以对于去年出现3卖后的走势，我先看的是2700左右的抵抗」「时间走到1月23日，我判断大盘即将要触底，图七是30f周期图，可以看到明显的3卖，且1月23日新低2723已经接近周线中枢下轨，在23日后的高点突破了3卖，也表明了之前的下跌结束」
+  target: 2700
+  window: null
+  hedge: 左右的抵抗；极大概率
+  confidence: medium
+  note: 2700/2703/2723/2863 均为原文点位照录，取标题式表述「2700左右」为 target；该段为对 2023-11 至 2024-01
+    走势的复盘，原文未给未来时间窗，window 写 null，不推算。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:51+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+- id: F-100
+  article_uid: bandzhimen:2024-06-16:c8e34005
+  article: accounts/bandzhimen/articles/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  viewpoint: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  published_at: '2024-06-16T08:00:00+08:00'
+  subject: 上证指数
+  direction: 见顶
+  statement: 作者此前对 2635 以来本次上涨的高点预判大概率会落在 3180–3218 之间，依据是日线级别图上年线的个人应用方法。
+  evidence: 原文「此外我之前对本次上涨的高点预判大概率是会落在3180-3218之间，这个点位是日线级别图上的年线的一个个人应用方法」「图九是30分钟周期图上从2635至今的走势，上涨段走势很清晰，构建中枢，脱离中枢后3买，走势终完美，我的判断是4月26后以后就进入了上涨的最后阶段」
+  target: null
+  window: null
+  hedge: 大概率；在缠论里走势终完美也意味着终结
+  confidence: medium
+  note: 3180–3218 为区间而非单点，target 字段写 null 并在 statement 照录区间，避免把区间误记为单点；原文未给时间窗，window
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:51+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+- id: F-101
+  article_uid: bandzhimen:2024-06-16:c8e34005
+  article: accounts/bandzhimen/articles/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  viewpoint: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  published_at: '2024-06-16T08:00:00+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 当下是 2635 向上日线上涨未完、正在构成本级别上涨中枢中的 30f 回撤，作者预测这次下跌的观察点是 2866 附近，且 30f 下跌连中枢都还没构建出来，离下跌结束时间还较长。
+  evidence: 原文「最后说一下我对当下的判断，现在是2635向上看的日线上涨未完成，目前是在构建本级别的上涨中枢，其中当下正处于30f回撤，这次下跌我预测的观察点是2866附近，当下的30f下跌未完成，从30分周期图可以看到下跌连中枢都还没有构建出来，所以离下跌结束的时间还较长」
+  target: 2866
+  window: null
+  hedge: 附近；离下跌结束的时间还较长
+  confidence: medium
+  note: 2866 为原文点位照录并保留「附近」；「离下跌结束的时间还较长」为定性表述，未给具体日期，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:51+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+- id: F-102
+  article_uid: bandzhimen:2024-09-15:8a9083f8
+  article: accounts/bandzhimen/articles/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  viewpoint: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  published_at: '2024-09-15T11:17:20+08:00'
+  subject: 上证指数
+  direction: 看空
+  statement: 基于历史（9 月肯定是阴线、8 月若阴线则是 6124 点后近 20 年未出现的 5 连阴），作者曾预判 8 月会收一个小于 25 点的阳线，但结果还是阴线。
+  evidence: 原文「自3174点的下跌，我曾经预判8月会收一个小于25点的阳线，但是结果还是阴线」「是基于历史，9月肯定是阴线，8月如果是阴线，那就是5连阴，这种情况6124点以后，也就是将近20年，都未曾出现一次」
+  target: 25
+  window:
+    from: '2024-08-01'
+    to: '2024-08-31'
+  hedge: 我曾预判…但是结果还是阴线；不要完全相信我们的判断，尤其是远期判断
+  confidence: medium
+  note: 25 点为月 K 线实体/涨跌点数的阈值而非指数点位，照录为 target 并在此标明口径；「8月」归一化为 2024-08 整月。该预判发文时已被作者自述为错判，按全量归档照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:52+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+- id: F-103
+  article_uid: bandzhimen:2024-09-15:8a9083f8
+  article: accounts/bandzhimen/articles/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  viewpoint: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  published_at: '2024-09-15T11:17:20+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 7 月 22 日那周为提前知道的变盘节点但当天未出信号故未开仓；该底部被否定后，作者判定 3174 的下跌不是周线调整而是月线调整，月线变盘理论值在
+    10 月，最早也得是 9 月，因此 8 月见底的结论荒唐。
+  evidence: 原文「比如这次3174的调整，我们提前知道7月22那周是个变盘节点，到了那周后，我们就从日线上分析，它会不会构成一个大的向上变盘，但实际上没有出信号，我们也就不能开仓」「这个底部被否定后，我们也就直接否定了这仅仅是一个周线调整的判断，它实际上是一个月线的调整」「况且，我们的月线变盘理论值是在10月，就算有一个月k线的误差，往前走一个月，早了也得是9月，可见，8月见底的结论是十分荒唐的」
+  target: null
+  window:
+    from: '2024-09-01'
+    to: '2024-10-31'
+  hedge: 就算有一个月k线的误差；可见，8月见底的结论是十分荒唐的
+  confidence: medium
+  note: 「月线变盘理论值是在10月…早了也得是9月」归一化为 2024-09-01 至 2024-10-31，转换依据为原文明确月份及一个月误差声明，保留误差
+    hedge。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:52+08:00'
+    event: created
+    analysis: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+- id: F-104
+  article_uid: bandzhimen:2025-08-09:4b7b406e
+  article: accounts/bandzhimen/articles/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  viewpoint: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  published_at: '2025-08-09T07:44:19+08:00'
+  subject: 板块指数
+  direction: 调整
+  statement: 作者亮明观点认为大概率回调，同时自述在牛市看回调大概率会打脸。
+  evidence: 原文「大概率回调」「虽然在牛市看回调大概率会打脸，但是总要亮明自己的观点」「你跟着我，亏钱是大概率，但不会亏很多」
+  target: null
+  window: null
+  hedge: 虽然在牛市看回调大概率会打脸；第一个事件的发生时间很难判断，但是，第一个事件出来后，第二个事件的发生时间和地点就容易判断了
+  confidence: low
+  note: 原文未给回调标的的明确名称、时间窗与点位，window 写 null、target 写 null，不推算；作者自带「大概率会打脸」的强 hedge，confidence
+    记 low。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+- id: F-105
+  article_uid: bandzhimen:2025-08-09:4b7b406e
+  article: accounts/bandzhimen/articles/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  viewpoint: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  published_at: '2025-08-09T07:44:19+08:00'
+  subject: 719板块
+  direction: 看多
+  statement: 719 板块（7 月 19 推出）截止周五最大涨幅 22.56%、收盘涨幅 17.18%，作者将编制同权指数持续记录其涨跌走势。
+  evidence: 原文「为了安全，以后我推出一个板块，我只在文章中用时间命名，比如719就是指的7月19推出的板块。920指的就是9月20日」「推出这个板块后，我将在同一天编制一个同权指数，记录它的涨跌走势」「截止到周五，最大涨幅22.56%，收盘涨幅17.18%」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 为已发生涨幅的记录与后续跟踪承诺，非前瞻预测；原文未给未来时间窗，window 写 null。按全量归档口径照录其可跟踪表述。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-19T20:11:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -1770,3 +2518,148 @@ changelog:
   - key: v6
     forecast_id: F-070
   analysis_hash: sha256:eeec9005b444fd8d2ff2035df0bff98b2a210f440adf5cdb8a6079aea071d2f3
+- at: '2026-12-19T20:09:44+08:00'
+  article_uid: bandzhimen:2023-07-31:595edd44
+  analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  effects:
+  - key: v1
+    forecast_id: F-071
+  - key: v2
+    forecast_id: F-072
+  - key: v3
+    forecast_id: F-073
+  analysis_hash: sha256:842a9f4c3401a2a36af9c0553b46bb3d16b1e1b07cd9b2f2202b13f418fd1228
+- at: '2026-12-19T20:09:45+08:00'
+  article_uid: bandzhimen:2023-09-13:aff26feb
+  analysis: analysis/viewpoints/2023-09/2023-09-13-可以参考这一段-aff26feb.md
+  effects:
+  - key: v1
+    forecast_id: F-074
+  - key: v2
+    forecast_id: F-075
+  analysis_hash: sha256:1fbb50e08c8051bde292b1463b51457eadfd755c77dae457070d400844cefa70
+- at: '2026-12-19T20:09:47+08:00'
+  article_uid: bandzhimen:2024-09-13:bee64589
+  analysis: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  effects:
+  - key: v1
+    forecast_id: F-076
+  - key: v2
+    forecast_id: F-077
+  analysis_hash: sha256:f307371cd6dd596d258e8ed5c342c8b67f568f66a0a68209a215edb68c5bcbb1
+- at: '2026-12-19T20:10:10+08:00'
+  article_uid: bandzhimen:2023-07-30:07c02c82
+  analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  effects:
+  - key: v1
+    forecast_id: F-078
+  - key: v2
+    forecast_id: F-079
+  - key: v3
+    forecast_id: F-080
+  analysis_hash: sha256:f8c7a21cfad9333494c909f42c27c32bf718a4f1c8794c7f349473fcebdc1467
+- at: '2026-12-19T20:10:11+08:00'
+  article_uid: bandzhimen:2023-09-16:fa1357aa
+  analysis: analysis/viewpoints/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
+  effects:
+  - key: v1
+    forecast_id: F-081
+  - key: v2
+    forecast_id: F-082
+  - key: v3
+    forecast_id: F-083
+  analysis_hash: sha256:5e3192ee7df2753b42c0bbba2faf1845bfc384c271400ee5e8efe73bc59ddfcf
+- at: '2026-12-19T20:10:13+08:00'
+  article_uid: bandzhimen:2024-06-08:126369ac
+  analysis: analysis/viewpoints/2024-06/2024-06-08-下周展望-6-8-126369ac.md
+  effects:
+  - key: v1
+    forecast_id: F-084
+  - key: v2
+    forecast_id: F-085
+  analysis_hash: sha256:5a6ea371bc55ea4364684b14998016339ab60f7b7ee94bf29e48156ed702b70d
+- at: '2026-12-19T20:10:14+08:00'
+  article_uid: bandzhimen:2025-01-11:004480c0
+  analysis: analysis/viewpoints/2025-01/2025-01-11-思考了一夜-我笑了-004480c0.md
+  effects:
+  - key: v1
+    forecast_id: F-086
+  - key: v2
+    forecast_id: F-087
+  analysis_hash: sha256:0bed907ebaa4c48105c08f25ccfb6980be0529818d79013267f4d02549e42a2e
+- at: '2026-12-19T20:10:16+08:00'
+  article_uid: bandzhimen:2025-06-04:1cdae185
+  analysis: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+  effects:
+  - key: v1
+    forecast_id: F-088
+  - key: v2
+    forecast_id: F-089
+  analysis_hash: sha256:998d86eb5691067cc5d190b6f82044a548fdaf7fc9c4d3bbacd551220a1699ee
+- at: '2026-12-19T20:11:45+08:00'
+  article_uid: bandzhimen:2025-06-25:f7fe20b6
+  analysis: analysis/viewpoints/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
+  effects:
+  - key: v1
+    forecast_id: F-090
+  analysis_hash: sha256:41e54eb03f784a5f9baf5641eaf8df225707f0d73189c67875d434d7ba28c9ae
+- at: '2026-12-19T20:11:46+08:00'
+  article_uid: bandzhimen:2025-09-06:9255b0ac
+  analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  effects:
+  - key: v1
+    forecast_id: F-091
+  - key: v2
+    forecast_id: F-092
+  - key: v3
+    forecast_id: F-093
+  analysis_hash: sha256:1da661254899a9141e5980f1f781e7db97d800af4675b39ca3cf8e571f2747d1
+- at: '2026-12-19T20:11:48+08:00'
+  article_uid: bandzhimen:2026-05-12:2ee22ecb
+  analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  effects:
+  - key: v1
+    forecast_id: F-094
+  - key: v2
+    forecast_id: F-095
+  - key: v3
+    forecast_id: F-096
+  analysis_hash: sha256:1f98e6cdd064a654bc5508780fdebc1296bc47f05276bba3c7a179690e100021
+- at: '2026-12-19T20:11:49+08:00'
+  article_uid: bandzhimen:2026-05-14:6dd508b2
+  analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  effects:
+  - key: v1
+    forecast_id: F-097
+  - key: v2
+    forecast_id: F-098
+  analysis_hash: sha256:d5d1e626bbbef5c08ff2447a8f0b2426c0e530d4810f169778ac45ddcea8336e
+- at: '2026-12-19T20:11:51+08:00'
+  article_uid: bandzhimen:2024-06-16:c8e34005
+  analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  effects:
+  - key: v1
+    forecast_id: F-099
+  - key: v2
+    forecast_id: F-100
+  - key: v3
+    forecast_id: F-101
+  analysis_hash: sha256:a70ae9f71415dfedde7a702ed68b4e700007dbc856c57815bda616668cee64cf
+- at: '2026-12-19T20:11:52+08:00'
+  article_uid: bandzhimen:2024-09-15:8a9083f8
+  analysis: analysis/viewpoints/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
+  effects:
+  - key: v1
+    forecast_id: F-102
+  - key: v2
+    forecast_id: F-103
+  analysis_hash: sha256:93fc4b7ac7e4152066cab1d26f8a68c4fd78db94e55140cb5aca389c0f221736
+- at: '2026-12-19T20:11:54+08:00'
+  article_uid: bandzhimen:2025-08-09:4b7b406e
+  analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  effects:
+  - key: v1
+    forecast_id: F-104
+  - key: v2
+    forecast_id: F-105
+  analysis_hash: sha256:a188515f0d799c1f63e7bfe9e94c4de7135fc44db20a0393bf14c760f732452c

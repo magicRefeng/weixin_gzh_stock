@@ -22,6 +22,7 @@
 9. **独立运行**：本库不读写技术库目录，不共用账本、专题注册表、自动任务提示词或 ima 目标知识库。ima 目标固定为「关注的股票公众号」，不得混投到「关注的技术公众号」。
 10. **凭据**：`GITHUB_TOKEN` / `WEREAD_COOKIE` 只在 WorkBuddy 自动任务提示词与运行时环境变量/系统凭据存储，不写入仓库、remote URL、日志、提交信息或报告，不得回显。`.env.example` 仅列键名；`.gitignore` 已忽略 `.env` 与 `output/`。
 11. **ima 副本**：ima 专用副本在仓库外临时目录生成，不改源文件；不上传原文全文、`forecasts.yaml`、脚本、测试或任何凭据。
+12. **离线档案通道**：`archive/` 与 `analysis/teachings/` 是 2026-12-19 用户确认的第二通道。`archive/manifest.json` 的 `date_basis` / `url_verified` 必须逐篇如实标注，收藏时间、文件名日期都是近似或推定，**不可当作发布时间**；只有 `url_verified: self` 且 nickname 为「波段之门」的档案可走 `ingest` 进正式账本。`archive/external/` 的别号文章只作对照，不并入本号方法论；`analysis/teachings/` 的摘录必须逐字引用、不改写。
 
 ## 采集通道状态（2026-12-19 已核实启用）
 

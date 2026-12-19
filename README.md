@@ -21,6 +21,7 @@
 2. **全量归档**：每篇的每条可证伪判断都必须记录，包括错判。禁止只记录命中观点（事后偏差会让统计失去意义）。
 3. **仓库可见性**：远端 `https://github.com/magicRefeng/weixin_gzh_stock.git` 当前为 **public**，由用户于 2026-12-19 明确确认保持公开。公开归档带投资建议性质全文的版权与合规敏感度高于技术文章，此风险已告知并由用户接受；后续若改变可见性，需同步复核 `docs/automation.md` 的链接口径。
 4. **不构成投资建议**：本库仅用于个人研究与口径检验，不是投资依据。原文统一带「投资有风险，入市须谨慎」免责声明。
+5. **双轨归档**：`analysis/forecasts.yaml` 只收可证伪的时点性预测；`analysis/teachings/` 收文字与对应走势图表达的教学内容；`archive/` 收无可用原文链接的本地导出档与其他公众号外部参考。后两者不占 F-xxx 编号、不产命中率，口径见 `archive/README.md`。
 
 ## 目录结构
 
@@ -34,7 +35,13 @@
 ├── analysis/
 │   ├── README.md                # 生成：观点总览（ima 同步源）
 │   ├── forecasts.yaml           # 账本（由 ingest 维护，勿手改）
-│   └── viewpoints/YYYY-MM/*.md  # 观点分析文件
+│   ├── viewpoints/YYYY-MM/*.md  # 观点分析文件
+│   └── teachings/               # 教学内容体系（图文走势/技法/公式/适用条件）
+├── archive/                     # 离线档案通道（详见 archive/README.md）
+│   ├── manifest.json            # 80 份本地导出档案的分类与字段口径
+│   ├── offline/*.md              # 54 篇无可用原文链接的本地导出档
+│   ├── external/*.md            # 4 篇其他公众号外部参考
+│   └── assets/                  # 79 张联系表 + 50 张纯图 PDF 页面图
 ├── scripts/forecast.py         # CLI 入口
 ├── scripts/fxlib/               # 路径、账本、渲染、校验
 ├── scripts/weread_collect.py    # 微信读书补充采集（已核实收录，见 docs/automation.md）
