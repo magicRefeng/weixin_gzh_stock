@@ -5,7 +5,7 @@
 ## 先读规则
 
 - 观点—验证口径与字段定义：`docs/ledger-spec.md`
-- 自动任务契约：`docs/automation.md`
+- 自动任务契约（步骤 0 凭据注入、微信读书通道、ima 推送）：`docs/automation.md`
 - 账号注册表：`accounts.md`
 - 分析模板与判定规则：`prompts/`（若存在）或 `inbox/README.md`
 
@@ -19,9 +19,12 @@
 6. **全量归档**：不得因为观点看起来会错就跳过；事后偏差会破坏整个库的价值。
 7. **广告/软文过滤**：明确标注推广、课程/商品/服务售卖、优惠码、扫码引流、购买链接的文章跳过并报告。文末的投资风险免责声明 ≠ 广告，不据此跳过。
 8. **完成后运行** `python3 scripts/forecast.py validate` 与 `python3 -m unittest discover -s tests -v`。校验失败时修复根因，不要改校验器或生成文件来「通过」。
-9. **独立运行**：本库不读写技术库目录，不共用账本、专题注册表、ima 目标知识库或自动任务提示词。
-10. **凭据**：Cookie / Token 只在运行环境或系统凭据存储，不写入仓库、日志、提交信息或报告。`.gitignore` 已忽略 `.env` 与 `output/`。
+9. **独立运行**：本库不读写技术库目录，不共用账本、专题注册表、自动任务提示词或 ima 目标知识库。ima 目标固定为「关注的股票公众号」，不得混投到「关注的技术公众号」。
+10. **凭据**：`GITHUB_TOKEN` / `WEREAD_COOKIE` 只在 WorkBuddy 自动任务提示词与运行时环境变量/系统凭据存储，不写入仓库、remote URL、日志、提交信息或报告，不得回显。`.env.example` 仅列键名；`.gitignore` 已忽略 `.env` 与 `output/`。
+11. **ima 副本**：ima 专用副本在仓库外临时目录生成，不改源文件；不上传原文全文、`forecasts.yaml`、脚本、测试或任何凭据。
 
-## 采集通道状态（待核实）
+## 采集通道状态（2026-12-19 已核实启用）
 
-微信读书补充通道需要该号的 `__biz`（base64 形式），而目前只掌握微信号 `gh_af03b68c227a`，且未确认该财经号是否被微信读书收录。在补齐 `__biz` 并确认收录前，采集以公众号原文/可用搜索抓取为主；不得把 `gh_` 当作 `__biz` 使用。
+微信读书已收录该号：`__biz = MzUwOTk4NzYyNg==` → `bookId = MP_WXS_3509987626`，`/api/mp/cover` 返回 `name: 波段之门` 与有效 `reviewId`，已登记在 `scripts/weread_collect.py` 的 `KNOWN_BIZ["bandzhimen"]`。`gh_af03b68c227a` 是微信号，**不是** `__biz`。
+
+每次巡检固定顺序：先尝试公众号原文，再 `WEREAD_COOKIE=... python3 scripts/weread_collect.py --slug bandzhimen --max 2 --dry-run` 比对；有新增且非广告才去掉 `--dry-run` 正式写入 `inbox/bandzhimen/`。跨来源重复以公众号原文为准，微信读书只补缺。命中风控（退出码 2）或缺 Cookie 只记录、不重试、不阻断其他步骤。完整降级规则见 `docs/automation.md`。
