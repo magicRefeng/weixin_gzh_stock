@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""波段之门观点归档 CLI。
+
+用法：
+    python3 scripts/forecast.py status
+    python3 scripts/forecast.py validate
+    python3 scripts/forecast.py rebuild
+    python3 scripts/forecast.py ingest <原文> [--viewpoint <分析>] [--cleanup]
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(os.environ.get("FORECAST_ROOT", Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from fxlib.utils import (  # noqa: E402
+    ForecastError, read_text, write_text, split_front_matter, render_markdown,
+    normalize_url, normalize_timestamp, article_uid, article_rel_path,
+    viewpoint_rel_path, clean_text_list,
+)
+from fxlib.ledger import (  # noqa: E402
+    load_ledger, save_ledger, apply_viewpoints, validate_viewpoint_payload,
+    set_analysis_hash, format_effects,
+)
+from fxlib.render import rebuild, scan_articles, scan_viewpoints, _accounts  # noqa: E402
+from fxlib.validate import validate_repo, content_hash_of_body  # noqa: E402
+
+SHANGHAI = ZoneInfo("Asia/Shanghai")
+
+
+def _now() -> str:
+    return datetime.now(SHANGHAI).isoformat(timespec="seconds")
+
+
+def _active_accounts() -> dict[str, str]:
+    text = read_text(ROOT / "accounts.md")
+    block = text.split("<!-- ACCOUNTS:START -->", 1)[1].split("<!-- ACCOUNTS:END -->", 1)[0]
+    rows = [r.strip() for r in block.strip().splitlines() if r.strip().startswith("|")]
+    out = {}
+    for row in rows[2:]:
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        if len(cells) >= 4 and cells[3] == "active":
+            out[cells[0]] = cells[1]
+    return out
+
+
+def _parse_article(path: Path) -> tuple[dict, str]:
+    meta, body = split_front_matter(read_text(path), source=str(path))
+    if meta.get("schema_version") != 1:
+        raise ForecastError("原文 front matter 的 schema_version 必须为 1")
+    if not body.strip():
+        raise ForecastError("原文正文为空")
+    account = meta.get("account")
+    if account not in _active_accounts():
+        raise ForecastError(f"account 必须是 active 账号：{account}")
+    title = meta.get("title")
+    if not isinstance(title, str) or not title.strip():
+        raise ForecastError("title 必须是非空字符串")
+    published_at = normalize_timestamp(meta.get("published_at"), "published_at")
+    source_url = normalize_url(meta.get("source_url"))
+    return {
+        "schema_version": 1,
+        "account": account,
+        "title": " ".join(title.split()),
+        "source_url": source_url,
+        "published_at": published_at,
+        "article_uid": article_uid(account, published_at, source_url),
+        "content_hash": content_hash_of_body(body),
+        "archived_at": _now(),
+    }, body
+
+
+def _check_duplicates(front: dict, body: str) -> str:
+    """返回 'new' 或 'archived'；重复或冲突直接抛错。"""
+    rel = article_rel_path(
+        front["account"], front["published_at"], front["title"], front["source_url"]
+    )
+    for arel, meta in ScanArticles():
+        if meta.get("source_url") == front["source_url"]:
+            if (
+                meta.get("content_hash") != front["content_hash"]
+                or meta.get("title") != front["title"]
+                or meta.get("published_at") != front["published_at"]
+                or meta.get("account") != front["account"]
+            ):
+                raise ForecastError(f"同一 URL 已归档但正文/元数据不一致，拒绝覆盖：{arel}")
+            return "archived"
+        if meta.get("content_hash") == front["content_hash"]:
+            raise ForecastError(f"正文与已归档文章相同但 URL 不同（疑似转载）：{arel}")
+    if (ROOT / rel).exists():
+        raise ForecastError(f"归档目标已存在但索引未收录：{rel}")
+    return "new"
+
+
+def ScanArticles():
+    return scan_articles(ROOT)
+
+
+def cmd_ingest(args: argparse.Namespace) -> int:
+    raw_path = Path(args.raw)
+    if not raw_path.is_absolute():
+        raw_path = ROOT / raw_path
+    if not raw_path.exists():
+        raise ForecastError(f"未找到原文：{raw_path}")
+    front, body = _parse_article(raw_path)
+    status = _check_duplicates(front, body)
+    rel = article_rel_path(
+        front["account"], front["published_at"], front["title"], front["source_url"]
+    )
+    front["article_path"] = rel
+
+    viewpoint_path = Path(args.viewpoint) if args.viewpoint else None
+    if viewpoint_path and not viewpoint_path.is_absolute():
+        viewpoint_path = ROOT / viewpoint_path
+    final_view_text = None
+    new_ledger = None
+    effects: list[dict] = []
+    if viewpoint_path:
+        if not viewpoint_path.exists():
+            raise ForecastError(f"未找到观点分析文件：{viewpoint_path}")
+        vmeta, vbody = split_front_matter(read_text(viewpoint_path), source=str(viewpoint_path))
+        if vmeta.get("schema_version") != 1:
+            raise ForecastError("分析文件 front matter 的 schema_version 必须为 1")
+        if not vbody.strip():
+            raise ForecastError("分析正文为空：至少包含文章速览、核心判断与依据、局限与待验证")
+        summary = vmeta.get("summary")
+        if not isinstance(summary, str) or len(" ".join(summary.split())) < 8:
+            raise ForecastError("summary 必须是一句完整的核心判断（至少 8 字符）")
+        key_points = clean_text_list(vmeta.get("key_points"), "key_points", required=True)
+        open_questions = clean_text_list(vmeta.get("open_questions"), "open_questions", required=False)
+        views = validate_viewpoint_payload(vmeta.get("viewpoints"))
+
+        for vrel, existing in scan_viewpoints(ROOT):
+            if existing.get("article_uid") == front["article_uid"]:
+                raise ForecastError(f"该文章已有观点分析：{vrel}；禁止重复入库")
+        vrel = viewpoint_rel_path(front["published_at"], front["title"], front["source_url"])
+        if (ROOT / vrel).exists():
+            raise ForecastError(f"分析目标文件已存在，拒绝覆盖：{vrel}")
+
+        at = _now()
+        ledger = load_ledger(ROOT)
+        new_ledger, effects = apply_viewpoints(
+            ledger, views,
+            article_uid=front["article_uid"],
+            article_rel=rel,
+            viewpoint_rel=vrel,
+            published_at=front["published_at"],
+            at=at,
+        )
+        final_front = {
+            "schema_version": 1,
+            "article_uid": front["article_uid"],
+            "account": front["account"],
+            "article_title": front["title"],
+            "published_at": front["published_at"],
+            "source_url": front["source_url"],
+            "article_path": rel,
+            "analyzed_at": normalize_timestamp(vmeta["analyzed_at"], "analyzed_at")
+            if vmeta.get("analyzed_at") else at,
+            "ingested_at": at,
+            "summary": " ".join(summary.split()),
+            "key_points": key_points,
+            "viewpoints": views,
+            "forecast_effects": effects,
+            "open_questions": open_questions,
+        }
+        final_view_text = render_markdown(final_front, vbody)
+        set_analysis_hash(new_ledger, vrel, final_view_text)
+
+    # --- 全部校验通过，开始写盘 ---
+    if status == "new":
+        write_text(ROOT / rel, render_markdown(front, body))
+    if final_view_text and new_ledger:
+        write_text(ROOT / viewpoint_rel_path(front["published_at"], front["title"], front["source_url"]), final_view_text)
+        save_ledger(ROOT, new_ledger)
+    rebuild(ROOT, new_ledger)
+
+    if args.cleanup:
+        for p in (raw_path, viewpoint_path):
+            if p and str(ROOT) in str(p.resolve()) and str(p.resolve()).startswith(str((ROOT / "inbox").resolve())):
+                p.unlink(missing_ok=True)
+
+    print(f"原文：{rel}（{'已归档，校验通过' if status == 'archived' else '已归档'}）")
+    if final_view_text:
+        print(f"分析：{viewpoint_rel_path(front['published_at'], front['title'], front['source_url'])}")
+        print(f"账本变化：新增 {format_effects(effects)}")
+    print("下一步：运行 python3 scripts/forecast.py validate 与单元测试。")
+    return 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    errors = validate_repo(ROOT)
+    if errors:
+        for e in errors:
+            print(f"错误：{e}")
+        return 1
+    ledger = load_ledger(ROOT)
+    print(
+        f"校验通过：{len(scan_articles(ROOT))} 篇原文 · "
+        f"{len(scan_viewpoints(ROOT))} 篇已分析 · {len(ledger['forecasts'])} 条观点"
+        f"（待检验 {sum(1 for f in ledger['forecasts'] if f['status'] == 'pending')}）"
+    )
+    return 0
+
+
+def cmd_rebuild(args: argparse.Namespace) -> int:
+    rebuild(ROOT)
+    print("已重建：analysis/README.md 与账号 INDEX.md")
+    return 0
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    ledger = load_ledger(ROOT)
+    print(f"账号：{', '.join(f'{s}({n})' for s, n in _accounts(ROOT))}")
+    print(f"原文 {len(scan_articles(ROOT))} 篇 · 分析 {len(scan_viewpoints(ROOT))} 篇")
+    print(f"观点 {len(ledger['forecasts'])} 条 · 下一编号 F-{ledger['next_forecast_number']:03d}")
+    print("验证口径：未接入行情数据源，全部为 pending，不产出命中率。")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="波段之门观点归档")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("status")
+    sub.add_parser("validate")
+    sub.add_parser("rebuild")
+    p = sub.add_parser("ingest")
+    p.add_argument("raw")
+    p.add_argument("--viewpoint")
+    p.add_argument("--cleanup", action="store_true")
+    args = parser.parse_args()
+    try:
+        return {
+            "status": cmd_status, "validate": cmd_validate,
+            "rebuild": cmd_rebuild, "ingest": cmd_ingest,
+        }[args.command](args)
+    except ForecastError as exc:
+        print(f"错误：{exc}")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

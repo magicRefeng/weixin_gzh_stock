@@ -1,0 +1,52 @@
+# 波段之门 · 观点归档与检验库
+
+> 单一公众号「波段之门」（`gh_af03b68c227a`）的**可证伪观点**归档与事后检验。与技术公众号库完全隔离：独立目录、独立账本语义、独立自动任务、独立 Git 仓库。
+
+## 为什么单独建库
+
+原技术库（`/Users/glodon/WorkBuddy/2026-12-15-17-58-54/`）的定位是「技术类公众号 / 技术专题学习汇总」，其 `claims.yaml` 用 `supports`/`supersedes`/`conflicts` 沉淀**可复用的技术结论**。本号内容是 A 股大盘择时、波浪画线、板块与仓位判断，属于**时点性预测**，需要的是「被时间检验」的状态机而非「被新证据替代」的结论账本。两者语义不兼容，故另起炉灶。
+
+| 维度 | 技术库 | 本库 |
+| --- | --- | --- |
+| 内容 | AI Coding / Agent / 架构 / 大模型 | 大盘择时、技术分析、板块与仓位 |
+| 账本 | `claims.yaml`（结论 + 替代链 + 争议边） | `analysis/forecasts.yaml`（预测 + 检验状态机） |
+| 关系 | new/supports/duplicate/supersedes/conflicts | pending → hit / partial / miss / void |
+| 汇总 | 按专题归纳有效结论 | 按标的/方向/时间窗列出待检验与已检验观点 |
+| ima | 同步专题精华到「微信用户的知识库」 | 暂不同步（未确认独立知识库） |
+
+## 当前边界（v0，已确认口径）
+
+1. **只归档观点，验证留接口**：`verification` 字段与状态机已预留，但不接行情数据源、不自动判定命中、不输出命中率。任何命中率数字在接入可核验行情数据前都不产出。
+2. **全量归档**：每篇的每条可证伪判断都必须记录，包括错判。禁止只记录命中观点（事后偏差会让统计失去意义）。
+3. **建议私有**：公开仓库归档带投资建议性质的全文，版权与合规敏感度高于技术文章。推送前确认仓库可见性。
+4. **不构成投资建议**：本库仅用于个人研究与口径检验，不是投资依据。原文统一带「投资有风险，入市须谨慎」免责声明。
+
+## 目录结构
+
+```text
+├── accounts.md                 # 账号注册表（唯一来源）
+├── inbox/bandzhimen/            # 采集暂存：原文与观点分析文件
+├── accounts/bandzhimen/
+│   ├── INDEX.md                # 生成：文章列表与分析状态
+│   └── articles/YYYY-MM/*.md   # 归档原文（不可变档案）
+├── analysis/
+│   ├── README.md                # 生成：观点总览
+│   ├── forecasts.yaml           # 账本（由 ingest 维护，勿手改）
+│   └── viewpoints/YYYY-MM/*.md  # 观点分析文件
+├── scripts/forecast.py        # CLI 入口
+├── scripts/fxlib/              # 路径、账本、渲染、校验
+├── docs/ledger-spec.md          # 观点—验证口径定义
+├── docs/automation.md           # 自动任务契约
+└── tests/
+```
+
+## 常用命令
+
+```bash
+python3 scripts/forecast.py status
+python3 scripts/forecast.py ingest inbox/bandzhimen/<file>.md
+python3 scripts/forecast.py ingest <原文> --viewpoint <分析> --cleanup
+python3 scripts/forecast.py rebuild
+python3 scripts/forecast.py validate
+python3 -m unittest discover -s tests -v
+```

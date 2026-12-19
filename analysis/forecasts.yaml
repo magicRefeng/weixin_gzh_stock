@@ -1,0 +1,6 @@
+# 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
+schema_version: 1
+account: bandzhimen
+next_forecast_number: 1
+forecasts: []
+changelog: []
