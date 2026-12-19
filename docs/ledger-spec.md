@@ -97,7 +97,7 @@ verification:
   | 科创综指 | `sh000680` | `1.000680` | 2025-01-20 | 新浪 1023 条 + 腾讯 464 条，实测通过；账本无对应 subject |
 
   其余 `subject`（`大盘`、`大盘（周线）`、`国证2000`、`券商板块`、`半导体板块`、`量子科技概念`、`医药医疗`、`行业ETF`、`固态电池`、`平均股价`、`个股`、`板块指数`、`719板块`、`小盘股`、`大盘股` 等）**无可复现对应指数源，一律 `void` 不计分**，禁止用相近指数替代或推算。
-- `window=null` 且 `target` 非点位型的观点：不参与自动判定，保持 `pending` 并标注 `unverifiable_no_window`；其 `void` 判定属 §5.1 第 4 项，但 `verify.apply_one` **拒绝自动迁移 void 候选**，须人工逐条确认后单独处理（2026-12-19 首轮闭环中 58 条 void 候选因此仍为 `pending`）。补窗口属事后修改 `window`，被 §6.2 禁止，不接受自动或人工回填。
+- `window=null` 且 `target` 非点位型的观点：不参与自动判定，保持 `pending` 并标注 `unverifiable_no_window`；其 `void` 判定属 §5.1 第 4 项，但 `verify.apply_one` **拒绝自动迁移 void 候选**，须人工逐条确认后单独处理（2026-12-19 首轮闭环中 58 条 void 候选因此仍为 `pending`；当日 23:00 用户逐条确认后，已由 `confirm-void --id` 显式迁移为 `void`）。补窗口属事后修改 `window`，被 §6.2 禁止，不接受自动或人工回填。
 - **点位项排除清单**（§5.1 第 1 项「指标值/幅度型 target 不参与点位判定」的落地口径）：`F-083`（KD 关口 50）、`F-095`（平均股价 34.8）、`F-102`（25 点阳线幅度）的 `target` 为指标值或幅度而非指数点位，只记 N/A，不套用 ±1% 点位容忍。此清单是对既有账本字段的**分类解释**，不修改 `target` 本身；新增同类观点须在人工复核后追加，不得由脚本按数值大小自行推断。
 - **收盘价精度归一**：新浪收盘保留 3 位小数、东财保留 2 位。交叉验证前统一 `round(x, 2)`，差异 ≤0.01 点视为一致；未归一直接比较会把 1023 个重叠日中的 829 个误判为「多源不一致 → `void`」。归一后仍不一致的交易日，落在取数窗口内即整条 `void`。
 
@@ -175,9 +175,10 @@ verification:
 python3 scripts/forecast.py fetch-quotes          # 取数 + 交叉验证 + 写 data/quotes/ 缓存
 python3 scripts/forecast.py verify                # 默认 dry-run：输出候选判定与逐条理由，不改账本
 python3 scripts/forecast.py verify --apply --id F-xxx   # 显式逐条迁移，写 verification 与 history
+python3 scripts/forecast.py confirm-void --id F-xxx   # 人工确认后逐条迁移 void（verification 保持 null）
 ```
 
-`verify` 默认**不落账本**；`--apply` 必须带 `--id`，一次一条。`fetch-quotes` 只写缓存，不碰 `forecasts.yaml`、`analysis/README.md` 与状态。人工审过首条样例 `F-001` 后已逐条迁移 47 条；其余 58 条 void 候选按 `apply_one` 契约仍为 `pending`，须人工逐条确认后单独处理。
+`verify` 默认**不落账本**；`--apply` 必须带 `--id`，一次一条。`fetch-quotes` 只写缓存，不碰 `forecasts.yaml`、`analysis/README.md` 与状态。人工审过首条样例 `F-001` 后已逐条迁移 47 条；其余 58 条 void 候选按 `apply_one` 契约先保持 `pending`，2026-12-19 23:00 用户逐条确认后经 `confirm-void --id` **逐条显式迁移为 `void`**：`verification` 保持 `null`（§5.4 要求），`history` 追加一条含 void 理由的确认事件，不改 `statement`/`target`/`window`。该通道只接受 `outcome=void` 且 `status=pending` 的候选，仍不做任何自动判定；自动任务不得调用 `confirm-void`。
 
 ### 覆盖范围（2026-12-19 实测，105 条观点）
 
@@ -189,13 +190,13 @@ python3 scripts/forecast.py verify --apply --id F-xxx   # 显式逐条迁移，�
 | 白名单内有窗口且在新浪区间 | 25 | 可判 |
 | **最大可判样本上限** | **48** | 其中 1 条为白名单内风格类 `direction`，按 §5.2 一律 `void` |
 
-只接新浪时最大样本仅 25 条、区间被截为 2023-2026；这是方案 B 引入第二源早期补充的原因。腾讯备用源生效后 `verify` dry-run 实测 **47 条非 void 候选**（hit 23 / miss 20 / partial 4）、`void` 58 条（30 `window=null` + 27 白名单外 + 1 风格类），统计区间回到 2018-2026。2026-12-19 人工审过首条样例 `F-001` 后，47 条已用 `verify --apply --id` 逐条显式迁移，`verification` 与 `history` 齐全；58 条 void 候选按契约保持 `pending`。`verify` 默认仍为 dry-run、不改账本；命中率与按维度 X/Y 由 `report` 命令/`analysis/VERIFICATION.md` 确定性产出。
+只接新浪时最大样本仅 25 条、区间被截为 2023-2026；这是方案 B 引入第二源早期补充的原因。腾讯备用源生效后 `verify` dry-run 实测 **47 条非 void 候选**（hit 23 / miss 20 / partial 4）、`void` 58 条（30 `window=null` + 27 白名单外 + 1 风格类），统计区间回到 2018-2026。2026-12-19 人工审过首条样例 `F-001` 后，47 条已用 `verify --apply --id` 逐条显式迁移，`verification` 与 `history` 齐全；58 条 void 候选按契约先保持 `pending`，当日 23:00 用户逐条确认后经 `confirm-void --id` 逐条迁移为 `void`（30 `window=null` + 27 白名单外 + 1 风格类），`verification` 保持 `null`。`verify` 默认仍为 dry-run、不改账本；命中率与按维度 X/Y 由 `report` 命令/`analysis/VERIFICATION.md` 确定性产出，`void` 不进分母故严格命中率仍为 23/47（48.94%）。
 
 ## 6. 防偏差规则
 
 1. 每篇的每条可证伪判断**全量**归档，包括明显会错的、原文自己说「经常出错」的。
 2. 不得事后追加或删改 `statement` / `target` / `window`；`analysis_hash` 会把分析档案锁死，`validate` 会报错。
-3. 命中率、校准度只在 §5 口径已固定（2026-12-19 已满足）、数据源可复现（2026-12-19 双源接入已满足）**且状态迁移经人工审样例后逐条显式执行**（2026-12-19 已完成 47 条）后计算，并同时给出样本量与统计区间；`void` 与 N/A 不进分母。首轮结果由 `report` 与 `analysis/VERIFICATION.md` 确定性产出：严格命中率 23/47（48.94%）、含部分命中 27/47（57.45%），样本量 47、观点发布区间 2018-12-10 ~ 2026-05-12、行情覆盖 2018-09-18 ~ 2026-12-18。不得跨维度加权平均。
+3. 命中率、校准度只在 §5 口径已固定（2026-12-19 已满足）、数据源可复现（2026-12-19 双源接入已满足）**且状态迁移经人工审样例后逐条显式执行**（2026-12-19 已完成 47 条非 void + 58 条 void 人工确认）后计算，并同时给出样本量与统计区间；`void` 与 N/A 不进分母。首轮结果由 `report` 与 `analysis/VERIFICATION.md` 确定性产出：严格命中率 23/47（48.94%）、含部分命中 27/47（57.45%），样本量 47、观点发布区间 2018-12-10 ~ 2026-05-12、行情覆盖 2018-09-18 ~ 2026-12-18。不得跨维度加权平均。
 4. `hedge` 与 `confidence` 必须保留：把「瞎猜」和「大概率」混在一起统计会高估或低估准确度。
 
 ## 7. 修订与回滚

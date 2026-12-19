@@ -238,3 +238,35 @@ def apply_one(root: Path, ledger: dict, candidate: dict) -> dict:
         "note": candidate["verification"]["note"],
     }]
     return new
+
+
+def apply_confirmed_void(root: Path, ledger: dict, candidate: dict) -> dict:
+    """人工逐条确认后的 void 显式迁移（§5.2「须人工逐条确认后单独处理」）。
+
+    与 apply_one 的区别：只接受 outcome == void 的候选；status 置 void；
+    verification 保持 null（validate 要求 pending/void 的 verification 必须为 null）；
+    history 追加一条确认事件，记录候选的 void 理由，不推算、不回填判定字段。
+    """
+    fid = candidate["id"]
+    f = next((x for x in ledger["forecasts"] if x["id"] == fid), None)
+    if f is None:
+        raise ForecastError(f"账本中不存在 {fid}")
+    if f.get("status") != "pending":
+        raise ForecastError(f"{fid} 当前状态为 {f['status']}，拒绝重复迁移")
+    if candidate["outcome"] != "void":
+        raise ForecastError(
+            f"{fid} 候选判定为 {candidate['outcome']}，不是 void，须走 verify --apply --id"
+        )
+    reasons = "；".join(candidate.get("reasons") or []) or "无额外说明"
+    new = dict(ledger)
+    new["forecasts"] = [dict(x) for x in ledger["forecasts"]]
+    item = next(x for x in new["forecasts"] if x["id"] == fid)
+    item["status"] = "void"
+    item["verification"] = None
+    item["history"] = list(item["history"]) + [{
+        "at": market.now_iso(),
+        "event": "void",
+        "analysis": item["viewpoint"],
+        "note": f"人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：{reasons}",
+    }]
+    return new

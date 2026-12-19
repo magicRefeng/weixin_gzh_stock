@@ -68,12 +68,17 @@ forecasts:
   hedge: null
   confidence: medium
   note: 原文未给这两个点位对应的日期，window 写 null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:50:58+08:00'
     event: created
     analysis: analysis/viewpoints/2018-12/2018-12-10-我为什么如此看重1184-2705a12e.md
+  - at: '2026-12-19T23:05:22+08:00'
+    event: void
+    analysis: analysis/viewpoints/2018-12/2018-12-10-我为什么如此看重1184-2705a12e.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-003
   article_uid: bandzhimen:2019-01-25:047cf836
   article: accounts/bandzhimen/articles/2019-01/2019-01-25-2019上半年展望-047cf836.md
@@ -88,12 +93,17 @@ forecasts:
   hedge: 算得的结果可能会有一两天的误差；操作万不可完全依照其操作，还应参考当时的技术指标；如果中间出现重大方向上的反转，我会在这里及时更正
   confidence: medium
   note: 具体转折日期与点位只存在于原文推背图（图片）中，正文未以文字给出，故 target/window 均为 null，不从图片反推。标的按全文语境取「上证指数」，原文该句未逐字写明标的。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:50:59+08:00'
     event: created
     analysis: analysis/viewpoints/2019-01/2019-01-25-2019上半年展望-047cf836.md
+  - at: '2026-12-19T23:05:23+08:00'
+    event: void
+    analysis: analysis/viewpoints/2019-01/2019-01-25-2019上半年展望-047cf836.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-004
   article_uid: bandzhimen:2019-02-22:ecc5502b
   article: accounts/bandzhimen/articles/2019-02/2019-02-22-今天的10点30分-我给国家队打了电话-ecc5502b.md
@@ -188,12 +198,17 @@ forecasts:
   hedge: 一般是不会出了
   confidence: medium
   note: 原文未给新高出现/不出现的日期与点位，target/window 均为 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:00+08:00'
     event: created
     analysis: analysis/viewpoints/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
+  - at: '2026-12-19T23:05:25+08:00'
+    event: void
+    analysis: analysis/viewpoints/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-007
   article_uid: bandzhimen:2019-04-04:2855b042
   article: accounts/bandzhimen/articles/2019-04/2019-04-04-下周一-我将彻底踏空-2855b042.md
@@ -290,12 +305,17 @@ forecasts:
   hedge: 也许，也许；明天还会不会涨？不知道
   confidence: low
   note: 「一两天」原文未给日历日期，window 写 null，不归一化、不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:00+08:00'
     event: created
     analysis: analysis/viewpoints/2019-04/2019-04-18-68天-春季行情结束-1c4cd5f3.md
+  - at: '2026-12-19T23:05:27+08:00'
+    event: void
+    analysis: analysis/viewpoints/2019-04/2019-04-18-68天-春季行情结束-1c4cd5f3.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-010
   article_uid: bandzhimen:2019-05-25:c6fbcded
   article: accounts/bandzhimen/articles/2019-05/2019-05-25-没有什么如果-下周看涨-c6fbcded.md
@@ -312,12 +332,16 @@ forecasts:
   hedge: 大概率；我也不能保证这个信号准确，因为越是暴跌，信号越准确，这种柔柔的下跌，根本带不出割肉盘
   confidence: medium
   note: 发文日 2019-05-25 为周六，「下面的一周」归一化为次周 5-27 至 5-31；原文该句未逐字写明标的，subject 按全文语境记为「大盘（周线）」，留待人工复核。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:01+08:00'
     event: created
     analysis: analysis/viewpoints/2019-05/2019-05-25-没有什么如果-下周看涨-c6fbcded.md
+  - at: '2026-12-19T23:05:29+08:00'
+    event: void
+    analysis: analysis/viewpoints/2019-05/2019-05-25-没有什么如果-下周看涨-c6fbcded.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-011
   article_uid: bandzhimen:2019-05-25:c6fbcded
   article: accounts/bandzhimen/articles/2019-05/2019-05-25-没有什么如果-下周看涨-c6fbcded.md
@@ -332,12 +356,17 @@ forecasts:
   hedge: 最盼望的走势
   confidence: low
   note: 属条件性立场而非有明确时间窗的预测，照录并标注；原文未给日期与点位。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:01+08:00'
     event: created
     analysis: analysis/viewpoints/2019-05/2019-05-25-没有什么如果-下周看涨-c6fbcded.md
+  - at: '2026-12-19T23:05:31+08:00'
+    event: void
+    analysis: analysis/viewpoints/2019-05/2019-05-25-没有什么如果-下周看涨-c6fbcded.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-012
   article_uid: bandzhimen:2019-09-20:24ba8227
   article: accounts/bandzhimen/articles/2019-09/2019-09-20-10月10日以前-稳妥的策略是观望-24ba8227.md
@@ -398,12 +427,16 @@ forecasts:
   hedge: 那就要看您的运气了
   confidence: medium
   note: 调整期由「从9月19日算，大约需要10个交易日」与「10月10日那一天附近」界定，取 9-20 至 10-10 为区间，不换算具体交易日。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:01+08:00'
     event: created
     analysis: analysis/viewpoints/2019-09/2019-09-20-10月10日以前-稳妥的策略是观望-24ba8227.md
+  - at: '2026-12-19T23:05:33+08:00'
+    event: void
+    analysis: analysis/viewpoints/2019-09/2019-09-20-10月10日以前-稳妥的策略是观望-24ba8227.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-014
   article_uid: bandzhimen:2020-01-16:c9d3aded
   article: accounts/bandzhimen/articles/2020-01/2020-01-16-今天中午-我卖掉了大部分股票-c9d3aded.md
@@ -421,12 +454,16 @@ forecasts:
   confidence: medium
   note: 981.9 为原文算式结果，照录为 target；发文日 2020-01-16，window 取当日。文首另提「985点上方」为计划卖出点位，与 981.9
     并存，未择一改写。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:02+08:00'
     event: created
     analysis: analysis/viewpoints/2020-01/2020-01-16-今天中午-我卖掉了大部分股票-c9d3aded.md
+  - at: '2026-12-19T23:05:36+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-01/2020-01-16-今天中午-我卖掉了大部分股票-c9d3aded.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-015
   article_uid: bandzhimen:2020-01-16:c9d3aded
   article: accounts/bandzhimen/articles/2020-01/2020-01-16-今天中午-我卖掉了大部分股票-c9d3aded.md
@@ -443,12 +480,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 发文日 2020-01-16，「明天」归一化到 2020-01-17；原文该句未逐字写明标的，subject 记为「大盘」待人工复核。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:02+08:00'
     event: created
     analysis: analysis/viewpoints/2020-01/2020-01-16-今天中午-我卖掉了大部分股票-c9d3aded.md
+  - at: '2026-12-19T23:05:38+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-01/2020-01-16-今天中午-我卖掉了大部分股票-c9d3aded.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-016
   article_uid: bandzhimen:2020-02-24:7c652375
   article: accounts/bandzhimen/articles/2020-02/2020-02-24-少见的午评-7c652375.md
@@ -465,12 +506,16 @@ forecasts:
   hedge: 调整的时间是知道的，但空间实在不好判断，因为gj出的利好一个接一个；我的意见仅供参考
   confidence: medium
   note: 发文日 2020-02-24，「这一天」「今天」归一化到当日；原文未逐字写明指数标的，subject 记为「大盘」。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-02/2020-02-24-少见的午评-7c652375.md
+  - at: '2026-12-19T23:05:41+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-02/2020-02-24-少见的午评-7c652375.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-017
   article_uid: bandzhimen:2020-02-24:7c652375
   article: accounts/bandzhimen/articles/2020-02/2020-02-24-少见的午评-7c652375.md
@@ -526,12 +571,16 @@ forecasts:
   hedge: 我的意见仅供参考
   confidence: medium
   note: 原文未给板块轮动的时间窗与目标位，target/window 均为 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:51:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-02/2020-02-24-少见的午评-7c652375.md
+  - at: '2026-12-19T23:05:43+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-02/2020-02-24-少见的午评-7c652375.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-019
   article_uid: bandzhimen:2020-07-13:49c7d0ed
   article: accounts/bandzhimen/articles/2020-07/2020-07-13-明天-创业板-49c7d0ed.md
@@ -587,12 +636,17 @@ forecasts:
   hedge: 暂时；我估计；可能收阳
   confidence: medium
   note: 原文未给慢涨阶段的时间窗与目标位，target/window 均为 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-07/2020-07-13-明天-创业板-49c7d0ed.md
+  - at: '2026-12-19T23:05:45+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-07/2020-07-13-明天-创业板-49c7d0ed.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-021
   article_uid: bandzhimen:2020-07-24:21fd0cc0
   article: accounts/bandzhimen/articles/2020-07/2020-07-24-买入你心仪的股票-不要害怕-21fd0cc0.md
@@ -607,12 +661,17 @@ forecasts:
   hedge: null
   confidence: high
   note: 原文未给跌幅数值与日期，target/window 均为 null；「势必」语气强，confidence 记 high。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-07/2020-07-24-买入你心仪的股票-不要害怕-21fd0cc0.md
+  - at: '2026-12-19T23:05:47+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-07/2020-07-24-买入你心仪的股票-不要害怕-21fd0cc0.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-022
   article_uid: bandzhimen:2020-07-24:21fd0cc0
   article: accounts/bandzhimen/articles/2020-07/2020-07-24-买入你心仪的股票-不要害怕-21fd0cc0.md
@@ -627,12 +686,16 @@ forecasts:
   hedge: 分批买进、不要一把梭
   confidence: medium
   note: 属板块风格与操作策略判断，原文未给时间窗与目标位。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:03+08:00'
     event: created
     analysis: analysis/viewpoints/2020-07/2020-07-24-买入你心仪的股票-不要害怕-21fd0cc0.md
+  - at: '2026-12-19T23:05:49+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-07/2020-07-24-买入你心仪的股票-不要害怕-21fd0cc0.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-023
   article_uid: bandzhimen:2020-09-17:d2d7b9a8
   article: accounts/bandzhimen/articles/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
@@ -733,12 +796,16 @@ forecasts:
   hedge: 预计；左右
   confidence: medium
   note: 发文日 2020-09-17 周四，「下周四」归一化到 2020-09-24；原文该句未逐字写明标的，subject 记为「大盘」。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:04+08:00'
     event: created
     analysis: analysis/viewpoints/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
+  - at: '2026-12-19T23:05:51+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-026
   article_uid: bandzhimen:2020-09-17:d2d7b9a8
   article: accounts/bandzhimen/articles/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
@@ -755,12 +822,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 「国庆前」按日历归一化到 2020-09-30，起点取发文次日 2020-09-18；条件性判断按原文照录。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:04+08:00'
     event: created
     analysis: analysis/viewpoints/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
+  - at: '2026-12-19T23:05:53+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-09/2020-09-17-大盘在什么时间见底-d2d7b9a8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-027
   article_uid: bandzhimen:2020-09-29:c6605f5b
   article: accounts/bandzhimen/articles/2020-09/2020-09-29-take-your-weapon-this-is-it-c6605f5b.md
@@ -777,12 +848,16 @@ forecasts:
   hedge: 不要一把梭，一是股票的后期走势不一定，二是我的判断不一定，所以给自己留一点回旋余地
   confidence: medium
   note: 原文「这一天」按发文日 2020-09-29 归一化；正文未逐字写明买点对应的指数或标的，subject 记为「大盘」待人工复核。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:05+08:00'
     event: created
     analysis: analysis/viewpoints/2020-09/2020-09-29-take-your-weapon-this-is-it-c6605f5b.md
+  - at: '2026-12-19T23:05:54+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-09/2020-09-29-take-your-weapon-this-is-it-c6605f5b.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-028
   article_uid: bandzhimen:2020-10-20:d97f0427
   article: accounts/bandzhimen/articles/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
@@ -879,12 +954,16 @@ forecasts:
   hedge: 时不时地
   confidence: high
   note: 「后期」原文未给日期，window 写 null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:05+08:00'
     event: created
     analysis: analysis/viewpoints/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
+  - at: '2026-12-19T23:05:56+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-10/2020-10-20-一根结结巴巴的阳线-d97f0427.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-031
   article_uid: bandzhimen:2020-10-30:d40c87c1
   article: accounts/bandzhimen/articles/2020-10/2020-10-30-11月大盘向何处走-d40c87c1.md
@@ -1072,12 +1151,17 @@ forecasts:
   hedge: 8天左右；力度不够；反弹可以有，但是力度不会大
   confidence: medium
   note: 「8天左右」原文以天数计、未给日历起止，window 写 null 不归一化；「离我指出的空间还差30多点」未给绝对点位，target 为 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:07+08:00'
     event: created
     analysis: analysis/viewpoints/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
+  - at: '2026-12-19T23:05:58+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-036
   article_uid: bandzhimen:2020-11-19:52526fbf
   article: accounts/bandzhimen/articles/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
@@ -1137,12 +1221,17 @@ forecasts:
   hedge: 最近
   confidence: medium
   note: 「最近」「这个期间」原文未给日历日期，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:07+08:00'
     event: created
     analysis: analysis/viewpoints/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
+  - at: '2026-12-19T23:06:00+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-11/2020-11-19-上证的上升周期已经消耗一半-52526fbf.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-038
   article_uid: bandzhimen:2020-12-04:e8d77277
   article: accounts/bandzhimen/articles/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
@@ -1197,12 +1286,17 @@ forecasts:
   hedge: 我的不成熟的经验；基本
   confidence: medium
   note: 属经验规则与本次突破性质的判断，原文未给时间窗与点位。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:07+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
+  - at: '2026-12-19T23:06:02+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-040
   article_uid: bandzhimen:2020-12-04:e8d77277
   article: accounts/bandzhimen/articles/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
@@ -1217,12 +1311,17 @@ forecasts:
   hedge: 估计；概率较大；下周还能如此幸运吗
   confidence: medium
   note: 「下周」原文未给日历日期，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:07+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
+  - at: '2026-12-19T23:06:04+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-12/2020-12-04-不是所有的突破都是真突破-我来告诉你实情-e8d77277.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-041
   article_uid: bandzhimen:2020-12-25:790122c8
   article: accounts/bandzhimen/articles/2020-12/2020-12-25-下周如何变化-790122c8.md
@@ -1281,12 +1380,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 发文日 2020-12-25 为周五，「下周」按日历周归一化到 2020-12-28 至 2021-01-01。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:08+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+  - at: '2026-12-19T23:06:06+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-043
   article_uid: bandzhimen:2020-12-25:790122c8
   article: accounts/bandzhimen/articles/2020-12/2020-12-25-下周如何变化-790122c8.md
@@ -1301,12 +1404,16 @@ forecasts:
   hedge: 不远的将来；逐步；很快
   confidence: medium
   note: 「不远的将来」「很快」原文未给日期，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:08+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+  - at: '2026-12-19T23:06:08+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-044
   article_uid: bandzhimen:2020-12-25:790122c8
   article: accounts/bandzhimen/articles/2020-12/2020-12-25-下周如何变化-790122c8.md
@@ -1323,12 +1430,16 @@ forecasts:
   hedge: 极有可能；一定地分化
   confidence: medium
   note: 与上一条「大部分小票将发动反弹」并列，均按原文全量归档，不做取舍或合并。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:08+08:00'
     event: created
     analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+  - at: '2026-12-19T23:06:11+08:00'
+    event: void
+    analysis: analysis/viewpoints/2020-12/2020-12-25-下周如何变化-790122c8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-045
   article_uid: bandzhimen:2021-01-17:bd0ee791
   article: accounts/bandzhimen/articles/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
@@ -1386,12 +1497,16 @@ forecasts:
   hedge: 极有可能；一定地分化
   confidence: medium
   note: 发文日 2021-01-17 为周日，「下周」按日历周归一化到 2021-01-18 至 2021-01-22。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:09+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
+  - at: '2026-12-19T23:06:13+08:00'
+    event: void
+    analysis: analysis/viewpoints/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-047
   article_uid: bandzhimen:2021-01-17:bd0ee791
   article: accounts/bandzhimen/articles/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
@@ -1406,12 +1521,17 @@ forecasts:
   hedge: 我的系统告诉我；我这样早就敢下此结论？不怕打脸吗；不排除个别的股票会穿越指数
   confidence: high
   note: 「后面的两个月」「到3月份的时候」为验证时点而非明确时间窗，window 写 null，不自行归一化。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:53:09+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
+  - at: '2026-12-19T23:06:15+08:00'
+    event: void
+    analysis: analysis/viewpoints/2021-01/2021-01-17-指数的调整将在哪天结束-bd0ee791.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-048
   article_uid: bandzhimen:2021-01-27:175794b8
   article: accounts/bandzhimen/articles/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
@@ -1508,12 +1628,17 @@ forecasts:
   hedge: null
   confidence: medium
   note: 10% / 14% 为历史跌幅类比，非本次目标位，target 写 null；本次幅度原文未给。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:42+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
+  - at: '2026-12-19T23:06:17+08:00'
+    event: void
+    analysis: analysis/viewpoints/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-051
   article_uid: bandzhimen:2021-01-27:175794b8
   article: accounts/bandzhimen/articles/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
@@ -1528,12 +1653,17 @@ forecasts:
   hedge: 是否是百花齐放，还要等待企稳后观察确认
   confidence: medium
   note: 原文「你是不是要问我指数这次调整多少天？二月见」未给具体天数，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:42+08:00'
     event: created
     analysis: analysis/viewpoints/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
+  - at: '2026-12-19T23:06:19+08:00'
+    event: void
+    analysis: analysis/viewpoints/2021-01/2021-01-27-25日-那是上证的经典见顶形态-明天呢-175794b8.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-052
   article_uid: bandzhimen:2022-06-29:c645f94a
   article: accounts/bandzhimen/articles/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
@@ -1591,12 +1721,17 @@ forecasts:
   hedge: 让时间来作证
   confidence: medium
   note: 3429 为原文年线点位，照录为 target；「阻力」非目标位，使用 target 仅照录原文数值。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:43+08:00'
     event: created
     analysis: analysis/viewpoints/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
+  - at: '2026-12-19T23:06:21+08:00'
+    event: void
+    analysis: analysis/viewpoints/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-054
   article_uid: bandzhimen:2022-06-29:c645f94a
   article: accounts/bandzhimen/articles/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
@@ -1612,12 +1747,16 @@ forecasts:
   hedge: 我不知道；本来计划是7月15日写文的；就瞎说两句吧；万一不调，一口气涨到4000点，千万不要埋怨我；我的认知只能到这个水平
   confidence: low
   note: 「7月中旬左右」「下周四后」「7月15日」原文未给明确起止，window 写 null 不归一化；4000 点为反讽式假设，非目标位。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:43+08:00'
     event: created
     analysis: analysis/viewpoints/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
+  - at: '2026-12-19T23:06:23+08:00'
+    event: void
+    analysis: analysis/viewpoints/2022-06/2022-06-29-让子弹再飞一会-飞不动了-c645f94a.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-055
   article_uid: bandzhimen:2024-02-05:a4f06b68
   article: accounts/bandzhimen/articles/2024-02/2024-02-05-上午-我下手了-a4f06b68.md
@@ -1672,12 +1811,16 @@ forecasts:
   hedge: 一般；只是幅度不好判断
   confidence: medium
   note: 原文未给创新低的时间窗与幅度，target/window 均为 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:43+08:00'
     event: created
     analysis: analysis/viewpoints/2024-02/2024-02-05-上午-我下手了-a4f06b68.md
+  - at: '2026-12-19T23:06:25+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-02/2024-02-05-上午-我下手了-a4f06b68.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-057
   article_uid: bandzhimen:2024-07-31:0a8e461c
   article: accounts/bandzhimen/articles/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
@@ -1860,12 +2003,17 @@ forecasts:
   hedge: 你的脑子里，牛市太多了
   confidence: medium
   note: 三笔路径原文以图片给出，未给日期与点位，target/window 均为 null，不读图推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:44+08:00'
     event: created
     analysis: analysis/viewpoints/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
+  - at: '2026-12-19T23:06:27+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-07/2024-07-31-八月展望-7-28-0a8e461c.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-062
   article_uid: bandzhimen:2024-08-29:fdedea02
   article: accounts/bandzhimen/articles/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
@@ -1922,12 +2070,17 @@ forecasts:
   hedge: 还需要再观察几天；看看能不能接近条件
   confidence: low
   note: 「几天」原文未给日历日期，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:45+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
+  - at: '2026-12-19T23:06:29+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-064
   article_uid: bandzhimen:2024-08-29:fdedea02
   article: accounts/bandzhimen/articles/2024-08/2024-08-29-这个指数大概率见底了-重磅-fdedea02.md
@@ -2030,12 +2183,17 @@ forecasts:
   hedge: null
   confidence: high
   note: 原文未给见底的日历日期，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+  - at: '2026-12-19T23:06:31+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-067
   article_uid: bandzhimen:2024-08-31:f897c81f
   article: accounts/bandzhimen/articles/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
@@ -2050,12 +2208,17 @@ forecasts:
   hedge: 我猜；可能；只有见底那天才知道；对操作没个毛用
   confidence: low
   note: 「11段下跌」为方式描述，原文未给日期与点位，target/window 均为 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+  - at: '2026-12-19T23:06:33+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-068
   article_uid: bandzhimen:2024-08-31:f897c81f
   article: accounts/bandzhimen/articles/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
@@ -2071,12 +2234,17 @@ forecasts:
   hedge: 当然会回落；何况，也不一定破掉啊；万一是有的，但是，也只是万一
   confidence: medium
   note: 黄线/红线具体点位仅见原文图片，未读图推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+  - at: '2026-12-19T23:06:35+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-069
   article_uid: bandzhimen:2024-08-31:f897c81f
   article: accounts/bandzhimen/articles/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
@@ -2093,12 +2261,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 发文日 2024-08-31 为周六，「下周」按日历周归一化到 2024-09-02 至 2024-09-06。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T18:54:46+08:00'
     event: created
     analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+  - at: '2026-12-19T23:06:37+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：风格/轮动类 direction 无可复现相对强弱指数源
 - id: F-070
   article_uid: bandzhimen:2024-08-31:f897c81f
   article: accounts/bandzhimen/articles/2024-08/2024-08-31-九月的黎明-十分重要-f897c81f.md
@@ -2160,12 +2332,16 @@ forecasts:
   hedge: 误差一般不会超过5个点
   confidence: medium
   note: 1496.15 与 1490 均为原文照录；发文日 2023-07-31，判断对象为当日走势，window 取当日。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:09:44+08:00'
     event: created
     analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  - at: '2026-12-19T23:06:39+08:00'
+    event: void
+    analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-072
   article_uid: bandzhimen:2023-07-31:595edd44
   article: accounts/bandzhimen/articles/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
@@ -2221,12 +2397,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 「中期」原文未给具体区间，window 写 null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:09:44+08:00'
     event: created
     analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+  - at: '2026-12-19T23:06:41+08:00'
+    event: void
+    analysis: analysis/viewpoints/2023-07/2023-07-31-留一份清醒留一份醉-595edd44.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-074
   article_uid: bandzhimen:2023-09-13:aff26feb
   article: accounts/bandzhimen/articles/2023-09/2023-09-13-可以参考这一段-aff26feb.md
@@ -2370,12 +2550,17 @@ forecasts:
   hedge: null
   confidence: medium
   note: 为条件性规律表述，原文未给时间窗与标的，window 写 null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:09:47+08:00'
     event: created
     analysis: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+  - at: '2026-12-19T23:06:43+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-09/2024-09-13-已经是底部区域-bee64589.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-078
   article_uid: bandzhimen:2023-07-30:07c02c82
   article: accounts/bandzhimen/articles/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
@@ -2391,12 +2576,17 @@ forecasts:
   confidence: medium
   note: 2600 亿为成交额阈值而非指数点位，照录为 target 并在此标明口径。「周一后的反弹是可以预见的，一是时间周期，第二个原因…就是成交量」为发文时（2023-07-30，周日）对次周的前瞻，原文未给具体日期，window
     不推算写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:10:10+08:00'
     event: created
     analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  - at: '2026-12-19T23:06:45+08:00'
+    event: void
+    analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-079
   article_uid: bandzhimen:2023-07-30:07c02c82
   article: accounts/bandzhimen/articles/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
@@ -2411,12 +2601,16 @@ forecasts:
   hedge: 大金融我不希望大家去追
   confidence: medium
   note: 相对强弱判断与点位照录，原文未给到达阻力的时间，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:10:10+08:00'
     event: created
     analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  - at: '2026-12-19T23:06:48+08:00'
+    event: void
+    analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-080
   article_uid: bandzhimen:2023-07-30:07c02c82
   article: accounts/bandzhimen/articles/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
@@ -2431,12 +2625,17 @@ forecasts:
   hedge: null
   confidence: medium
   note: 形态判断，原文未给时间窗，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:10:10+08:00'
     event: created
     analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+  - at: '2026-12-19T23:06:50+08:00'
+    event: void
+    analysis: analysis/viewpoints/2023-07/2023-07-30-选什么样的基金和etf-07c02c82.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-081
   article_uid: bandzhimen:2023-09-16:fa1357aa
   article: accounts/bandzhimen/articles/2023-09/2023-09-16-下周展望-9-16-fa1357aa.md
@@ -2793,12 +2992,17 @@ forecasts:
   hedge: 现在，动不动就反序；小的节点，太容易被消息干扰了
   confidence: medium
   note: 为方法性规律而非具体时点预测，window 写 null；本条按「会被后续节点检验」的口径归档，不推算任何日期。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:10:16+08:00'
     event: created
     analysis: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+  - at: '2026-12-19T23:06:52+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-06/2025-06-04-什么是节点-1cdae185.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-090
   article_uid: bandzhimen:2025-06-25:f7fe20b6
   article: accounts/bandzhimen/articles/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
@@ -2814,12 +3018,17 @@ forecasts:
   confidence: medium
   note: 3439/3347 为原文点位照录，取标题对应的 3439 为 target；该文为对已有走势的归类而非前瞻，原文未给未来时间窗，window 写
     null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:45+08:00'
     event: created
     analysis: analysis/viewpoints/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
+  - at: '2026-12-19T23:06:54+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-06/2025-06-25-冲破3439就可以买吗-f7fe20b6.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-091
   article_uid: bandzhimen:2025-09-06:9255b0ac
   article: accounts/bandzhimen/articles/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
@@ -2836,12 +3045,16 @@ forecasts:
   hedge: 8月29日盘后，它怎么能是顶部呢？（作者复述当时读者/自己的疑问）
   confidence: medium
   note: 发文日 2025-09-06，判断为对 8 月 28 日至 29 日走势的复盘确认，window 取原文明确给出的两个日期，不向后延伸。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:46+08:00'
     event: created
     analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  - at: '2026-12-19T23:06:55+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-092
   article_uid: bandzhimen:2025-09-06:9255b0ac
   article: accounts/bandzhimen/articles/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
@@ -2856,12 +3069,17 @@ forecasts:
   hedge: 需要后面的走势检验
   confidence: medium
   note: 3883 为原文点位照录；原文未给「后面的走势检验」的时间范围，window 写 null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:46+08:00'
     event: created
     analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  - at: '2026-12-19T23:06:57+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-093
   article_uid: bandzhimen:2025-09-06:9255b0ac
   article: accounts/bandzhimen/articles/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
@@ -2876,12 +3094,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 为「未做头」的结构判断，原文未给时间窗，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:46+08:00'
     event: created
     analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+  - at: '2026-12-19T23:06:59+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-09/2025-09-06-9月后-为什么半导体做头-电池却没做头-9255b0ac.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-094
   article_uid: bandzhimen:2026-05-12:2ee22ecb
   article: accounts/bandzhimen/articles/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
@@ -2896,12 +3118,16 @@ forecasts:
   hedge: 只是判断点位有些危险了
   confidence: medium
   note: 4750 为原文点位照录；该段为对 1 月顶部的复盘，原文未给未来时间窗，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:48+08:00'
     event: created
     analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  - at: '2026-12-19T23:07:01+08:00'
+    event: void
+    analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-095
   article_uid: bandzhimen:2026-05-12:2ee22ecb
   article: accounts/bandzhimen/articles/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
@@ -2916,12 +3142,16 @@ forecasts:
   hedge: 只是看个大概；现在不是震荡市，是牛市，周期和空间一般是有误差的
   confidence: medium
   note: 34.8 为指标目标值而非指数点位，照录为 target 并在此标明口径；原文未给到达时间，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:48+08:00'
     event: created
     analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+  - at: '2026-12-19T23:07:04+08:00'
+    event: void
+    analysis: analysis/viewpoints/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-096
   article_uid: bandzhimen:2026-05-12:2ee22ecb
   article: accounts/bandzhimen/articles/2026-05/2026-05-12-模糊的正确-公开我的顶部预判-2ee22ecb.md
@@ -2980,12 +3210,17 @@ forecasts:
   hedge: 我没记错的话，上一次川回国述职，也是该调整没调整
   confidence: medium
   note: 该条为作者自述的「预判 vs 实际」复盘，预判已被证伪；按全量归档口径仍照录，但 window 写 null（原文未给时间窗），不做命中判定。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:49+08:00'
     event: created
     analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  - at: '2026-12-19T23:07:06+08:00'
+    event: void
+    analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-098
   article_uid: bandzhimen:2026-05-14:6dd508b2
   article: accounts/bandzhimen/articles/2026-05/2026-05-14-我并不大气-6dd508b2.md
@@ -3000,12 +3235,16 @@ forecasts:
   hedge: 这次难道要重演一次；我没记错的话
   confidence: low
   note: 为疑问式类比而非明确前瞻，原文未给时间窗与点位，window 写 null，confidence 记 low，hedge 原文照录。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:49+08:00'
     event: created
     analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+  - at: '2026-12-19T23:07:08+08:00'
+    event: void
+    analysis: analysis/viewpoints/2026-05/2026-05-14-我并不大气-6dd508b2.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-099
   article_uid: bandzhimen:2024-06-16:c8e34005
   article: accounts/bandzhimen/articles/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
@@ -3022,12 +3261,17 @@ forecasts:
   confidence: medium
   note: 2700/2703/2723/2863 均为原文点位照录，取标题式表述「2700左右」为 target；该段为对 2023-11 至 2024-01
     走势的复盘，原文未给未来时间窗，window 写 null，不推算。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:51+08:00'
     event: created
     analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  - at: '2026-12-19T23:07:11+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-100
   article_uid: bandzhimen:2024-06-16:c8e34005
   article: accounts/bandzhimen/articles/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
@@ -3043,12 +3287,17 @@ forecasts:
   confidence: medium
   note: 3180–3218 为区间而非单点，target 字段写 null 并在 statement 照录区间，避免把区间误记为单点；原文未给时间窗，window
     写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:51+08:00'
     event: created
     analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  - at: '2026-12-19T23:07:13+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-101
   article_uid: bandzhimen:2024-06-16:c8e34005
   article: accounts/bandzhimen/articles/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
@@ -3063,12 +3312,17 @@ forecasts:
   hedge: 附近；离下跌结束的时间还较长
   confidence: medium
   note: 2866 为原文点位照录并保留「附近」；「离下跌结束的时间还较长」为定性表述，未给具体日期，window 写 null。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:51+08:00'
     event: created
     analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+  - at: '2026-12-19T23:07:15+08:00'
+    event: void
+    analysis: analysis/viewpoints/2024-06/2024-06-16-大盘缠论走势分析-c8e34005.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：window=null，不做时间判定；按 §5.1 第 4
+      项迁移为 void（unverifiable_no_window）
 - id: F-102
   article_uid: bandzhimen:2024-09-15:8a9083f8
   article: accounts/bandzhimen/articles/2024-09/2024-09-15-解读我们的技术判断-8a9083f8.md
@@ -3182,12 +3436,16 @@ forecasts:
   confidence: low
   note: 原文未给回调标的的明确名称、时间窗与点位，window 写 null、target 写 null，不推算；作者自带「大概率会打脸」的强 hedge，confidence
     记 low。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:54+08:00'
     event: created
     analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  - at: '2026-12-19T23:07:17+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 - id: F-105
   article_uid: bandzhimen:2025-08-09:4b7b406e
   article: accounts/bandzhimen/articles/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
@@ -3202,12 +3460,16 @@ forecasts:
   hedge: null
   confidence: medium
   note: 为已发生涨幅的记录与后续跟踪承诺，非前瞻预测；原文未给未来时间窗，window 写 null。按全量归档口径照录其可跟踪表述。
-  status: pending
+  status: void
   verification: null
   history:
   - at: '2026-12-19T20:11:54+08:00'
     event: created
     analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+  - at: '2026-12-19T23:07:19+08:00'
+    event: void
+    analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
+    note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e

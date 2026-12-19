@@ -72,7 +72,9 @@ def render_overview(root: Path, ledger: dict) -> str:
         "",
         f"> 行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，`docs/ledger-spec.md` §5.6）；"
         f"已检验 {len(checked)} 条，判定汇总（命中率、按维度 X/Y、样本量与统计区间）见 "
-        f"[VERIFICATION.md](VERIFICATION.md)；其余 {len(pending)} 条按契约保持 `pending`，不自动迁移。",
+        f"[VERIFICATION.md](VERIFICATION.md)；"
+        + (f"其余 {len(pending)} 条按契约保持 `pending`，不自动迁移。" if pending else
+           "无 `pending` 观点；`void` 由 `confirm-void --id` 经人工逐条确认后显式迁移，不自动迁移。"),
         "",
         "## 1. 待检验观点",
         "",

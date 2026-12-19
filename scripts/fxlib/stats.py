@@ -141,8 +141,13 @@ def render_markdown(root: Path, ledger: dict) -> str:
         f"| 行情缓存快照 | {', '.join(s['snapshots']) or '—'} |",
         "",
         f"> 统计区间同时给「观点发布区间」与「行情数据覆盖区间」两种口径，避免把数据可得性误当成样本时间跨度。"
-        f"{s['pending']} 条 `pending` 观点（含未迁移 void 候选）按 `verify.apply_one` 契约保持 `pending`，"
-        "须人工逐条确认后单独处理，不自动迁移。",
+        + (
+            f"{s['pending']} 条 `pending` 观点（含未迁移 void 候选）按 `verify.apply_one` 契约保持 `pending`，"
+            "须人工逐条确认后单独处理，不自动迁移。"
+            if s["pending"] else
+            "已无 `pending` 观点；`void` 观点按 §5.2 经人工逐条确认后由 `confirm-void --id` 显式迁移，"
+            "不自动迁移、不计入分母。"
+        ),
         "",
         "## 2. 命中率",
         "",

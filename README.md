@@ -17,7 +17,7 @@
 
 ## 当前边界（v0，已确认口径）
 
-1. **归档观点，判定须显式执行**：2026-12-19 已接入行情数据层（新浪主源 + 东财首选/腾讯备用第二源，见 `docs/ledger-spec.md` §5.6）；人工审过首条样例（`F-001`）后，47 条非 void 观点已用 `verify --apply --id` 逐条迁移，`verification` 与 `history` 齐全，其余 58 条 void 候选按契约保持 `pending`。**命中率、按维度 X/Y、样本量与统计区间**由 `python3 scripts/forecast.py report` 与 `analysis/VERIFICATION.md` 确定性产出（§6.3）；`verify` 默认仍为 dry-run、不落账本，自动任务禁止自行判定或回填 `verification`。
+1. **归档观点，判定须显式执行**：2026-12-19 已接入行情数据层（新浪主源 + 东财首选/腾讯备用第二源，见 `docs/ledger-spec.md` §5.6）；人工审过首条样例（`F-001`）后，47 条非 void 观点已用 `verify --apply --id` 逐条迁移，`verification` 与 `history` 齐全；58 条 void 候选经用户逐条确认后用 `confirm-void --id` 逐条迁移为 `void`（`verification` 保持 `null`、`history` 补确认事件）。当前 `pending` 为 0、分母仍为 47。**命中率、按维度 X/Y、样本量与统计区间**由 `python3 scripts/forecast.py report` 与 `analysis/VERIFICATION.md` 确定性产出（§6.3）；`verify` 默认仍为 dry-run、不落账本，自动任务禁止自行判定、迁移状态或回填 `verification`。
 2. **全量归档**：每篇的每条可证伪判断都必须记录，包括错判。禁止只记录命中观点（事后偏差会让统计失去意义）。
 3. **仓库可见性**：远端 `https://github.com/magicRefeng/weixin_gzh_stock.git` 当前为 **public**，由用户于 2026-12-19 明确确认保持公开。公开归档带投资建议性质全文的版权与合规敏感度高于技术文章，此风险已告知并由用户接受；后续若改变可见性，需同步复核 `docs/automation.md` 的链接口径。
 4. **不构成投资建议**：本库仅用于个人研究与口径检验，不是投资依据。原文统一带「投资有风险，入市须谨慎」免责声明。

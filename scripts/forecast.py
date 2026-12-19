@@ -9,6 +9,7 @@
     python3 scripts/forecast.py ingest <原文> [--viewpoint <分析>] [--cleanup]
     python3 scripts/forecast.py fetch-quotes
     python3 scripts/forecast.py verify [--id F-xxx] [--apply]
+    python3 scripts/forecast.py confirm-void --id F-xxx   # 人工确认后逐条迁移 void
 """
 
 from __future__ import annotations
@@ -227,9 +228,9 @@ def cmd_status(args: argparse.Namespace) -> int:
     print(f"观点 {len(ledger['forecasts'])} 条 · 下一编号 F-{ledger['next_forecast_number']:03d}")
     checked = sum(1 for f in ledger["forecasts"] if f["status"] != "pending")
     print(
-        "验证口径：行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，§5.6）；状态迁移须人工审样例后经 "
-        f"verify --apply --id 显式执行。当前已检验 {checked} 条，判定汇总见 analysis/VERIFICATION.md"
-        "（或 report 命令）。"
+        "验证口径：行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，§5.6）；非 void 状态迁移须人工审样例后经 "
+        f"verify --apply --id 显式执行，void 候选须人工逐条确认后经 confirm-void --id 显式迁移。"
+        f"当前已检验 {checked} 条，判定汇总见 analysis/VERIFICATION.md（或 report 命令）。"
     )
     return 0
 
@@ -271,7 +272,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print(f"    deviation: {c['verification']['deviation']}")
     print("候选汇总：" + " / ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     if not args.apply:
-        print("dry-run：未修改账本；审过样例后用 verify --apply --id <F-xxx> 逐条迁移。")
+        print("dry-run：未修改账本；审过样例后用 verify --apply --id <F-xxx> 逐条迁移；"
+              "void 候选须人工逐条确认后用 confirm-void --id <F-xxx> 显式迁移。")
         return 0
     if not args.id:
         raise ForecastError("--apply 必须指定 --id，一次只迁移一条")
@@ -280,6 +282,27 @@ def cmd_verify(args: argparse.Namespace) -> int:
     save_ledger(ROOT, new_ledger)
     rebuild(ROOT, new_ledger)
     print(f"已迁移 {c['id']} → {c['outcome']}，写 verification 与 history，并重建汇总。")
+    return 0
+
+
+def cmd_confirm_void(args: argparse.Namespace) -> int:
+    """人工逐条确认 void 候选后的显式迁移（§5.2 单独处理通道）。"""
+    ledger = load_ledger(ROOT)
+    candidates = verify_lib.build_candidates(ROOT, ledger, only_id=args.id)
+    if not candidates:
+        raise ForecastError(f"未找到观点：{args.id}")
+    c = candidates[0]
+    if c["outcome"] != "void":
+        raise ForecastError(
+            f"{c['id']} 候选判定为 {c['outcome']}，不是 void，须走 verify --apply --id"
+        )
+    new_ledger = verify_lib.apply_confirmed_void(ROOT, ledger, c)
+    save_ledger(ROOT, new_ledger)
+    rebuild(ROOT, new_ledger)
+    print(
+        f"已人工确认迁移 {c['id']} → void；verification 保持 null，"
+        "history 追加确认事件，并重建汇总。"
+    )
     return 0
 
 
@@ -298,12 +321,15 @@ def main() -> int:
     v = sub.add_parser("verify")
     v.add_argument("--id", help="只处理指定 F-xxx")
     v.add_argument("--apply", action="store_true", help="显式迁移（必须与 --id 同时给出）")
+    cv = sub.add_parser("confirm-void", help="人工确认后逐条迁移 void 候选")
+    cv.add_argument("--id", required=True, help="只处理指定 F-xxx，一次一条")
     args = parser.parse_args()
     try:
         return {
             "status": cmd_status, "validate": cmd_validate,
             "rebuild": cmd_rebuild, "report": cmd_report, "ingest": cmd_ingest,
             "fetch-quotes": cmd_fetch_quotes, "verify": cmd_verify,
+            "confirm-void": cmd_confirm_void,
         }[args.command](args)
     except ForecastError as exc:
         print(f"错误：{exc}")

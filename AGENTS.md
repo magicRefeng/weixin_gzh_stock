@@ -15,7 +15,7 @@
 2. **不要修改或重命名已归档的原文与分析文件**：`accounts/**/articles/**`、`analysis/viewpoints/**` 是档案。需要修正走 `docs/ledger-spec.md` 的修订流程。
 3. **原文只能通过 `ingest` 归档**；脚本会拒绝覆盖、重复分析与失效引用。
 4. **不编造数据**：`statement`、`evidence`、标的、方向、目标位、时间窗必须来自原文；不得编造点位、指数、引文或来源。原文没有的信息写入「局限与待验证」，而不是 viewpoints。
-5. **命中率只在显式迁移后产出**：双源行情已接入（§5.6），`verify` 默认 dry-run，只有人工审过首条样例后 `verify --apply --id <F-xxx>` 可逐条迁移。2026-12-19 已完成 47 条迁移，命中率/校准度由 `report` 与 `analysis/VERIFICATION.md` 确定性产出，必须同时给样本量、统计区间与按维度 X/Y；`void` 与 N/A 不进分母、不做跨维度加权平均。58 条 void 候选仍 `pending`，`apply_one` 拒绝自动迁移 void。宁可留 `pending`，也不要凭印象回填。
+5. **命中率只在显式迁移后产出**：双源行情已接入（§5.6），`verify` 默认 dry-run，只有人工审过首条样例后 `verify --apply --id <F-xxx>` 可逐条迁移非 void 观点；void 候选须人工逐条确认后由 `confirm-void --id <F-xxx>` 显式迁移，`apply_one` 仍拒绝自动迁移 void。2026-12-19 已完成 47 条非 void 迁移与 58 条 void 人工确认迁移，命中率/校准度由 `report` 与 `analysis/VERIFICATION.md` 确定性产出，必须同时给样本量、统计区间与按维度 X/Y；`void` 与 N/A 不进分母、不做跨维度加权平均。宁可留 `pending`，也不要凭印象回填。
 6. **全量归档**：不得因为观点看起来会错就跳过；事后偏差会破坏整个库的价值。
 7. **广告/软文过滤**：明确标注推广、课程/商品/服务售卖、优惠码、扫码引流、购买链接的文章跳过并报告。文末的投资风险免责声明 ≠ 广告，不据此跳过。
 8. **完成后运行** `python3 scripts/forecast.py validate` 与 `python3 -m unittest discover -s tests -v`。校验失败时修复根因，不要改校验器或生成文件来「通过」。
