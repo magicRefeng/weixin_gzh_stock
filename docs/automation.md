@@ -6,13 +6,14 @@
 
 | 项 | 值 |
 | --- | --- |
-| 频率 | 每日 09:00（与 06:30 错峰） |
+| 任务 ID | `ed429631-63d2-41c5-9a8d-3a60f4de6f34` |
+| 频率 | 每日 09:00（`FREQ=DAILY;BYHOUR=9;BYMINUTE=0`，与 06:30 错峰） |
 | 初始状态 | `PAUSED`，待人工审过首篇入库样例后再切 `ACTIVE` |
 | 工作目录 | `/Users/glodon/WorkBuddy/bandzhimen-forecasts` |
 | 目标账号 | `bandzhimen`（唯一，`active`） |
 | 每账号每次上限 | 2 篇；单次任务合计上限 2 篇 |
 | 采集时间窗 | 最近 7 天内、`source_url` 未出现在 `accounts/` 与 `inbox/` |
-| 连接器 | 暂不绑定（行情数据源未接入、ima 未确认独立知识库） |
+| 连接器 | **空**（创建时被自动带上 `ima-mcp`，已显式清空；行情数据源未接入、ima 未确认独立知识库） |
 
 ## 执行步骤
 
