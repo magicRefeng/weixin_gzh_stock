@@ -1,10 +1,12 @@
 {
  "schema_version": 1,
- "fetched_at": "2026-12-19T20:51:02+08:00",
- "snapshot": "20261219T205102p0800",
+ "fetched_at": "2026-12-19T21:02:45+08:00",
+ "snapshot": "20261219T210245p0800",
  "spec": "docs/ledger-spec.md §5.6",
  "primary_source": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData",
  "secondary_source": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+ "secondary_fallback": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+ "fallback_rule": "东财请求失败/限流 → 腾讯历史K线；两者均失败 → 保留已有缓存第二源早期段并标 degraded",
  "adjust": "不复权",
  "timezone": "Asia/Shanghai",
  "normalization": "round(x, 2)",
@@ -20,50 +22,54 @@
   {
    "code": "sh000001",
    "subject": "上证指数",
-   "count": 1023,
+   "count": 2000,
    "range": [
-    "2022-09-28",
+    "2018-09-18",
     "2026-12-18"
    ],
-   "overlap_days": 0,
+   "overlap_days": 1023,
    "mismatch_count": 0,
-   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+   "secondary_source": "tencent",
+   "secondary_status": "fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response））"
   },
   {
    "code": "sz399001",
    "subject": "深证成指",
-   "count": 1023,
+   "count": 2000,
    "range": [
-    "2022-09-28",
+    "2018-09-18",
     "2026-12-18"
    ],
-   "overlap_days": 0,
+   "overlap_days": 1023,
    "mismatch_count": 0,
-   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+   "secondary_source": "tencent",
+   "secondary_status": "fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response））"
   },
   {
    "code": "sz399006",
    "subject": "创业板",
-   "count": 1023,
+   "count": 2000,
    "range": [
-    "2022-09-28",
+    "2018-09-18",
     "2026-12-18"
    ],
-   "overlap_days": 0,
+   "overlap_days": 1023,
    "mismatch_count": 0,
-   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+   "secondary_source": "tencent",
+   "secondary_status": "fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response））"
   },
   {
    "code": "sh000688",
    "subject": "科创50",
-   "count": 1023,
+   "count": 1689,
    "range": [
-    "2022-09-28",
+    "2019-12-31",
     "2026-12-18"
    ],
-   "overlap_days": 0,
+   "overlap_days": 1023,
    "mismatch_count": 0,
-   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+   "secondary_source": "tencent",
+   "secondary_status": "fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response））"
   },
   {
    "code": "sh000680",
@@ -73,9 +79,10 @@
     "2022-09-28",
     "2026-12-18"
    ],
-   "overlap_days": 0,
+   "overlap_days": 464,
    "mismatch_count": 0,
-   "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+   "secondary_source": "tencent",
+   "secondary_status": "fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response））"
   }
  ]
 }

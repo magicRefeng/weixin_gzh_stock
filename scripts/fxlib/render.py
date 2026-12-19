@@ -70,7 +70,7 @@ def render_overview(root: Path, ledger: dict) -> str:
         f"文章 {len(articles)} 篇（已分析 {len(viewpoints)}）· 观点 {len(forecasts)} 条"
         f"（待检验 {len(pending)} · 已检验 {len(checked)}）。",
         "",
-        "> 双源行情已接入（`docs/ledger-spec.md` §5.6）；状态迁移须人工审样例后经 `verify --apply --id` 显式执行，当前不产出命中率或校准度。",
+        "> 行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，`docs/ledger-spec.md` §5.6）；状态迁移须人工审样例后经 `verify --apply --id` 显式执行，当前不产出命中率或校准度。",
         "",
         "## 1. 待检验观点",
         "",

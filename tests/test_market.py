@@ -69,6 +69,45 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(len(built["segments"]), 2)
 
 
+class TencentFallbackTests(unittest.TestCase):
+    def test_tencent_rows_parse_and_volume_conversion(self):
+        payload = {"code": 0, "data": {"sh000001": {"day": [
+            ["2026-12-18", "3625.950", "3619.740", "3641.240", "3603.730", "423009350.000"],
+            ["2026-12-17", "3616.040", "3616.040", "3620.000", "3610.000", "100.000"],
+        ]}}}
+        rows = market._tencent_rows(payload, "sh000001")
+        self.assertEqual([r["day"] for r in rows], ["2026-12-17", "2026-12-18"])
+        self.assertEqual(rows[-1]["close"], 3619.74)
+        self.assertEqual(rows[-1]["high"], 3641.24)
+        self.assertEqual(rows[-1]["volume"], 42300935000)
+
+    def test_tencent_empty_payload_rejected(self):
+        with self.assertRaises(ForecastError):
+            market._tencent_rows({"code": 0, "data": {}}, "sh000001")
+
+    def test_cross_check_tencent_precision(self):
+        sina = [{"day": "2026-12-18", "close": 3625.946}]
+        tx = [{"day": "2026-12-18", "close": 3625.950}]
+        self.assertEqual(market.cross_check(sina, tx)["mismatch_count"], 0)
+
+    def test_build_series_keeps_secondary_name(self):
+        built = market.build_series(
+            [{"day": "2026-01-05", "close": 3000.0}],
+            [{"day": "2025-01-02", "close": 2900.0}], "tencent",
+        )
+        self.assertEqual(built["rows"][0]["src"], "tencent")
+        self.assertEqual(built["segments"][0]["source"], "tencent")
+
+    def test_source_label_reflects_active_secondary(self):
+        s = series([("2026-01-02", 3000.0), ("2026-01-05", 3010.0)])
+        s["meta"]["secondary_source"] = "tencent"
+        s["meta"]["secondary_status"] = "fallback: tencent"
+        self.assertIn("腾讯", market.source_label(s))
+        self.assertIn("web.ifzq.gtimg.cn", market.source_label(s))
+        s["meta"]["secondary_source"] = "eastmoney"
+        self.assertIn("东财", market.source_label(s))
+
+
 class WindowTests(unittest.TestCase):
     def setUp(self):
         self.s = series([

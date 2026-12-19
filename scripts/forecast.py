@@ -226,7 +226,7 @@ def cmd_status(args: argparse.Namespace) -> int:
     print(f"观点 {len(ledger['forecasts'])} 条 · 下一编号 F-{ledger['next_forecast_number']:03d}")
     checked = sum(1 for f in ledger["forecasts"] if f["status"] != "pending")
     print(
-        "验证口径：双源行情已接入（§5.6）；状态迁移须人工审样例后经 "
+        "验证口径：行情数据层已接入（新浪主源 + 东财首选/腾讯备用第二源，§5.6）；状态迁移须人工审样例后经 "
         f"verify --apply --id 显式执行。当前已检验 {checked} 条，不产出命中率。"
     )
     return 0
@@ -238,7 +238,8 @@ def cmd_fetch_quotes(args: argparse.Namespace) -> int:
     for s in manifest["series"]:
         print(
             f"  {s['code']} {s['subject']}：{s['count']} 条（{s['range'][0]} ~ {s['range'][1]}）"
-            f"，重叠 {s['overlap_days']} 日 / 不一致 {s['mismatch_count']} 日，东财 {s['eastmoney_status']}"
+            f"，重叠 {s['overlap_days']} 日 / 不一致 {s['mismatch_count']} 日"
+            f"，第二源 {s['secondary_source']}（{s['secondary_status']}）"
         )
     print("仅写缓存，未改账本与状态。")
     return 0

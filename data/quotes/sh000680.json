@@ -3,13 +3,14 @@
  "subject": "科创综指",
  "timezone": "Asia/Shanghai",
  "adjust": "不复权",
- "fetched_at": "2026-12-19T20:51:02+08:00",
+ "fetched_at": "2026-12-19T21:02:45+08:00",
  "meta": {
   "secid": "1.000680",
-  "snapshot": "20261219T205102p0800",
+  "snapshot": "20261219T210245p0800",
   "first_day": "2022-09-28",
   "last_day": "2026-12-18",
-  "eastmoney_status": "degraded: 行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response）"
+  "secondary_source": "tencent",
+  "secondary_status": "fallback: tencent（东财降级：行情接口请求失败：https://push2his.eastmoney.com/api/qt/stock/kline/get（Remote end closed connection without response））"
  },
  "segments": [
   {
@@ -20,7 +21,7 @@
   }
  ],
  "cross_check": {
-  "overlap_days": 0,
+  "overlap_days": 464,
   "mismatches": [],
   "mismatch_count": 0,
   "tolerance": 0.01,
