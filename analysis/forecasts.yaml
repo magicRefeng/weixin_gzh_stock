@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 106
+next_forecast_number: 111
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -3470,6 +3470,121 @@ forecasts:
     event: void
     analysis: analysis/viewpoints/2025-08/2025-08-09-索罗斯-今天有点激动-4b7b406e.md
     note: 人工逐条确认后单独处理（§5.2，apply_one 拒绝自动迁移 void 候选）：subject 不在可判定白名单，无可复现对应指数源
+- id: F-106
+  article_uid: bandzhimen:2026-12-13:d30553df
+  article: accounts/bandzhimen/articles/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+  published_at: '2026-12-13T16:46:06+08:00'
+  subject: 此股（原文未具名）
+  direction: 看多
+  statement: 作者称 2026 年 10 月此股主跌期间的三笔隔夜短线交易，若以大于 1% 的盈利为成功标准，成功率是百分百。
+  evidence: 原文「这是从手机上截下来的图，它记录了10月份此股发生主跌的时候，期间做的三笔短线交易」「如果我们以大于1%的盈利为成功的话，这三笔隔夜交易的成功率是百分百」
+  target: null
+  window:
+    from: '2026-10-01'
+    to: '2026-10-31'
+  hedge: null
+  confidence: medium
+  note: 原文「10月份」归一化为 2026-10-01~2026-10-31；该条为作者自述的已发生交易复盘，非前瞻预测，按全量归档口径照录，window
+    仅记录所述时段，verification 保持 null 不做判定。三笔交易截图为图片，具体标的与成交价未能从正文文字核对。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-20T09:08:25+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+- id: F-107
+  article_uid: bandzhimen:2026-12-13:d30553df
+  article: accounts/bandzhimen/articles/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+  published_at: '2026-12-13T16:46:06+08:00'
+  subject: 此股（原文未具名）
+  direction: 反弹
+  statement: 此股（原文未具名）单日跌幅约 7%（或达到该股平均下跌速度一倍以上）时会出现反抽，作者据此在跌幅 7% 左右买入做隔夜短线，盈利预期 1%
+    即可。
+  evidence: 原文「你看看当天的买入时机，都是在跌幅7%左右的时候买的。做的是什么？做的是反抽，只有大幅下跌，才有反抽。何为大幅下跌？此股是7%，其它的就不一定了，要根据标的股票的平均下跌速度，超过一倍，一般就是了」「下跌时的短线盈利预期不能高，1%即可」「隔夜交易」
+  target: null
+  window: null
+  hedge: 其它的就不一定了，要根据标的股票的平均下跌速度，超过一倍，一般就是了
+  confidence: medium
+  note: 为作者对短线反抽规律的归纳，非特定日期预测；原文未给未来时间窗，window 写 null；「1%」为盈利目标而非指数点位，target 写 null；「此股」未具名。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-20T09:08:25+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+- id: F-108
+  article_uid: bandzhimen:2026-12-14:e6bd9fa2
+  article: accounts/bandzhimen/articles/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  published_at: '2026-12-14T18:11:21+08:00'
+  subject: 大盘
+  direction: 看多
+  statement: 作者称 10 月时预判 11 月 23 日底部之后大盘要涨 4~5 周，发文时（含 11 月 23 日当周）已涨 4 周、当周尚未结束。
+  evidence: 原文「我在10月份，也给11月23日的底部以后，做了一个初步的判断，那就是要涨4~5周，11月23日那周形成底部以后，包括11月23日那周，已经涨了4周（本周还没结束）」
+  target: null
+  window:
+    from: '2026-11-23'
+    to: '2026-12-25'
+  hedge: 做了一个初步的判断
+  confidence: medium
+  note: 原文未明示指数名称，subject 记原文语境「行情/大盘」；原文「11月23日那周形成底部以后……要涨4~5周」，以 2026-11-23 当周为第
+    1 周，第 4 周至 2026-12-18、第 5 周至 2026-12-25，故 window 取 2026-11-23~2026-12-25；发文日 2026-12-14
+    时已涨 4 周（当周未结束）。原文未给目标点位，target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-20T09:08:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+- id: F-109
+  article_uid: bandzhimen:2026-12-14:e6bd9fa2
+  article: accounts/bandzhimen/articles/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  published_at: '2026-12-14T18:11:21+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 作者判断元旦前大盘走势为震荡。
+  evidence: 原文「由于我对元旦前的走势判断是震荡，所以，只要涨幅接近0.5%，我就出一部分，只要跌幅接近0.5%，我就买一部分。也就是，只要涨接近20点，我就跑一部分，下跌接近20点，我就买一部分。我这个一部分，大约是一成仓」
+  target: null
+  window:
+    from: '2026-12-15'
+    to: '2026-12-31'
+  hedge: null
+  confidence: medium
+  note: 原文「元旦前」指 2027-01-01 之前；发文于 2026-12-14 18:11（盘后），自下一交易日 2026-12-15 起算至 2026-12-31，window
+    取 2026-12-15~2026-12-31。涨跌近 0.5%（约 20 点）各买卖约一成仓为对应操作规则，非独立预测，未单列；0.5%/20 点为操作阈值而非点位目标，target
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-20T09:08:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+- id: F-110
+  article_uid: bandzhimen:2026-12-14:e6bd9fa2
+  article: accounts/bandzhimen/articles/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  published_at: '2026-12-14T18:11:21+08:00'
+  subject: 短线票（原文未具名）
+  direction: 看多
+  statement: 作者称 2026-12-14 上午将周五（12 月 11 日）买入的短线票在第一波拉升时卖出，自述获得隔夜 1.6 的利润。
+  evidence: 原文「比如上午，我就把周五买的短线抛了」「你们看看卖出的时间，第一波拉升就走了。短线吗，利润差不多就行了，隔夜1.6的利润，还不够吗」
+  target: null
+  window:
+    from: '2026-12-11'
+    to: '2026-12-14'
+  hedge: 短线吗，利润差不多就行了
+  confidence: low
+  note: 对照发文日 2026-12-14（周一），原文「周五买的」为 2026-12-11、「上午……抛了」为 2026-12-14，window 取 2026-12-11~2026-12-14；为自述交易记录而非前瞻预测，按全量归档口径照录，verification
+    保持 null。原文「隔夜1.6的利润」未标明单位，照录不换算；标的未具名。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-20T09:08:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -3881,3 +3996,23 @@ changelog:
   - key: v2
     forecast_id: F-105
   analysis_hash: sha256:a188515f0d799c1f63e7bfe9e94c4de7135fc44db20a0393bf14c760f732452c
+- at: '2026-12-20T09:08:25+08:00'
+  article_uid: bandzhimen:2026-12-13:d30553df
+  analysis: analysis/viewpoints/2026-12/2026-12-13-你相信这样买能赚钱吗-讲点小技术-d30553df.md
+  effects:
+  - key: v1
+    forecast_id: F-106
+  - key: v2
+    forecast_id: F-107
+  analysis_hash: sha256:c0245675d3d2d8c0e6427140cf02b60332e50b1c529bc931e18c8505d170dec7
+- at: '2026-12-20T09:08:26+08:00'
+  article_uid: bandzhimen:2026-12-14:e6bd9fa2
+  analysis: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+  effects:
+  - key: v1
+    forecast_id: F-108
+  - key: v2
+    forecast_id: F-109
+  - key: v3
+    forecast_id: F-110
+  analysis_hash: sha256:1702a14b1dae0ab538e3b466cc470cf9bd70e378df012cde007d9901dc7f4f82
