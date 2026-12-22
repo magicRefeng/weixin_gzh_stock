@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 111
+next_forecast_number: 116
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -3585,6 +3585,115 @@ forecasts:
   - at: '2026-12-20T09:08:26+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-14-我是如何应对当下行情的-e6bd9fa2.md
+- id: F-111
+  article_uid: bandzhimen:2026-12-18:e9b1ef4c
+  article: accounts/bandzhimen/articles/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  published_at: '2026-12-18T07:31:00+08:00'
+  subject: 上证指数
+  direction: 看多
+  statement: 上证指数在 2026 年 12 月 18 日当日上涨 14 个点以上。
+  evidence: 原文「加之，今天是日线的变盘日。加之，要满足波段之门，11月23日后上涨4~5周的预判，大盘肯定要去迎合这个预判，使周线继续收阳。所以，今天要涨14个点以上」
+  target: null
+  window:
+    from: '2026-12-18'
+    to: '2026-12-18'
+  hedge: null
+  confidence: high
+  note: 「今天」按发文时间 2026-12-18 07:31（盘前）归一化为 2026-12-18；「涨14个点以上」为当日涨幅阈值而非指数点位，target
+    写 null，照录于 statement。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-22T09:05:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+- id: F-112
+  article_uid: bandzhimen:2026-12-18:e9b1ef4c
+  article: accounts/bandzhimen/articles/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  published_at: '2026-12-18T07:31:00+08:00'
+  subject: 上证指数
+  direction: 看多
+  statement: 上证指数 2026 年 12 月 14 日至 12 月 18 日这一周周线继续收阳。
+  evidence: 原文「要满足波段之门，11月23日后上涨4~5周的预判，大盘肯定要去迎合这个预判，使周线继续收阳」
+  target: null
+  window:
+    from: '2026-12-14'
+    to: '2026-12-18'
+  hedge: null
+  confidence: high
+  note: 「周线」指发文当周（2026-12-18 周五盘前），该周交易日为 2026-12-14 至 2026-12-18，window 取该区间；「肯定要去迎合」为强语气，confidence
+    记 high。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-22T09:05:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+- id: F-113
+  article_uid: bandzhimen:2026-12-18:e9b1ef4c
+  article: accounts/bandzhimen/articles/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  published_at: '2026-12-18T07:31:00+08:00'
+  subject: 上证指数
+  direction: 见顶
+  statement: 作者称上证指数若真的涨到 3700 点附近，读者「应该知道干什么」（按语境为逢高卖出/减仓）。
+  evidence: 原文「如果真的涨到3700点附近，你应该知道干什么」
+  target: 3700
+  window: null
+  hedge: 如果真的涨到3700点附近
+  confidence: low
+  note: 条件句且未明说具体动作，target 照录 3700，direction 按语境保守归为「见顶」；原文未给时间窗，window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-22T09:05:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+- id: F-114
+  article_uid: bandzhimen:2026-12-21:381ff26a
+  article: accounts/bandzhimen/articles/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+  published_at: '2026-12-21T17:53:44+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数在 2026 年 12 月 22 日至 12 月 31 日（元旦以前）以震荡为主。
+  evidence: 原文「虽然元旦以前是震荡，但这个点位，值得中线持有，中间做做T就行了」
+  target: null
+  window:
+    from: '2026-12-22'
+    to: '2026-12-31'
+  hedge: null
+  confidence: medium
+  note: 发文时间 2026-12-21 17:53（盘后），「元旦以前」自下一交易日 2026-12-22 起算至 2026-12-31（2027-01-01
+    为元旦），window 取该区间；原文称「指数」，按上下文指上证指数。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-22T09:05:02+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+- id: F-115
+  article_uid: bandzhimen:2026-12-21:381ff26a
+  article: accounts/bandzhimen/articles/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+  published_at: '2026-12-21T17:53:44+08:00'
+  subject: 上证指数
+  direction: 看多
+  statement: 作者认为当前点位值得中线持有，中间做做T即可。
+  evidence: 原文「但这个点位，值得中线持有，中间做做T就行了」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 「中线持有」为作者对当前点位的操作判断，原文未给明确时间窗与目标位，window/target 均写 null；与「元旦前震荡」判断同段并列。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-22T09:05:02+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4016,3 +4125,23 @@ changelog:
   - key: v3
     forecast_id: F-110
   analysis_hash: sha256:1702a14b1dae0ab538e3b466cc470cf9bd70e378df012cde007d9901dc7f4f82
+- at: '2026-12-22T09:05:01+08:00'
+  article_uid: bandzhimen:2026-12-18:e9b1ef4c
+  analysis: analysis/viewpoints/2026-12/2026-12-18-今日变盘-e9b1ef4c.md
+  effects:
+  - key: v1
+    forecast_id: F-111
+  - key: v2
+    forecast_id: F-112
+  - key: v3
+    forecast_id: F-113
+  analysis_hash: sha256:66ad51ad819aff7f718e035f017b68236f25bbd1965db55e2d33aaf5edd2dce8
+- at: '2026-12-22T09:05:02+08:00'
+  article_uid: bandzhimen:2026-12-21:381ff26a
+  analysis: analysis/viewpoints/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+  effects:
+  - key: v1
+    forecast_id: F-114
+  - key: v2
+    forecast_id: F-115
+  analysis_hash: sha256:042fed5e6d67f9427b35fb9bb25097cbeda9e0c03a4f3dfe5de91e35fc418aa7
