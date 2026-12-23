@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 116
+next_forecast_number: 123
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -3694,6 +3694,153 @@ forecasts:
   - at: '2026-12-22T09:05:02+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-21-悔要怎么说出口-381ff26a.md
+- id: F-116
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数在 2026 年 12 月 23 日至 12 月 31 日（元旦以前）以震荡为主，不会向上突破。
+  evidence: 原文「我之所以认为元旦前不会向上突破，不仅是看到了三角整理，还看到了旗杆的长度」「元旦以前，观点不变，还是以震荡为主，没有什么向上突破」
+  target: null
+  window:
+    from: '2026-12-23'
+    to: '2026-12-31'
+  hedge: null
+  confidence: high
+  note: 发文时间 2026-12-23 11:13（盘中），「元旦以前」自发文日起至 2026-12-31（2027-01-01 为元旦），window 取该区间；「不会向上突破」与「以震荡为主」同指元旦前走势，合并为一条。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-117
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 上证指数当前处于第 8 段反弹，越过 3695 一带后第 8 段完整，随后进入第 9 段下跌。
+  evidence: 原文「现在，我们看到，上证的下跌进行到了第8段反弹，它的结束标志是越过3695一带，只要一过，就说明第8段完整了，后面就要进行第9段下跌」
+  target: null
+  window: null
+  hedge: null
+  confidence: high
+  note: 3695 一带是第 8 段结束的确认阈值，不是点位目标，target 写 null；原文未给第 8 段结束与第 9 段启动的具体日期，window
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-118
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 上证指数不会从第 8 段反弹直接开始上涨，原文称这种概率是万一。
+  evidence: 原文「会不会从第八段开始上涨？不会，这种概率是万一」
+  target: null
+  window: null
+  hedge: 这种概率是万一
+  confidence: high
+  note: 针对第 8 段反弹能否直接演变为上涨段；与「元旦前不会向上突破」的时间窗判断区分，hedge 照录原文「万一」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-119
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 上证指数一定会有第 9 段下跌，第 9 段可以跌破 3455 点，也可以不破 3455 点。
+  evidence: 原文「一定会有第九段，第九段可以破3455点，也可以不破3455点，这取决于它的内部结构」
+  target: null
+  window: null
+  hedge: 第九段可以破3455点，也可以不破3455点
+  confidence: high
+  note: 原文对是否跌破 3455 明确保留两种可能，hedge 照录；3455 是条件参考位而非目标位，target 写 null；原文未给第 9 段完成时间，window
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-120
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 上证指数第 9 段下跌完成后，始于 4258 点的调整将彻底结束，当前处于底部区域。
+  evidence: 原文「第九段完成后，始于4258的调整将彻底结束。所以，现在就是底部区域」
+  target: null
+  window: null
+  hedge: null
+  confidence: high
+  note: 见底时点取决于第 9 段完成，原文未给具体日期，window 写 null；「调整彻底结束」与「现在就是底部区域」合并为一条见底判断。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-121
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 上证指数在 2026 年 12 月 23 日起的 4 周内（至 2027 年 1 月 20 日）将见到调整结束的曙光。
+  evidence: 原文「经过7-8个月的漫长等待，你终于可以在4周之内，见到那一丝曙光」
+  target: null
+  window:
+    from: '2026-12-23'
+    to: '2027-01-20'
+  hedge: 那一丝曙光
+  confidence: medium
+  note: 「4周之内」自发文日 2026-12-23 起算 28 天至 2027-01-20；「那一丝曙光」为比喻性措辞，按上下文指调整见底转机，hedge
+    照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-122
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  article: accounts/bandzhimen/articles/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  published_at: '2026-12-23T11:13:01+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数元旦以后也不会向上突破，只会为完成第 8 段出现一次向上的动作，然后继续回落。
+  evidence: 原文「元旦以后，也不会突破，只是为了完成第8段，有一个向上的动作，然后继续回落」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 「元旦以后」起点为 2027-01-01，但原文未给终点且明确「具体的转折时间，恕我不能提前公布」，window 写 null；与元旦前震荡判断按时间分列。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-23T11:55:01+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4145,3 +4292,22 @@ changelog:
   - key: v2
     forecast_id: F-115
   analysis_hash: sha256:042fed5e6d67f9427b35fb9bb25097cbeda9e0c03a4f3dfe5de91e35fc418aa7
+- at: '2026-12-23T11:55:01+08:00'
+  article_uid: bandzhimen:2026-12-23:9bfffedb
+  analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+  effects:
+  - key: v1
+    forecast_id: F-116
+  - key: v2
+    forecast_id: F-117
+  - key: v3
+    forecast_id: F-118
+  - key: v4
+    forecast_id: F-119
+  - key: v5
+    forecast_id: F-120
+  - key: v6
+    forecast_id: F-121
+  - key: v7
+    forecast_id: F-122
+  analysis_hash: sha256:1e110c19a392d28594aaf4aaf0a708ffcb0f7201771aef6aa01c40f850b97d25
