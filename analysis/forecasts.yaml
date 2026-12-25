@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 123
+next_forecast_number: 127
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -3841,6 +3841,91 @@ forecasts:
   - at: '2026-12-23T11:55:01+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-23-后面的行情演绎-明天删除-9bfffedb.md
+- id: F-123
+  article_uid: bandzhimen:2026-12-24:30960522
+  article: accounts/bandzhimen/articles/2026-12/2026-12-24-不知所云-30960522.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+  published_at: '2026-12-24T11:31:00+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数在 2026 年 12 月 24 日至 12 月 31 日（元旦前）不会大跌、也不会大涨，来回震荡。
+  evidence: 原文「我仍然认为元旦前不会大跌，也不会大涨，就是来回震荡」「没什么说的了，元旦以前是震荡」「12日以后，是不是震荡？」；「这是12月14日说的，距离元旦没有几天了」
+  target: null
+  window:
+    from: '2026-12-24'
+    to: '2026-12-31'
+  hedge: 我仍然认为
+  confidence: high
+  note: 原文「元旦前」指 2027-01-01 之前；发文于 2026-12-24 11:31（盘中），窗口自发文日至 2026-12-31，window
+    取 2026-12-24~2026-12-31。原文「不会大跌，也不会大涨」仅定性未给阈值，target 写 null；hedge 照录「我仍然认为」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-25T09:03:09+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+- id: F-124
+  article_uid: bandzhimen:2026-12-24:30960522
+  article: accounts/bandzhimen/articles/2026-12/2026-12-24-不知所云-30960522.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+  published_at: '2026-12-24T11:31:00+08:00'
+  subject: 大盘
+  direction: 看空
+  statement: 大盘行情很弱：指数已跌破作者所画的那条线，个股跌幅也不小。
+  evidence: 原文「昨天指数跌得不少，个股跌得也是。。。。。。」「已经跌破了我画的那条线，说明行情很弱」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 原文「那条线」为作者配图所画，点位未在正文给出，target 写 null；为对当时已发生走势的定性描述、非前瞻时点预测，按全量归档口径照录，window
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-25T09:03:09+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+- id: F-125
+  article_uid: bandzhimen:2026-12-24:30960522
+  article: accounts/bandzhimen/articles/2026-12/2026-12-24-不知所云-30960522.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+  published_at: '2026-12-24T11:31:00+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数理论上第 8 段没有完结、最起码不完整；当前跌破前低后，可能是第 8 段的延续，也可能是第 9 段已经开始。
+  evidence: 原文「理论上8没有完结，最起码是不完整。而现在把前低跌破了，有可能是8的延续，也有可能是9已经开始，我现在说不清楚」
+  target: null
+  window: null
+  hedge: 有可能是8的延续，也有可能是9已经开始，我现在说不清楚
+  confidence: low
+  note: 作者对 8 的延续与 9 已开始两种分支明确并列且自述说不清楚，hedge 照录；原文未给点位与时间窗，target/window 写 null；该「8/9」与作者
+    12 月 23 日文「第 8 段反弹、第 9 段下跌」为同一浪段语境（依发文时序推定）。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-25T09:03:09+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+- id: F-126
+  article_uid: bandzhimen:2026-12-24:30960522
+  article: accounts/bandzhimen/articles/2026-12/2026-12-24-不知所云-30960522.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+  published_at: '2026-12-24T11:31:00+08:00'
+  subject: 大盘
+  direction: 看空
+  statement: 当前行情不好不是结构性问题，而是整体的问题，不应归咎于银行。
+  evidence: 原文「行情不好，不要赖银行了，银行给机会的时候，也没见行情有起色。所以，现在不是结构性的问题，是整体的问题」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 为对当前行情的归因定性，无点位与时间窗，target/window 写 null；按全量归档口径照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-25T09:03:09+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4311,3 +4396,16 @@ changelog:
   - key: v7
     forecast_id: F-122
   analysis_hash: sha256:1e110c19a392d28594aaf4aaf0a708ffcb0f7201771aef6aa01c40f850b97d25
+- at: '2026-12-25T09:03:09+08:00'
+  article_uid: bandzhimen:2026-12-24:30960522
+  analysis: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+  effects:
+  - key: v1
+    forecast_id: F-123
+  - key: v2
+    forecast_id: F-124
+  - key: v3
+    forecast_id: F-125
+  - key: v4
+    forecast_id: F-126
+  analysis_hash: sha256:c5b94c24ffc9679465d6b5f3c3c07d492920b0185595141ce0d94a888e6840f1
