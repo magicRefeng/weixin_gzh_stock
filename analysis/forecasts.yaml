@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 127
+next_forecast_number: 132
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -3926,6 +3926,112 @@ forecasts:
   - at: '2026-12-25T09:03:09+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-24-不知所云-30960522.md
+- id: F-127
+  article_uid: bandzhimen:2026-12-25:7d21da31
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-某创-7d21da31.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+  published_at: '2026-12-25T17:03:51+08:00'
+  subject: 半导体
+  direction: 调整
+  statement: 半导体（「某创」股价）要跌破 353.92 才可能见到底；353 是很快能见到的价格。
+  evidence: 原文「10月底我又给了一个目标位：跌破353.92，半导体才可能见到底」「现在股价361.74，离353只差2%。353只是很快能见到的价，最终跌到哪，天知道。」
+  target: 353.92
+  window: null
+  hedge: 可能见到底；最终跌到哪，天知道
+  confidence: medium
+  note: 原文给出跌破 353.92 的点位，照录；「很快能见到」未给具体日期，window 写 null 不推算。hedge 照录「才可能见到底」「最终跌到哪，天知道」。subject「半导体」为原文用词（结合语境指个股某创）。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-26T09:02:19+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+- id: F-128
+  article_uid: bandzhimen:2026-12-25:7d21da31
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-某创-7d21da31.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+  published_at: '2026-12-25T17:03:51+08:00'
+  subject: 某创
+  direction: 见顶
+  statement: 某创股价已于 6 月 22 日见顶，作者 21 号就已提示。
+  evidence: 原文「某创6月22日见顶，我21号就喊了。当时有人嫌我危言耸听。」
+  target: null
+  window:
+    from: '2026-06-22'
+    to: '2026-06-22'
+  hedge: null
+  confidence: medium
+  note: 为对已发生行情的回顾性陈述（非前瞻预测），按全量归档口径照录；见顶日为原文「6月22日」，推定为 2026-06-22（原文未写年份）。window
+    写单日 2026-06-22。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-26T09:02:19+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+- id: F-129
+  article_uid: bandzhimen:2026-12-25:7d21da31
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-某创-7d21da31.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+  published_at: '2026-12-25T17:03:51+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 大盘在元旦（2027-01-01）前难有大行情，以震荡为主。
+  evidence: 原文「大盘元旦前难有大行情，以震荡为主。12月12日我就这么判断过。」
+  target: null
+  window:
+    from: '2026-12-25'
+    to: '2026-12-31'
+  hedge: 难有大行情
+  confidence: medium
+  note: 原文「元旦前」指 2027-01-01 之前；发文于 2026-12-25 17:03（收盘后），窗口自发文日至 2026-12-31。原文未给点位阈值，target
+    写 null；hedge 照录「难有大行情」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-26T09:02:19+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+- id: F-130
+  article_uid: bandzhimen:2026-12-25:7d21da31
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-某创-7d21da31.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+  published_at: '2026-12-25T17:03:51+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 美国芯片法案只会加大大盘震荡，但大盘中期怎么走「还早着呢」。
+  evidence: 原文「美国芯片法案只会加大震荡，但中期怎么走还早着呢。」
+  target: null
+  window: null
+  hedge: 中期怎么走还早着呢
+  confidence: low
+  note: 原文未给时间窗与点位，target/window 写 null；hedge 照录「还早着呢」。属定性判断，按全量归档口径照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-26T09:02:19+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+- id: F-131
+  article_uid: bandzhimen:2026-12-25:7d21da31
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-某创-7d21da31.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+  published_at: '2026-12-25T17:03:51+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 走势结构（三段反弹）目前给不出明确结论，当前处于模糊期，只能等。
+  evidence: 原文「走势结构现在根本给不出明确结论。三段反弹里第三段没过第一段高点，又跌破了第二段低点——这种模糊期，只能等。」
+  target: null
+  window: null
+  hedge: 那种模糊期，只能等
+  confidence: low
+  note: 作者明确表示「现在根本给不出明确结论」，仅为结构状态描述、无方向与点位、无时间窗；subject「上证指数」为承接上下文推定的标的（原文只说「走势结构」），需人工复核。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-26T09:02:19+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4409,3 +4515,18 @@ changelog:
   - key: v4
     forecast_id: F-126
   analysis_hash: sha256:c5b94c24ffc9679465d6b5f3c3c07d492920b0185595141ce0d94a888e6840f1
+- at: '2026-12-26T09:02:19+08:00'
+  article_uid: bandzhimen:2026-12-25:7d21da31
+  analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+  effects:
+  - key: v1
+    forecast_id: F-127
+  - key: v2
+    forecast_id: F-128
+  - key: v3
+    forecast_id: F-129
+  - key: v4
+    forecast_id: F-130
+  - key: v5
+    forecast_id: F-131
+  analysis_hash: sha256:3e727542ceaf09fdd5c3523b4006859d29bec50d709ca2108781696c53a1d634
