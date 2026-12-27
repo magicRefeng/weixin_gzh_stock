@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 132
+next_forecast_number: 147
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4032,6 +4032,331 @@ forecasts:
   - at: '2026-12-26T09:02:19+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-25-某创-7d21da31.md
+- id: F-132
+  article_uid: bandzhimen:2026-12-25:24f14293
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  published_at: '2026-12-25T10:44:07+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 2026 年 12 月 25 日至 12 月 31 日（元旦前），大盘处于震荡市、没有趋势，任何时间都不可以追涨，追涨大概率挨套；涨跌都要到元旦后解决。
+  evidence: 原文「元旦前的任何时间，都不可以追涨，因为它是震荡市，你追以后，大概率就是挨套」「震荡~~这就是我给市场元旦前的定位」「请不要再问我元旦以前怎么走，我都会说，震荡，没有趋势」「无论今天涨跌，观点不变……一切都要到元旦后解决」
+  target: null
+  window:
+    from: '2026-12-25'
+    to: '2026-12-31'
+  hedge: 大概率；一切都要到元旦后解决
+  confidence: high
+  note: 「元旦前」指 2027-01-01 之前；发文于 2026-12-25 10:44（盘中），窗口自发文日至 2026-12-31；「元旦后解决」未给终点，不纳入
+    window；原文未给点位阈值，target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:53+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+- id: F-133
+  article_uid: bandzhimen:2026-12-25:24f14293
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  published_at: '2026-12-25T10:44:07+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 当前震荡市应用 10 分钟线分析高低：一般情况下，K 值接近 80 就是高点，跌破 20 一般就是低点。
+  evidence: 原文「震荡市用什么级别来分析？用10分钟线来看高低。现在是10:20。震荡市，一般k值接近80就是高点了，破了20一般就是低点。注意是一般情况下。」
+  target: null
+  window: null
+  hedge: 一般；注意是一般情况下
+  confidence: medium
+  note: 为方法/条件型判断，非特定日期预测，window 写 null；80/20 是 K 值指标阈值而非指数点位，target 写 null；「现在是10:20」与发文时间
+    10:44 对应盘中时段。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:53+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+- id: F-134
+  article_uid: bandzhimen:2026-12-25:24f14293
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  published_at: '2026-12-25T10:44:07+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 当前市场无论强弱都是结构性的，只注意大势也非常难赚钱。
+  evidence: 原文「其实，现在的市场无论强弱，都是结构性的，你只注意大势也是非常难赚钱的。」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 为对当前市场特征的定性判断，无点位与时间窗，target/window 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:53+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+- id: F-135
+  article_uid: bandzhimen:2026-12-25:24f14293
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  published_at: '2026-12-25T10:44:07+08:00'
+  subject: 个股（原文未点名）
+  direction: 调整
+  statement: 文中暗示的个股（作者称文章里不能透露股票）机会已错过，现在再买就是挨套。
+  evidence: 原文「但你现在反应过来，已经错过机会了，再买就是挨套了。」
+  target: null
+  window: null
+  hedge: null
+  confidence: medium
+  note: 标的未点名、未给代码与点位，subject 照原文语境记「个股（原文未点名）」；属于打赏文章/留言中的暗示，无法对应行情源，待人工复核；原文未给时间窗，window
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:53+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+- id: F-136
+  article_uid: bandzhimen:2026-12-25:24f14293
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  published_at: '2026-12-25T10:44:07+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 作者回顾称，2026 年 5 月 15 日「调整正式开始了」并非正式下跌，只是非正式下跌。
+  evidence: 原文「5月15日，调整正式开始了，但。。。。。。」「他根本就说错了，5月15日那是正式下跌吗？那是非正式下跌。」
+  target: null
+  window:
+    from: '2026-05-15'
+    to: '2026-05-15'
+  hedge: 我有罪啊，这误差太大了
+  confidence: low
+  note: 为回顾性陈述（非前瞻预测），按全量归档口径照录；原文只写「5月15日」，结合发文年份与上下文推定为 2026-05-15，window 写单日；原文以转述/反讽口吻列出该争议，hedge
+    照录「我有罪啊，这误差太大了」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:53+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+- id: F-137
+  article_uid: bandzhimen:2026-12-25:24f14293
+  article: accounts/bandzhimen/articles/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  published_at: '2026-12-25T10:44:07+08:00'
+  subject: 大盘
+  direction: 反弹
+  statement: 作者回顾承认，10 月预判「11 月 23 日后上涨 4~5 周」实际只涨了三周多一点、涨到第四周一半就结束，11 月 23 日的时点误差达
+    48 小时。
+  evidence: 原文「10月份，提出一个11月23日涨4~5周」「尤其是他提出的11月23日，那是多大的误差啊，48个小时，黄花菜都凉了」「还有他说的涨4~5周，涨了吗？涨到第四周一半就黄了」「为什么只涨了三周多一点？你这是说话不算数」
+  target: null
+  window:
+    from: '2026-11-23'
+    to: '2026-12-18'
+  hedge: 这是多大的误差啊；误差太大了
+  confidence: low
+  note: 为回顾性自查/转述（非新预测），按全量归档口径照录；原文「11月23日后」起点取 2026-11-23，以当周为第 1 周，则第 4 周为 2026-12-14~12-18，「涨到第四周一半」落在该周，故
+    window 取 2026-11-23~2026-12-18 涵盖「三周多一点」；原预判窗口另见 F-108（2026-11-23~2026-12-25），本条不修改其字段。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:53+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+- id: F-138
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 某创
+  direction: 调整
+  statement: 某创股价距下跌目标位 353 仅差 2%，说不定下周一（2026-12-28）就会到达 353；353 只是很快能见到的价格，最终跌到哪里只有天知道。
+  evidence: 原文「我给出了某创的目标位：……说不定下周一就到了。仅差2%了。353只是我们能够很快见到的价格，最后跌到哪里，只有天知道。」
+  target: 353
+  window:
+    from: '2026-12-28'
+    to: '2026-12-28'
+  hedge: 说不定；只有天知道
+  confidence: medium
+  note: 发文于 2026-12-26 09:26（周六），「下周一」归一化为 2026-12-28，window 写单日仅对应「下周一到达」的时点；「353」照录本篇原文（12-25《某创》文写
+    353.92）；「最终跌到哪里只有天知道」未给终点，不纳入 window。subject「某创」为原文代称，对应行情源待人工确认。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-139
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 2026 年余下时间（至 12 月 31 日）大盘只是震荡；作者强调当初未说震荡下跌，后续虽可发生震荡上涨但概率极低。
+  evidence: 原文「我是在12月12日的这篇文章……里说今年余下的时间要震荡的」「你可以说是震荡下跌，我当初可没有这样说，我只是说震荡」「后面可以发生震荡上涨吗？可以，但是概率极低。」
+  target: null
+  window:
+    from: '2026-12-26'
+    to: '2026-12-31'
+  hedge: 可以，但是概率极低
+  confidence: high
+  note: 原判断发自 12 月 12 日，本次发文 2026-12-26 重申「今年余下的时间」，窗口自发文日至 2026-12-31（元旦前一日）；原文未给点位阈值，target
+    写 null；「震荡上涨概率极低」作为 hedge 照录。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-140
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 受据称美国通过芯片法案影响，后面大盘震荡会加大；但任何消息的影响都是短期的，大盘中期该怎么走还是怎么走。
+  evidence: 原文「据说，霉国通过了芯片法案，估计后面震荡会加大……任何消息的影响都是短期的，大盘的中期，该怎么走，还是怎么走。」
+  target: null
+  window: null
+  hedge: 据说；估计；任何消息的影响都是短期的
+  confidence: low
+  note: 原文「后面」「中期」均未给具体起止日期，window 写 null 不推算；属消息面影响的定性判断；hedge 照录「据说」「估计」及「消息影响是短期的」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-141
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 从时间上看，上证指数可能已处于第 9 段（下跌）；但不能确定是在第 8 段还是第 9 段，因无结构证明，作者自称只是猜测。
+  evidence: 原文「我现在不能确定大盘是在8里还是已经在9，但从时间上来看，可能在9里了（由于没有结构证明，我只是猜测）。」
+  target: null
+  window: null
+  hedge: 不能确定；可能在9里了；由于没有结构证明，我只是猜测
+  confidence: low
+  note: 「8/9」沿用作者 12 月 23 日文「第 8 段反弹、第 9 段下跌」的浪段语境（按发文时序推定）；原文未给点位与时间，target/window
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-142
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数当前走势结构无法下明确结论，作者称「过了元旦就明了了」，现在只能等。
+  evidence: 原文「现在就是等吧，过了元旦就明了了。现在，走势结构都不能下一个明确的结论。」
+  target: null
+  window: null
+  hedge: 不能下一个明确的结论；只能等
+  confidence: low
+  note: 「过了元旦」指 2027-01-01 之后，原文未给终止日期，window 写 null 不推算；该条为对不确定状态的明确自述。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-143
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 上证指数
+  direction: 反弹
+  statement: 上证指数当前处于「不完美的三段上涨」（3 未过 1、且跌破 2 的低位），不能据此断言上涨结束；也可能仍在 2 里，将来才有 3 的上涨段。
+  evidence: 原文「由于3没有过1，这就是个不完美的三段上涨，现在跌破了2的低位，你也不敢说上涨结束了，也许它还在2里，将来才有3的上涨段。」
+  target: null
+  window: null
+  hedge: 你也不敢说；也许它还在2里，将来才有
+  confidence: low
+  note: 为结构分支判断，原文未给点位与时间窗，target/window 写 null；hedge 照录「你也不敢说」「也许」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-144
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 上证指数
+  direction: 看空
+  statement: 从近几天盘面细节看，市场主导资金有意让指数往下走：通过拉银行压大盘，目标是让年底（2026-12-31 前）点位越低越好。
+  evidence: 原文「从这几天的盘面看，市场的主导资金是要指数往下走的。」「你我都知道银行一涨，大盘拉胯，主力不知道吗？」「最终达到一个什么目的？就是让年底的点位越低越好。」
+  target: null
+  window:
+    from: '2026-12-26'
+    to: '2026-12-31'
+  hedge: 从盘面的细节看……是有意而为之
+  confidence: medium
+  note: 「年底」指 2026-12-31 前；发文于 2026-12-26 周六，window 取 2026-12-26~2026-12-31；「主导资金」「主力」意图为作者盘口推断，原文未给指数目标点位，target
+    写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-145
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 上证指数
+  direction: 调整
+  statement: 作者认为下周一（2026-12-28）形成类似 2019 年 1 月 4 日走势的概率不大。
+  evidence: 原文「昨天有留言说，下周一就可能形成类似2019年1月4日的走势，我认为概率不大。」
+  target: null
+  window:
+    from: '2026-12-28'
+    to: '2026-12-28'
+  hedge: 我认为概率不大
+  confidence: medium
+  note: 原文引留言「下周一就可能形成类似2019年1月4日的走势」，作者回应概率不大；发文于 2026-12-26 周六，「下周一」归一化为 2026-12-28，window
+    写单日；2019-01-04 为历史见底大涨日，原文未给具体点位或幅度，target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-146
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  article: accounts/bandzhimen/articles/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  published_at: '2026-12-26T09:26:34+08:00'
+  subject: 大盘
+  direction: 反弹
+  statement: 见底上涨构筑第一个中枢后，一般会有一段上涨，但有时也会直接走出下跌段，只是概率较小。
+  evidence: 原文「比如见底上涨做第一个中枢，中枢做出来，一般是有一个上涨段，但好多时候，中枢做出来照样走出来一个下跌段啊，只是比上涨的概率小。」
+  target: null
+  window: null
+  hedge: 一般是；好多时候；只是比上涨的概率小
+  confidence: medium
+  note: 为技术方法/概率规律表述，非特定日期预测，原文未给点位与时间窗，target/window 写 null；hedge 照录「一般是」「好多时候」「概率小」。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-27T09:04:54+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4530,3 +4855,43 @@ changelog:
   - key: v5
     forecast_id: F-131
   analysis_hash: sha256:3e727542ceaf09fdd5c3523b4006859d29bec50d709ca2108781696c53a1d634
+- at: '2026-12-27T09:04:53+08:00'
+  article_uid: bandzhimen:2026-12-25:24f14293
+  analysis: analysis/viewpoints/2026-12/2026-12-25-就差这一点-赔了大钱-24f14293.md
+  effects:
+  - key: v1
+    forecast_id: F-132
+  - key: v2
+    forecast_id: F-133
+  - key: v3
+    forecast_id: F-134
+  - key: v4
+    forecast_id: F-135
+  - key: v5
+    forecast_id: F-136
+  - key: v6
+    forecast_id: F-137
+  analysis_hash: sha256:a7ecac3f01b93b358ee263dcadc93b96869bc993dfc8c069ee19b296efb018d1
+- at: '2026-12-27T09:04:54+08:00'
+  article_uid: bandzhimen:2026-12-26:999d04f7
+  analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+  effects:
+  - key: v1
+    forecast_id: F-138
+  - key: v2
+    forecast_id: F-139
+  - key: v3
+    forecast_id: F-140
+  - key: v4
+    forecast_id: F-141
+  - key: v5
+    forecast_id: F-142
+  - key: v6
+    forecast_id: F-143
+  - key: v7
+    forecast_id: F-144
+  - key: v8
+    forecast_id: F-145
+  - key: v9
+    forecast_id: F-146
+  analysis_hash: sha256:ad6b4ee45019aed39ffb1d1279afd6867c7fc4b7c5ec9e4933b5cdefba5b8d69
