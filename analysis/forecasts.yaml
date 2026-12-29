@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 147
+next_forecast_number: 152
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4357,6 +4357,112 @@ forecasts:
   - at: '2026-12-27T09:04:54+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-26-下周展望-12-26-铁了心了-999d04f7.md
+- id: F-147
+  article_uid: bandzhimen:2026-12-28:c48a9701
+  article: accounts/bandzhimen/articles/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  published_at: '2026-12-28T11:29:07+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 2026 年 12 月 28 日至 12 月 31 日（元旦以前），上证指数维持震荡走势。
+  evidence: 原文「我仍然维持元旦以前震荡的判断，任何大一点（接近0.5%）的冲高，都是做T的机会。」
+  target: null
+  window:
+    from: '2026-12-28'
+    to: '2026-12-31'
+  hedge: null
+  confidence: high
+  note: 「元旦以前」指 2027-01-01 之前，发文于 2026-12-28 11:29，window 取发文日至 2026-12-31；原判断自 12-12
+    起多次重申（见 F-139），本条为 12-28 文重申；原文未给点位，target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-29T09:03:42+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+- id: F-148
+  article_uid: bandzhimen:2026-12-28:c48a9701
+  article: accounts/bandzhimen/articles/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  published_at: '2026-12-28T11:29:07+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 元旦以前大盘处于震荡格局，任何大一点（接近 0.5%）的冲高都是做 T（高抛低吸）的机会。
+  evidence: 原文「我仍然维持元旦以前震荡的判断，任何大一点（接近0.5%）的冲高，都是做T的机会。」
+  target: null
+  window:
+    from: '2026-12-28'
+    to: '2026-12-31'
+  hedge: 大一点（接近0.5%）
+  confidence: medium
+  note: 「接近0.5%」是冲高幅度的模糊阈值而非指数点位，target 写 null、hedge 照录该限定；时间窗与元旦前震荡判断一致（发文日至 2026-12-31）。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-29T09:03:42+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+- id: F-149
+  article_uid: bandzhimen:2026-12-28:c48a9701
+  article: accounts/bandzhimen/articles/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  published_at: '2026-12-28T11:29:07+08:00'
+  subject: 上证指数
+  direction: 反弹
+  statement: 元旦以后上证指数有可能马上上涨。
+  evidence: 原文「元旦以后就马上涨吗？有这个可能（这话是废话）。」
+  target: null
+  window: null
+  hedge: 有这个可能（这话是废话）
+  confidence: low
+  note: 原文「元旦以后」未给终点日期，「马上」亦为模糊表述，window 写 null 不推算；作者自称「这话是废话」，故 confidence 记 low
+    并照录 hedge。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-29T09:03:42+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+- id: F-150
+  article_uid: bandzhimen:2026-12-28:c48a9701
+  article: accounts/bandzhimen/articles/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  published_at: '2026-12-28T11:29:07+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 作者今年初已确定的下一个变盘时间点，现在的情况是可能往后延一周。
+  evidence: 原文「我们在今年初已经有了下一个变盘的时间，但现在的情况是可能往后延一周。」
+  target: null
+  window: null
+  hedge: 可能往后延一周
+  confidence: low
+  note: 原文未透露该变盘时间的具体日期，无法换算新日期，window 写 null 不推算；「变盘」未指明方向，沿用账本变盘类观点以「震荡」记中性；只记录「可能后延一周」这一时点判断。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-29T09:03:42+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+- id: F-151
+  article_uid: bandzhimen:2026-12-28:c48a9701
+  article: accounts/bandzhimen/articles/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  published_at: '2026-12-28T11:29:07+08:00'
+  subject: 上证指数
+  direction: 看多
+  statement: 到达上述变盘时间时，作者公布时间的方式可能非常突然，届时会出现一篇题为《我今天加仓了》的文章，表明其加仓。
+  evidence: 原文「我现在不能透露那个具体的时间，公布的时间可能是非常突然的，你会看到一篇文章，这篇文章的题目是：《我今天加仓了》。」
+  target: null
+  window: null
+  hedge: 可能是非常突然的
+  confidence: low
+  note: 为对作者后续发文与加仓动作的可证伪预告；原文未给具体日期，window 写 null；「加仓」对应方向记「看多」，无点位 target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-29T09:03:42+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4895,3 +5001,18 @@ changelog:
   - key: v9
     forecast_id: F-146
   analysis_hash: sha256:ad6b4ee45019aed39ffb1d1279afd6867c7fc4b7c5ec9e4933b5cdefba5b8d69
+- at: '2026-12-29T09:03:42+08:00'
+  article_uid: bandzhimen:2026-12-28:c48a9701
+  analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+  effects:
+  - key: v1
+    forecast_id: F-147
+  - key: v2
+    forecast_id: F-148
+  - key: v3
+    forecast_id: F-149
+  - key: v4
+    forecast_id: F-150
+  - key: v5
+    forecast_id: F-151
+  analysis_hash: sha256:7ca17b8c20913b38c4e5b7c53b064b2674e8a223e2506663bab834854ab64683
