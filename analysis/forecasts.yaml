@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 152
+next_forecast_number: 158
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4463,6 +4463,137 @@ forecasts:
   - at: '2026-12-29T09:03:42+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-28-那只股票是谁-c48a9701.md
+- id: F-152
+  article_uid: bandzhimen:2026-12-30:2588f130
+  article: accounts/bandzhimen/articles/2026-12/2026-12-30-阿公回来了-2588f130.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  published_at: '2026-12-30T15:04:15+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数第 8 段理论上还没走完，也可能是已经走完的带缺陷的 8 段。
+  evidence: 原文「现在是什么情况？」下方配图标注「8,理论上没完，也可能是走完了的带缺陷的8」；正文称「标准的8段是3处（转折点）必须高于1」。
+  target: null
+  window: null
+  hedge: 理论上没完，也可能是走完了的带缺陷的8
+  confidence: low
+  note: 配图另标注 3685.62、3455.04 与缺口 3651.52-3648.41，但未说明为点位目标或支撑压力，target 写 null；原文未给该结构判断的完成日期，window
+    写 null；与 12-24 文中同类表述（F-125）相近，本条按 12-30 原文配图单独归档。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-31T09:03:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+- id: F-153
+  article_uid: bandzhimen:2026-12-30:2588f130
+  article: accounts/bandzhimen/articles/2026-12/2026-12-30-阿公回来了-2588f130.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  published_at: '2026-12-30T15:04:15+08:00'
+  subject: 个股
+  direction: 看多
+  statement: 2026-12-30 盘面中尚未上涨的 4000 多家个股将在 2027 年元旦后上涨。
+  evidence: 原文「1300多家上涨，4000多家待新年后涨。」
+  target: null
+  window: null
+  hedge: null
+  confidence: low
+  note: 「新年后」指 2027-01-01 之后，原文未给终点日期，window 写 null 不推算；「4000多家」为发文时盘面家数，原文未给具体指数或选股范围，subject
+    记「个股」；属盘面口语化判断，confidence 记 low。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-31T09:03:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+- id: F-154
+  article_uid: bandzhimen:2026-12-30:2588f130
+  article: accounts/bandzhimen/articles/2026-12/2026-12-30-阿公回来了-2588f130.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  published_at: '2026-12-30T15:04:15+08:00'
+  subject: 上证指数
+  direction: 看多
+  statement: 2026 年 12 月 28 日至 12 月 31 日这一周，上证指数周线将收红（本周累计上涨）。
+  evidence: 原文「明天是今年的最后一天，这周的指数怎么也得红着吧！但全A就不一定了。」
+  target: null
+  window:
+    from: '2026-12-28'
+    to: '2026-12-31'
+  hedge: 怎么也得红着吧
+  confidence: medium
+  note: 发文于 2026-12-30 15:04（收盘后），「这周」指 2026-12-28 至 12-31（2027-01-01 元旦休市），window
+    取整周以对应周线收红；原文未给点位，target 写 null；后半句「但全A就不一定了」为不确定表述，未单列方向。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-31T09:03:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+- id: F-155
+  article_uid: bandzhimen:2026-12-30:2588f130
+  article: accounts/bandzhimen/articles/2026-12/2026-12-30-阿公回来了-2588f130.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  published_at: '2026-12-30T15:04:15+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 2026-12-31（今年最后一天）大盘表现难有太高期待，不要寄予厚望。
+  evidence: 原文「明天，不要寄予厚望。」
+  target: null
+  window:
+    from: '2026-12-31'
+    to: '2026-12-31'
+  hedge: 不要寄予厚望
+  confidence: low
+  note: 发文于 2026-12-30，「明天」归一化为 2026-12-31，window 写单日；「不要寄予厚望」为偏弱的期待表述但未明说下跌，方向按震荡记并照录
+    hedge；原文未给点位，target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-31T09:03:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+- id: F-156
+  article_uid: bandzhimen:2026-12-30:2588f130
+  article: accounts/bandzhimen/articles/2026-12/2026-12-30-阿公回来了-2588f130.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  published_at: '2026-12-30T15:04:15+08:00'
+  subject: 大盘
+  direction: 看多
+  statement: 2027 年元旦后大盘行情值得寄予厚望（看好）。
+  evidence: 原文「年后，要寄予厚望。」
+  target: null
+  window: null
+  hedge: 要寄予厚望
+  confidence: medium
+  note: 「年后」指 2027-01-01 之后，原文未给终点日期，window 写 null 不推算；原文未给点位，target 写 null；「寄予厚望」为原文措辞，按看多归档。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-31T09:03:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+- id: F-157
+  article_uid: bandzhimen:2026-12-30:2588f130
+  article: accounts/bandzhimen/articles/2026-12/2026-12-30-阿公回来了-2588f130.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  published_at: '2026-12-30T15:04:15+08:00'
+  subject: 大盘
+  direction: 震荡
+  statement: 截至 2026 年 12 月 31 日（元旦以前），股指很难有大的作为，但也不会顺利下跌，应以震荡为主。
+  evidence: 原文文末所附 12-14 旧文截图「我初步判断，元旦以前，股指很难有大的作为。」「但也别想顺利地下跌，应该以震荡为主。」
+  target: null
+  window:
+    from: '2026-12-30'
+    to: '2026-12-31'
+  hedge: 很难有大的作为；也别想顺利地下跌，应该以震荡为主
+  confidence: medium
+  note: 原文在 12-30 文末以旧文截图重申该判断并请读者对照 12 月 12 日后的 K 线；截图原文发布于 12-14，原判断已归档为 F-109，本条按
+    12-30 文重申单独归档，window 自发文日 2026-12-30 至元旦前最后交易日 2026-12-31；原文未给点位，target 写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2026-12-31T09:03:26+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -5016,3 +5147,20 @@ changelog:
   - key: v5
     forecast_id: F-151
   analysis_hash: sha256:7ca17b8c20913b38c4e5b7c53b064b2674e8a223e2506663bab834854ab64683
+- at: '2026-12-31T09:03:26+08:00'
+  article_uid: bandzhimen:2026-12-30:2588f130
+  analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+  effects:
+  - key: v1
+    forecast_id: F-152
+  - key: v2
+    forecast_id: F-153
+  - key: v3
+    forecast_id: F-154
+  - key: v4
+    forecast_id: F-155
+  - key: v5
+    forecast_id: F-156
+  - key: v6
+    forecast_id: F-157
+  analysis_hash: sha256:74e4ab8a29fe228b0c5c23fa75820c7cfdb945d8732d56c554a97106aae41efb
