@@ -1,7 +1,7 @@
 # 机器可读观点账本：由 scripts/forecast.py ingest 维护，请勿手工编辑；汇总 README 由本文件生成。
 schema_version: 1
 account: bandzhimen
-next_forecast_number: 158
+next_forecast_number: 162
 forecasts:
 - id: F-001
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -4594,6 +4594,96 @@ forecasts:
   - at: '2026-12-31T09:03:26+08:00'
     event: created
     analysis: analysis/viewpoints/2026-12/2026-12-30-阿公回来了-2588f130.md
+- id: F-158
+  article_uid: bandzhimen:2026-12-31:602c8ad5
+  article: accounts/bandzhimen/articles/2026-12/2026-12-31-一如既往-602c8ad5.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+  published_at: '2026-12-31T15:03:25+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 上证指数 3455 点可能不破；若不破，该点位成为阶段大底。
+  evidence: 原文「注意，由于3455点可能不破，那它就成为阶段大底，建仓点有可能不是底部，只是一个中途段。」
+  target: null
+  window: null
+  hedge: 可能不破；建仓点有可能不是底部，只是一个中途段
+  confidence: low
+  note: 3455 为原文条件参考位（与 F-119 同一点位）而非目标位，按账本一贯口径 target 写 null、不套用 ±1% 点位容忍；原文未给该判断的时间终点，window
+    写 null 不推算；限定词「可能不破」「有可能」照录 hedge，confidence 记 low。
+  status: pending
+  verification: null
+  history:
+  - at: '2027-01-01T09:03:43+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+- id: F-159
+  article_uid: bandzhimen:2026-12-31:602c8ad5
+  article: accounts/bandzhimen/articles/2026-12/2026-12-31-一如既往-602c8ad5.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+  published_at: '2026-12-31T15:03:25+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 上证指数第 8 段是蹩脚结构已完成、还是始终在走第 8 段结构，预计要到 2027 年 1 月 15 日左右才能作出判断。
+  evidence: 原文「根据现在的走势结构，预计要到明年1月15日左右，才能判断8那个结构是蹩脚结构已经完成，还是始终在走8的结构。」
+  target: null
+  window:
+    from: '2027-01-15'
+    to: '2027-01-15'
+  hedge: 预计；左右
+  confidence: low
+  note: 发文于 2026-12-31，「明年1月15日」归一化为 2027-01-15；「左右」原文未给误差幅度，沿用账本惯例（F-025/F-038/F-060
+    等）取当日、不扩展区间；本条记录的是作者对结构作出判断的时点而非方向，无方向结论故 direction 按中性记「震荡」；作者同段强调「我现在对于春季是否有行情，没有明确结论」，confidence
+    记 low；与 F-152（第 8 段理论上没完、也可能走完的带缺陷 8 段）为同一结构问题的后续时点表述。
+  status: pending
+  verification: null
+  history:
+  - at: '2027-01-01T09:03:43+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+- id: F-160
+  article_uid: bandzhimen:2026-12-31:602c8ad5
+  article: accounts/bandzhimen/articles/2026-12/2026-12-31-一如既往-602c8ad5.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+  published_at: '2026-12-31T15:03:25+08:00'
+  subject: 上证指数
+  direction: 见底
+  statement: 2026 年 7 月中旬与 2026 年 11 月 23 日左右的两个拐点，是自 4258 点调整以来最大的阶段底部。
+  evidence: 原文「这两个拐点，成为自4258点调整以来，最大的阶段底部。」；前文「第一个产生于2026年的7月中旬」「第二个产生于2026年的11月23日左右」。
+  target: null
+  window: null
+  hedge: 我们之所以能够蒙中下半年最大的两个阶段底部，主要是运气好，跟技术没有什么关系
+  confidence: medium
+  note: 属作者对已形成的两个底部的事后认定，按全量归档口径单列；原文同段自认「主要是运气好，跟技术没有什么关系」，照录 hedge，confidence 记
+    medium；未给新的时间终点与点位，window 与 target 均写 null。
+  status: pending
+  verification: null
+  history:
+  - at: '2027-01-01T09:03:43+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+- id: F-161
+  article_uid: bandzhimen:2026-12-31:602c8ad5
+  article: accounts/bandzhimen/articles/2026-12/2026-12-31-一如既往-602c8ad5.md
+  viewpoint: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+  published_at: '2026-12-31T15:03:25+08:00'
+  subject: 上证指数
+  direction: 震荡
+  statement: 作者将在 2027 年元旦期间用约 3 天完成 2027 年春季行情有无、建仓时点、春季行情顶部及顶部后下一底部时间的判断，并在 2027
+    新年以后给出。
+  evidence: 原文「2027新年以后，我们决定再蒙两个或者三个。第一个，我们将判断2027年有没有春季行情，如果有的话，什么时间可以建仓。……第二个，如果有春季行情，它的顶部在什么时间。第三个，春季行情顶部以后，下一个底部时间在哪里。」「元旦期间，我将花费大约3天的时间，去完成这个工作。」
+  target: null
+  window:
+    from: '2027-01-01'
+    to: '2027-01-03'
+  hedge: 大约3天；如果有的话；后面还要根据实际走势，不断修正判断
+  confidence: low
+  note: 为对作者后续动作的可证伪预告（比照 F-150/F-151 口径归档）；元旦为 2027-01-01，按原文「元旦期间……大约 3 天」归一化为 2027-01-01
+    至 2027-01-03，未扩展；原文未说明公开形式与具体日期，无方向结论故 direction 记「震荡」；hedge 照录限定词与「不断修正判断」的自述。
+  status: pending
+  verification: null
+  history:
+  - at: '2027-01-01T09:03:43+08:00'
+    event: created
+    analysis: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
 changelog:
 - at: '2026-12-19T18:50:58+08:00'
   article_uid: bandzhimen:2018-12-10:2705a12e
@@ -5164,3 +5254,16 @@ changelog:
   - key: v6
     forecast_id: F-157
   analysis_hash: sha256:74e4ab8a29fe228b0c5c23fa75820c7cfdb945d8732d56c554a97106aae41efb
+- at: '2027-01-01T09:03:43+08:00'
+  article_uid: bandzhimen:2026-12-31:602c8ad5
+  analysis: analysis/viewpoints/2026-12/2026-12-31-一如既往-602c8ad5.md
+  effects:
+  - key: v1
+    forecast_id: F-158
+  - key: v2
+    forecast_id: F-159
+  - key: v3
+    forecast_id: F-160
+  - key: v4
+    forecast_id: F-161
+  analysis_hash: sha256:2e7010db81963bdfbe11ba819fcfc6d2a05023c35578354f95a62eae9cf6c46a
